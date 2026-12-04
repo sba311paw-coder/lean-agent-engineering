@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Works with skills-compatible AI agents. Requires no specific model, API, framework, network access, or paid service.
 metadata:
   author: HumanInTheLoopAI
-  version: "0.1.3"
+  version: "0.1.4"
 ---
 
 # Lean Agent Engineering

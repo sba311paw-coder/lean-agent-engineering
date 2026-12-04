@@ -1,0 +1,14 @@
+{
+  "name": "humanintheloopai",
+  "description": "Agent Skills by HumanInTheLoopAI.",
+  "owner": {
+    "name": "HumanInTheLoopAI"
+  },
+  "plugins": [
+    {
+      "name": "lean-agent-engineering",
+      "source": "./",
+      "description": "Decision framework for building and debugging AI agents and agentic workflows: tool selection, workflow simplification, failure-boundary diagnosis, result verification, and security review."
+    }
+  ]
+}

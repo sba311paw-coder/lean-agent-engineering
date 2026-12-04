@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EVALS = ROOT / "evals" / "evals.json"
 NEUTRAL = ROOT / "evals" / "neutral-prompts.json"
-SKILL = ROOT / "SKILL.md"
+SKILL = ROOT / "skills" / "lean-agent-engineering" / "SKILL.md"
 BASE_PROMPT = "You are a helpful assistant answering a question in a chat. You cannot see the user's files, code or environment, so answer from the question alone."
 SCORE = {"PASS": 1.0, "PARTIAL": 0.5, "FAIL": 0.0}
 CONDITIONS = ["baseline", "skill"]
