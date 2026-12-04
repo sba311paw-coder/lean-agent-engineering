@@ -1,6 +1,6 @@
 # Engineering resources and future capabilities
 
-Updated 10-15-2026. This is a documentation addendum, not a skill release or an executable runtime.
+Updated 10-29-2026. This is a documentation addendum, not a skill release or an executable runtime.
 
 See [architecture diagrams and options](ARCHITECTURE-OPTIONS.md) for the application/model/tool boundary, optional paths, and evidence loop.
 
@@ -20,7 +20,7 @@ This is a project policy addendum; it does not change the released skill instruc
 4. Consolidate safety, recovery, and context datasets; calibrate advisory semantic graders.
 5. Build optional capability registries, decision providers, compaction, and framework adapters with disabled/unavailable paths and clear activation criteria.
 
-This repository supplies guidance. Deterministic enforcement belongs to the host application and tools. No package integration or new runtime is claimed here. Existing baseline scores evaluate explicit skill instructions and must not be relabeled as automatic discovery, universal portability, or a production security proof. SKILL.md version 0.1.2 and its evaluation history are unchanged by this addendum.
+This repository supplies guidance. Deterministic enforcement belongs to the host application and tools. No package integration or new runtime is claimed here. Existing baseline scores evaluate explicit skill instructions and must not be relabeled as automatic discovery, universal portability, or a production security proof. SKILL.md version 0.1.4 and its evaluation history are unchanged by this addendum.
 
 ## Official learning references
 

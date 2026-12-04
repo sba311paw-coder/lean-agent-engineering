@@ -3,6 +3,22 @@
 All notable changes to this project are documented here, in the style of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.4] - 2026-12-04
+
+### Added
+- Claude Code plugin and marketplace manifests in `.claude-plugin/`.
+- `evals/README.md`.
+
+### Changed
+- The skill moved from `SKILL.md` to [`skills/lean-agent-engineering/SKILL.md`](skills/lean-agent-engineering/SKILL.md); `evals/baseline_cli.py` uses the new path.
+- README restructured around installation. The baseline comparison, evaluation, project record and document register moved to [evals/README.md](evals/README.md) with their wording unchanged.
+
+### Fixed
+- Stale version and date text in `docs/ENGINEERING-RESOURCES.md` and `docs/ARCHITECTURE-OPTIONS.md`.
+
+### Notes
+- Skill instructions are unchanged. Only the frontmatter version changed. Version 0.1.4 was not re-evaluated.
+
 ## [0.1.3] - 2026-11-08
 
 ### Added
