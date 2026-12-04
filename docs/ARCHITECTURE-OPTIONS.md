@@ -1,6 +1,6 @@
 # Agent architecture and implementation options
 
-Updated 10-15-2026. These editable Mermaid diagrams explain the skill's design guidance. This repository is a skill and reference collection; the diagrams do not claim that it supplies an executable control plane. The [dated architecture reference](architecture-reference/2026-10-03/README.md) remains historical evidence.
+Updated 12-04-2026. These editable Mermaid diagrams explain the skill's design guidance. This repository is a skill and reference collection; the diagrams do not claim that it supplies an executable control plane. The [dated architecture reference](architecture-reference/2026-10-03/README.md) remains historical evidence.
 
 ## End-to-end boundary
 

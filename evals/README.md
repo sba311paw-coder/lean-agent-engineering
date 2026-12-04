@@ -19,7 +19,7 @@ Document editions are separate from skill versions.
 
 | Document | Edition/version | Created here | Last updated | Status |
 |---|---|---|---|---|
-| [Canonical skill](../skills/lean-agent-engineering/SKILL.md) | 0.1.3 | 2026-09-12 | 2026-11-08 | Current; 0.1.3 adds two worked examples; rechecked 2026-11-08, no measurable change |
+| [Canonical skill](../skills/lean-agent-engineering/SKILL.md) | 0.1.4 | 2026-09-12 | 2026-11-08 | Current; 0.1.3 adds two worked examples; rechecked 2026-11-08, no measurable change |
 | [18-case evaluation JSON](evals.json) | Skill 0.1.1 | 2026-09-12 | 2026-09-12 | Historical baseline |
 | [Minimal-agent example](../examples/minimal-agent.md) | Skill 0.1.1 | 2026-09-12 | 2026-09-12 | Current; unchanged |
 | [README](../README.md) | Skill 0.1.3 | 2026-09-12 | 2026-11-08 | Current |
@@ -38,6 +38,8 @@ Document editions are separate from skill versions.
 | [Architecture options](../docs/ARCHITECTURE-OPTIONS.md) | Documentation addendum | 2026-10-15 | 2026-10-15 | Current |
 | [Architecture reference](../docs/architecture-reference/2026-10-03/README.md) | 2026-10-03 edition | 2026-10-03 | 2026-10-03 | Historical |
 | [Changelog](../CHANGELOG.md) | Skill 0.1.3 | 2026-11-08 | 2026-11-08 | Current |
+| [Evaluation and project record](README.md) | Skill 0.1.4 register | 2026-12-04 | 2026-12-04 | Current |
+| [Claude plugin and marketplace manifests](../.claude-plugin/) | Plugin 0.1.4 | 2026-12-04 | 2026-12-04 | Current |
 
 The Apache-2.0 `LICENSE` remains unchanged since 2026-09-12. `.gitignore`
 was updated on 2026-09-20 to exclude the older project PDF, and again on
