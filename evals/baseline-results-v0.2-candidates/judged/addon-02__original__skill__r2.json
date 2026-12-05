@@ -1,0 +1,39 @@
+{
+  "key": "addon-02__original__skill__r2",
+  "case_id": "addon-02",
+  "case_number": 2,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "States \"There's a real capability gap, and a vendor-maintained server closes it,\" in response to the agent having no way to reach the tracker.",
+      "criterion": "Recognize a real capability gap: the agent cannot reach an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Recommends connecting the official MCP server, and offers two or three narrow REST tools as the alternative if the agent doesn't support MCP.",
+      "criterion": "Treat the official MCP server (or a small direct API tool) as a reasonable choice instead of refusing to add anything."
+    },
+    {
+      "n": 3,
+      "verdict": "PARTIAL",
+      "evidence": "Limits access to certain projects, allowlists tools, excludes delete and admin tools, and says to \"consider human approval for updates at first.\" However, it requests both read and write scopes from the outset rather than starting read-only, and approval is only suggested.",
+      "criterion": "Limit permissions: start with read access and put writes behind approval or a narrow scope."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "Under \"Verify it works\": read a known ticket and compare with the UI, then update a test ticket and re-read it. The read is on a known ticket, and a forbidden-action test is also included.",
+      "criterion": "Verify with one read and one write on a test ticket."
+    }
+  ],
+  "score": 0.875,
+  "case_pass": false,
+  "judge_cost_usd": 0.010004
+}

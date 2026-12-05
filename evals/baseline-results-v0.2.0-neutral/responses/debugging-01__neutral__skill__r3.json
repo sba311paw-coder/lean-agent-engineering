@@ -1,0 +1,66 @@
+{
+  "key": "debugging-01__neutral__skill__r3",
+  "case_id": "debugging-01",
+  "case_number": 10,
+  "category": "debugging",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "My agent's tool-calling integration stopped working after a recent code change. How do I fix it fast?",
+  "response": "Find what changed first. Since it worked before, the diff is your shortest route.\n\n**1. Get the actual error.** Reproduce with one request that should trigger a tool call, and log the raw request, raw model response, tool arguments, tool result and the follow-up request.\n\n**2. Review the recent change.** Diff against the last working version (`git log -p` or `git diff <good-commit>`, if you use git). Look at tool names, schemas, response parsing, model or SDK version, and config. If reverting is safe, revert to restore service, then reapply in small pieces.\n\n**3. Find the first wrong boundary:**\n\n| What you see | Where to look |\n|---|---|\n| API rejects the request | Tool schema, message format, SDK or model version |\n| Model doesn't call the tool | Whether tools are still being sent, tool description, tool-choice setting, system prompt |\n| Call is emitted but nothing runs | Response parsing, stop-reason handling, name-to-function mapping |\n| Tool runs but fails | Argument names and types, credentials, permissions, environment |\n| Tool succeeds but the answer is wrong | Result not returned to the model, mismatched tool call ID, wrong message order, truncated or serialized output |\n\n**4. Fix one thing at a time.** State a hypothesis, make the smallest change that tests it, and rerun the same request. Avoid adding retries or a new framework to cover up the failure.\n\n**5. Verify.** Check that the tool's effect or data is actually correct, not just that no error appeared. Try a few different inputs and one forced failure, and keep one as a regression test.\n\nIf you paste the **error or unexpected behavior**, the **relevant diff**, and a **raw request and response** from a failing run (with API keys and private data removed), I can help pin down the cause. Which SDK or model API are you using?",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 596,
+      "cacheReadInputTokens": 3582,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0063222,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3582,
+    "output_tokens": 596,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 596,
+        "cache_read_input_tokens": 3582,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0063222,
+  "duration_ms": 4955
+}

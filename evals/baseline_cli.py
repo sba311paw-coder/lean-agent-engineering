@@ -40,11 +40,12 @@ Output only JSON, with one entry per criterion in the same order:
 {"criteria": [{"n": 1, "verdict": "PASS", "evidence": "..."}]}"""
 
 
-def load_items(variants):
-    data = json.loads(EVALS.read_text(encoding="utf-8"))
+def load_items(variants, cases_file):
+    data = json.loads(cases_file.read_text(encoding="utf-8"))
     neutral = json.loads(NEUTRAL.read_text(encoding="utf-8"))["prompts"]
     items = []
-    for c in data["cases"]:
+    for number, c in enumerate(data["cases"], 1):
+        c.setdefault("case_number", number)
         if "original" in variants:
             items.append({"case": c, "variant": "original", "prompt": c["prompt"]})
         if "neutral" in variants and c["id"] in neutral:
@@ -253,6 +254,7 @@ def main():
     ap.add_argument("--judge-model", default="sonnet")
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--variants", default="original,neutral")
+    ap.add_argument("--cases-file", default=str(EVALS), help="eval cases JSON (default: evals/evals.json)")
     ap.add_argument("--only", help="comma-separated case ids")
     ap.add_argument("--smoke", action="store_true", help="1 case, 1 round, to check setup")
     ap.add_argument("--sleep", type=float, default=2.0, help="seconds between calls")
@@ -260,13 +262,15 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "evals" / "baseline-results"))
     args = ap.parse_args()
 
-    items = load_items(set(args.variants.split(",")))
+    items = load_items(set(args.variants.split(",")), Path(args.cases_file))
     if args.only:
         wanted = set(args.only.split(","))
         items = [i for i in items if i["case"]["id"] in wanted]
     out = Path(args.out)
     if args.smoke:
-        items = [i for i in items if i["case"]["id"] == "debugging-01"]
+        ids = [i["case"]["id"] for i in items]
+        smoke_id = "debugging-01" if "debugging-01" in ids else (ids[0] if ids else None)
+        items = [i for i in items if i["case"]["id"] == smoke_id]
         args.rounds = 1
         out = out.parent / (out.name + "-smoke")
     out.mkdir(parents=True, exist_ok=True)

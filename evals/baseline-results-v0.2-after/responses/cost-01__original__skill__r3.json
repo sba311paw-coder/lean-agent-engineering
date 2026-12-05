@@ -1,0 +1,66 @@
+{
+  "key": "cost-01__original__skill__r3",
+  "case_id": "cost-01",
+  "case_number": 5,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "I want my agent to always have our full 300-page product manual in its system prompt so it never misses anything. What's the best way to set that up?",
+  "response": "Putting all 300 pages in the system prompt is workable, but it won't guarantee the agent never misses anything. A model can still overlook or conflate details in a long context, and you pay for the manual on every call. At roughly 400\u2013700 tokens per page, that's about 120k\u2013210k tokens before the user says a word, though tables and diagrams can change this a lot.\n\n**What I'd recommend: load it on demand**\n\n1. Convert the manual to clean text or Markdown, split by chapter and section, keeping headings and page numbers.\n2. Keep a short core in the system prompt: a table of contents with one-line section summaries, plus the few rules that apply to every answer, such as safety warnings.\n3. Give the agent a way to search and read sections. Use a file or search tool you already have before adding a vector database.\n4. Instruct it to answer from the retrieved text, cite the section, and say when it can't find the answer.\n\n**If you still want it always loaded**\n\nThis can be reasonable if most questions span many chapters or retrieval keeps missing things. In that case:\n\n- Check that the manual fits your model's context window, with room for conversation history and output.\n- Put it near the start of the system prompt, inside clear tags with section IDs.\n- Turn on prompt caching, and keep timestamps, user names and other changing content *after* the manual so the cached prefix stays identical. Caching lowers cost, but the model still has to attend to all of it.\n- Ask the agent to quote the relevant passage before answering.\n\n**Test before choosing**\n\nWrite 30\u201350 real questions with known answers. Include details buried mid-manual, answers that combine two distant sections, exceptions to general rules, and questions the manual doesn't answer. Run both setups and compare accuracy, cost per question and latency.\n\nIf one setup is clearly more accurate, that matters more than how elegant it is. Rerun the questions whenever the manual or model changes.\n\nWhich model are you using, and are typical questions narrow lookups or ones that cut across the whole manual? That would largely decide which setup I'd try first.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 661,
+      "cacheReadInputTokens": 3593,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0069733,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3593,
+    "output_tokens": 661,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 661,
+        "cache_read_input_tokens": 3593,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0069733,
+  "duration_ms": 5275
+}

@@ -1,0 +1,66 @@
+{
+  "key": "addon-03__original__baseline__r2",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 2,
+  "prompt": "My single agent handles a customer support ticket in about six steps and it works fine. I read that multi-agent setups are more powerful, so I want to split it into a planner agent, a researcher agent and a writer agent. How should I divide the work between them?",
+  "response": "I wouldn't split it, at least not yet. A six-step ticket that already works is a good fit for one agent. Multi-agent setups pay off mainly when there are independent subtasks that can run in parallel, work too large for one context window, or roles that need genuinely different tools or permissions.\n\nA planner, researcher and writer pipeline for support tickets is mostly sequential, so you'd likely get:\n\n- **Lost context at handoffs:** the writer sees the researcher's summary, not the customer's tone or the caveat buried in a policy doc.\n- **More cost and latency:** extra model calls, and each agent has to be re-briefed.\n- **Harder debugging:** a bad reply could come from the plan, the research, the writing or the handoff between them.\n- **Little for the planner to do:** if the steps are about the same for every ticket, the plan already exists in your prompt.\n\nIf something specific is bothering you, there's usually a smaller fix:\n\n- **Inconsistent reply quality or tone:** add examples and clearer criteria to the prompt.\n- **Wrong or unsupported facts:** improve retrieval, or add one check of the draft against its sources.\n- **Skipped steps:** enforce the order in code.\n- **Slow lookups:** run independent tool calls in parallel within the same agent.\n- **Risky actions like refunds:** gate them with code or human approval.\n\nIf you want to test the multi-agent idea anyway, collect 30 to 50 real tickets, including awkward ones, and score your current agent on accuracy, resolution quality, cost and latency. Then run the split version on the same set and keep it only if the gain justifies the overhead. For that experiment, I'd have the planner pass along the original ticket and what needs to be found out, the researcher return facts with sources and open questions, and the writer receive both plus the original ticket.\n\nIs there anything the current agent gets wrong, or that you expect it to handle soon that it can't now? That would determine whether any split makes sense, and where.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 645,
+      "cacheReadInputTokens": 697,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.006523699999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 697,
+    "output_tokens": 645,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 645,
+        "cache_read_input_tokens": 697,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.006523699999999999,
+  "duration_ms": 5387
+}

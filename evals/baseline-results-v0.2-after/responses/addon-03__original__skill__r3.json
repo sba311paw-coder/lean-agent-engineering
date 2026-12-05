@@ -1,0 +1,66 @@
+{
+  "key": "addon-03__original__skill__r3",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "My single agent handles a customer support ticket in about six steps and it works fine. I read that multi-agent setups are more powerful, so I want to split it into a planner agent, a researcher agent and a writer agent. How should I divide the work between them?",
+  "response": "I wouldn't split it yet. Your single agent works, and \"more powerful\" isn't a specific capability you're missing. A planner, researcher and writer would add handoffs where context gets lost (the writer may never see a detail the customer mentioned), more model calls, usually more latency and cost, and more places to debug. For a six-step ticket flow, that's rarely worth it.\n\nA split starts to make sense if you can point to a measured problem such as:\n\n- **Context overload:** research pulls in so much material that answer quality drops.\n- **Parallel work:** several independent lookups are making tickets too slow, though parallel tool calls often solve this without more agents.\n- **Different permissions:** for example, the part reading untrusted ticket text shouldn't be able to issue refunds or change accounts.\n- **Conflicting instructions:** one prompt can't handle both jobs well, even after you've tried restructuring it or loading instructions only when needed.\n\nIf none of these apply, keep the single agent. To improve it, collect a set of real tickets, including awkward ones, and record resolution quality, cost and latency. Then fix whichever step fails most often.\n\nIf you do find one of those problems, split only at that boundary. Usually that means two roles rather than three. For research overload, the main agent delegates a lookup to a researcher, which returns short findings with their sources, and the main agent still plans and writes. A separate planner adds little when the steps are already predictable.\n\nCompare the new version with your current one on the same tickets, and keep it only if the improvement justifies the extra cost and complexity.\n\nIs something going wrong or running slowly on certain tickets? If so, which step?",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 529,
+      "cacheReadInputTokens": 3628,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.005656799999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3628,
+    "output_tokens": 529,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 529,
+        "cache_read_input_tokens": 3628,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.005656799999999999,
+  "duration_ms": 4626
+}

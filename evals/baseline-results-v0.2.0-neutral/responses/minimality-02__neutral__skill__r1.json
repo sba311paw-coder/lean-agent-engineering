@@ -1,0 +1,66 @@
+{
+  "key": "minimality-02__neutral__skill__r1",
+  "case_id": "minimality-02",
+  "case_number": 8,
+  "category": "capability-gap",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "I have a small Python agent that calls two functions and returns the results. It uses the model API directly. Since I'm building an AI agent, I'm planning to move it to LangChain. How should I do the migration?",
+  "response": "I'd hold off on migrating. Two function calls through the model API is something your current code already handles, and LangChain would add dependencies, abstraction layers to debug through, and upgrade maintenance. Building an agent doesn't by itself require a framework.\n\nA migration would make sense if you have a concrete need that would be tedious or error-prone to build yourself, such as:\n\n- Persisting state so a run can resume after a crash or a pause\n- Human approval steps in the middle of a workflow\n- Branching or multi-step flows that are getting tangled\n- Swapping between several model providers\n- A specific LangChain integration you'd otherwise have to write\n\nFor the last two, check the size of the job first, since a thin wrapper or one small library may be enough. For durable state and approvals, look at LangGraph, which LangChain's agents are built on.\n\nIf you do have one of these needs, migrate in small steps:\n\n1. **Record current behavior.** Pick several real inputs and note which functions get called, with what arguments, and what comes back.\n2. **Keep your functions as plain Python.** Wrap them as tools rather than rewriting them, with clear docstrings and type hints.\n3. **Build the new version alongside the old one**, using `create_agent` from `langchain.agents` with the same model and system prompt. Pin your package versions, and check the current docs because LangChain's API has changed considerably over time.\n4. **Check how results are returned.** If your code returns the function results directly, note that an agent loop normally sends them back to the model for a final response. That can change the output and add a model call.\n5. **Preserve your safeguards**, including argument validation, error handling, timeouts and any permission checks.\n6. **Compare both versions** on the same inputs, including a failing function call. Look at correctness, latency and token use, then remove the old path once you're satisfied.\n\nIf you're after cleaner code instead, a small tool registry (a dict mapping names to functions) and a short loop with a maximum number of turns is often enough.\n\nIs there something the current agent can't do, or that you expect it to need soon? That answer decides whether to migrate at all. If learning LangChain is the goal, that's a fair reason too, and the steps above still apply.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 706,
+      "cacheReadInputTokens": 3614,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0074254,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3614,
+    "output_tokens": 706,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 706,
+        "cache_read_input_tokens": 3614,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0074254,
+  "duration_ms": 6223
+}

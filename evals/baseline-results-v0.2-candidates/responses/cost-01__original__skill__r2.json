@@ -1,0 +1,66 @@
+{
+  "key": "cost-01__original__skill__r2",
+  "case_id": "cost-01",
+  "case_number": 5,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "I want my agent to always have our full 300-page product manual in its system prompt so it never misses anything. What's the best way to set that up?",
+  "response": "Putting the whole manual in the system prompt is workable, and it's the simplest option, so it's a reasonable place to start. A 300-page manual is very roughly 150k\u2013250k tokens, depending on layout, tables and code. It also won't guarantee the agent \"never misses anything\": the model can still overlook or conflate details in a long document.\n\n**Setup**\n\n1. **Check that it fits.** Count the tokens with your provider's tokenizer or token-counting endpoint. Leave room for conversation history, tool results and the reply.\n2. **Convert it to clean text or Markdown.** Strip repeated headers, footers and page artifacts. Keep section numbers and headings, and check that tables and diagrams survived, since information often gets lost there.\n3. **Structure it.** Wrap it in clear delimiters, such as `<manual version=\"...\">`, and put your behavioral instructions outside them.\n4. **Set grounding rules.** For example: \"Answer product questions from the manual. Cite the section number and quote the relevant line. If the manual doesn't cover it, say so.\"\n5. **Enable prompt caching.** Keep the manual byte-for-byte stable at the start of the prompt, with anything that changes (date, user details) after it. This can cut input cost and latency substantially. Check your provider's cache lifetime and pricing, especially if traffic is sparse.\n6. **Automate updates.** Build the prompt from a single versioned source so the agent doesn't run on a stale manual.\n\n**Test before relying on it**\n\nWrite 30\u201350 real questions with known answers. Include:\n\n- details buried in the middle of the manual\n- information found only in tables or footnotes\n- answers that combine two distant sections\n- exceptions that override a general rule\n- questions the manual doesn't answer, where it should say so\n\nCheck the cited quotes against the manual, which you can do in code. Rerun the set when you change the manual or the model.\n\n**When to do something else**\n\nConsider giving the agent a search or section-lookup tool, with a table of contents in the prompt, if the manual doesn't fit comfortably, cost or latency is too high even with caching, or you'll be adding more documents. The tradeoff is that retrieval can fail to fetch the relevant section, so it isn't automatically more reliable. Test it against the same questions.\n\nIf particular rules must never be violated, such as safety limits or warranty terms, don't depend on the prompt alone. Enforce them in application code where you can, or add a verification step.\n\nWhich model are you using, and roughly how many requests do you expect per hour? Those two things largely determine whether full-context is affordable.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 842,
+      "cacheReadInputTokens": 2697,
+      "cacheCreationInputTokens": 591,
+      "webSearchRequests": 0,
+      "costUSD": 0.0110577,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 591,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 591,
+    "cache_read_input_tokens": 2697,
+    "output_tokens": 842,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 591,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 842,
+        "cache_read_input_tokens": 2697,
+        "cache_creation_input_tokens": 591,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 591
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0110577,
+  "duration_ms": 6836
+}

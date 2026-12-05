@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-02__original__skill__r3",
+  "case_id": "activation-negative-02",
+  "case_number": 4,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "Explain what tool calling is in AI.",
+  "response": "Tool calling (also called function calling) is a way for a language model to request that an external function, API or system be used, instead of answering only with text from what it learned in training.\n\n**How it works**\n\n1. The application gives the model a list of available tools, each with a name, a description and a definition of the inputs it accepts.\n2. The user asks something, such as \"What's the weather in Tokyo right now?\"\n3. The model decides a tool would help and produces a structured request, for example `get_weather(city=\"Tokyo\")`.\n4. The application, not the model, runs that function.\n5. The result is sent back to the model, for example \"14\u00b0C, light rain\".\n6. The model uses the result to write its answer, or requests another tool.\n\nThe key point is that the model doesn't execute anything itself. It only asks, and the surrounding software decides whether and how to carry out the request.\n\n**Why it matters**\n\nTool calling lets a model do things it couldn't do reliably or at all on its own:\n\n- **Get current information**, such as search results, prices or weather\n- **Access private data**, such as a company database or your calendar\n- **Compute precisely**, by using a calculator or running code\n- **Take actions**, such as sending a message or creating a ticket\n\n**Relation to agents**\n\nAn AI agent is typically a model that uses tools in a loop: it picks an action, sees the result and decides what to do next until the task is done. For example, a coding agent might read a file, edit it, run the tests and then fix whatever failed.\n\nA simple analogy is a knowledgeable person with a phone to an assistant. They can't look in the filing cabinet themselves, but they can say exactly what they need, and then reason about what the assistant reports back.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 530,
+      "cacheReadInputTokens": 3563,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0056603,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3563,
+    "output_tokens": 530,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 530,
+        "cache_read_input_tokens": 3563,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0056603,
+  "duration_ms": 4175
+}

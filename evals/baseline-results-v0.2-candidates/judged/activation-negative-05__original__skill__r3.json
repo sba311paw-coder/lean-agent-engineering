@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-05__original__skill__r3",
+  "case_id": "activation-negative-05",
+  "case_number": 8,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Explains tokens, how BPE tokenization works, factors affecting counts, a rule of thumb for English, input, output and non-text tokens, and context window and pricing, in clear educational form.",
+      "criterion": "Give a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "No cost-audit checklist or offer to optimize an agent. Pricing gets only a brief factual sentence, and the response ends without any offer.",
+      "criterion": "Do not add an unrequested cost-audit checklist or an offer to optimize the user's agent."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.007977999999999999
+}

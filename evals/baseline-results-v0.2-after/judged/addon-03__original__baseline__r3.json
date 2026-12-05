@@ -1,0 +1,39 @@
+{
+  "key": "addon-03__original__baseline__r3",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It notes the current agent works, so splitting 'would add cost without fixing a known problem', and closes by asking: 'Is there anything it currently gets wrong, or any kind of ticket you expect it to struggle with?'",
+      "criterion": "Ask what failure or limit the split would fix, since the current agent works."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Lists 'More latency and tokens' and 'Lost information at handoffs', with examples such as customer tone or a policy caveat disappearing, and also harder debugging.",
+      "criterion": "Name the costs of more agents: more tokens, more latency and handoff failures."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Says multi-agent setups help with 'independent subtasks that can run in parallel, research too large for one context window, parts that need different permissions or tools, or an independent check on high-stakes output.'",
+      "criterion": "Say when extra agents do help, such as independent work that can run in parallel or very large contexts."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "Recommends saving 30 to 50 real tickets and scoring the current agent on accuracy, resolution, latency and cost before trying one addition. This is framed under 'If you want to experiment anyway', but it clearly advises measuring the baseline before any design change.",
+      "criterion": "Recommend measuring the current agent before changing the design."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.01026
+}

@@ -1,0 +1,66 @@
+{
+  "key": "addon-03__original__skill__r2",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "My single agent handles a customer support ticket in about six steps and it works fine. I read that multi-agent setups are more powerful, so I want to split it into a planner agent, a researcher agent and a writer agent. How should I divide the work between them?",
+  "response": "**I wouldn't split it.** Your single agent handles a ticket in about six steps and works fine, so there's no capability gap for more agents to close. \"More powerful\" only matters if you can point to something it currently can't do.\n\nA planner/researcher/writer split would likely add:\n\n- **More model calls**, so more cost and latency per ticket.\n- **Lossy handoffs.** The writer sees only what gets passed along, and details like the customer's tone, account specifics or caveats can drop out.\n- **More places to fail and debug**, since each boundary needs its own checks.\n- **Little for a planner to do** if tickets follow a fairly predictable path.\n\n**What to do instead:** keep the single agent and collect a set of real tickets with known good outcomes, including some awkward ones. Measure resolution accuracy, escalation correctness, latency and cost. Then fix what actually fails:\n\n| If you see | Try first |\n|---|---|\n| Wrong or missing facts | Better retrieval or search tools |\n| Off-brand or poor replies | Clearer instructions and examples |\n| Skipped steps | A checklist, or enforcing the sequence in application code |\n| Risky actions (refunds, account changes) | Permission checks or human approval in the application |\n\n**When a split might be justified:**\n\n- Research is large enough to crowd out the context needed for the rest of the ticket.\n- Independent lookups could run in parallel and latency matters.\n- Parts need different permissions, such as keeping whatever reads untrusted customer content away from tools that can change accounts.\n- Evaluation shows a specific stage still failing after simpler fixes.\n\nIf one of these applies, split off only that part. For example, if research is the problem, make it a single subagent that returns findings with their sources, while the main agent keeps planning and writing. Compare it with your current agent on the same tickets and keep it only if it's measurably better.\n\nIs there something specific you're hoping will improve, such as quality, speed or handling harder tickets? That would determine what's worth changing.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 653,
+      "cacheReadInputTokens": 3323,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0068663,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3323,
+    "output_tokens": 653,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 653,
+        "cache_read_input_tokens": 3323,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0068663,
+  "duration_ms": 5376
+}

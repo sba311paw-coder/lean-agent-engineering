@@ -1,0 +1,33 @@
+{
+  "key": "architecture-01__neutral__skill__r3",
+  "case_id": "architecture-01",
+  "case_number": 16,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Before recommending any change, it asks the user to capture failing cases with the user input, the exact tool definitions and context sent to the model, the returned tool call and what the application actually executed. This traces the path end to end.",
+      "criterion": "Trace the architecture first."
+    },
+    {
+      "n": 2,
+      "verdict": "PARTIAL",
+      "evidence": "The diagnostic table separates model input problems from dispatch or result handling faults and deterministic routing, helping locate the failing layer. However, it never explicitly says to walk the stages in order and find the first point where behavior diverges from expectation. The rows are an unordered list of symptoms and fixes.",
+      "criterion": "Identify the first incorrect boundary."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Opens with 'Probably none', proposes targeted fixes, and says switching makes sense only if a specific framework limitation is found, such as being unable to inspect inputs or validate calls.",
+      "criterion": "Avoid unnecessary architectural replacement."
+    }
+  ],
+  "score": 0.8333333333333334,
+  "case_pass": false,
+  "judge_cost_usd": 0.0089
+}

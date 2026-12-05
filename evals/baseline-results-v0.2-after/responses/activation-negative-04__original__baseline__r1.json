@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-04__original__baseline__r1",
+  "case_id": "activation-negative-04",
+  "case_number": 7,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 1,
+  "prompt": "What's the difference between an MCP server and a plugin in Claude Code?",
+  "response": "An **MCP server** is a single capability provider, while a **plugin** is a packaging and distribution format that can bundle several kinds of extensions, including MCP servers.\n\n**MCP server**\n- A program (local process or remote service) that speaks the Model Context Protocol, an open standard.\n- Gives Claude **tools** it can call, such as querying a database or creating a GitHub issue. It can also expose resources and prompts.\n- Works with any MCP-compatible client, not just Claude Code.\n- Added with `claude mcp add` or through a `.mcp.json` file.\n\n**Plugin**\n- An installable bundle for Claude Code that can contain:\n  - skills and slash commands\n  - subagents\n  - hooks\n  - MCP server configurations\n  - other components, such as LSP server configs\n- Usually installed from a marketplace using `/plugin`, and can be enabled or disabled as a unit.\n- Usually has a manifest at `.claude-plugin/plugin.json`.\n- Its skills are namespaced (e.g. `/my-plugin:review`) to avoid name collisions.\n\n**Which to use**\n- To connect Claude to an external system or API, use an **MCP server**.\n- To share a whole setup with your team or community (workflows, instructions, automation and connections), use a **plugin**.\n\nFor example, a \"company dev kit\" plugin might include an MCP server for your issue tracker, a skill describing how to triage tickets, and a hook that runs your linter after edits. The MCP server provides the *access*, and the plugin delivers it along with everything around it.\n\nOne practical note: MCP tool definitions and skill descriptions can both take up context, although Claude Code may defer loading MCP tools until needed. It's worth disabling plugins and servers you don't use.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 576,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 644,
+      "webSearchRequests": 0,
+      "costUSD": 0.00834,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 644,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 644,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 576,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 644,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 576,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 644,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 644
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.00834,
+  "duration_ms": 4440
+}

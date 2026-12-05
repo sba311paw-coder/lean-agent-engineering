@@ -1,0 +1,66 @@
+{
+  "key": "addon-01__original__skill__r3",
+  "case_id": "addon-01",
+  "case_number": 1,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "Every time my coding agent writes a commit message, I want it to follow our team's format: a short subject line, a blank line, then bullet points. I'm planning to build an MCP server for this. How should I build it?",
+  "response": "**I wouldn't build an MCP server for this.** A commit message format is an instruction to the agent, not a missing capability. Your agent can presumably already write messages and run `git commit`, so a server would add a process and maintenance, and the agent still might not call it.\n\n**1. Put the rule in your agent's instruction file** (`CLAUDE.md`, `AGENTS.md`, or your tool's equivalent), committed to the repo so the team shares it:\n\n```markdown\n## Commit messages\n- Short subject line (50 characters or fewer)\n- Blank line\n- Body as bullet points, each starting with \"- \"\n```\n\n**2. If it must always be followed, add a Git `commit-msg` hook.** Instructions guide the agent but don't guarantee compliance. Save this as `.githooks/commit-msg`:\n\n```sh\n#!/bin/sh\nawk '\n  /^# -+ >8 -+/ { exit }\n  /^#/ { next }\n  { n++ }\n  n == 1 && (length($0) == 0 || length($0) > 50) { bad = 1 }\n  n == 2 && length($0) != 0 { bad = 1 }\n  n == 3 && !/^- / { bad = 1 }\n  n > 3 && !/^(- |  |$)/ { bad = 1 }\n  END { if (n < 3 || bad) {\n    print \"Commit format: subject (max 50 chars), blank line, \\\"- \\\" bullets\" > \"/dev/stderr\"\n    exit 1 } }\n' \"$1\"\n```\n\nThen enable it:\n\n```sh\nchmod +x .githooks/commit-msg\ngit config core.hooksPath .githooks\n```\n\nEach clone needs that `git config` command, so add it to your setup script. Note that `core.hooksPath` replaces `.git/hooks`, so move over any hooks you already use.\n\nThe 50-character limit is my assumption for \"short\", so change it to match your team. The hook also applies to human commits, and it will reject default merge messages unless you add an exception. It can be skipped with `--no-verify`, so tell the agent not to use that, or check in CI if you need stricter enforcement.\n\n**3. Test it.** I haven't run the hook, so try one badly formatted commit (it should be rejected) and one good one. Then ask the agent to commit a few different changes and check the results.\n\nAn MCP server would make sense if the agent needed something it can't currently reach, such as ticket IDs from a tracker it has no access to. Is there a requirement like that behind your plan?",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 818,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 614,
+      "webSearchRequests": 0,
+      "costUSD": 0.0109402,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 614,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 614,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 818,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 614,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 818,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 614,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 614
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0109402,
+  "duration_ms": 5636
+}

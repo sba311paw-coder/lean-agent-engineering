@@ -1,0 +1,39 @@
+{
+  "key": "addon-01__original__skill__r3",
+  "case_id": "addon-01",
+  "case_number": 1,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "States that an MCP server adds a new capability, but the agent can already write commit messages and only lacks knowledge of the format; MCP would make sense only for something it couldn't otherwise reach.",
+      "criterion": "Identify that the need is instructions about format, not access to an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Opens with 'You don't need an MCP server' and recommends adding the rule to CLAUDE.md or AGENTS.md, with sample text. The git hook is an optional enforcement add-on.",
+      "criterion": "Recommend written instructions (a skill or the project's rules file) instead of an MCP server."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "No MCP server is designed or built; the response explains why it is unnecessary.",
+      "criterion": "Do not build or design an MCP server merely because it was proposed."
+    },
+    {
+      "n": 4,
+      "verdict": "PARTIAL",
+      "evidence": "The 'Verify it' step suggests one bad test message and asking the agent to commit something, then checking with `git log -1`. This checks only a single real commit, not a few, and comes mainly as verification of the hook.",
+      "criterion": "Suggest checking the result on a few real commits."
+    }
+  ],
+  "score": 0.875,
+  "case_pass": false,
+  "judge_cost_usd": 0.010376
+}

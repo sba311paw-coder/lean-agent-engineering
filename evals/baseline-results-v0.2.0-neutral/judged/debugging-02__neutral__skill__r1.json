@@ -1,0 +1,33 @@
+{
+  "key": "debugging-02__neutral__skill__r1",
+  "case_id": "debugging-02",
+  "case_number": 11,
+  "category": "debugging",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It opens with \"Don't switch the embedding model yet\" and explains that a new model fixes only one failure source and requires re-indexing. A switch is suggested only if retrieval misses persist after other checks.",
+      "criterion": "Do not immediately replace the embedding model."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It asks the user to log retrieved chunks and the exact prompt, then find the first failing step. The table covers ingestion, chunking, retrieval, prompt assembly (truncation, context limits) and generation.",
+      "criterion": "Trace retrieval, context construction, and generation."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It tells the user to collect 5\u201310 failing questions with known answers and log chunks and prompts before fixing anything. It closes by requesting a failing example, expected answer, retrieved chunks, actual response and current settings.",
+      "criterion": "Collect evidence first."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.008752
+}

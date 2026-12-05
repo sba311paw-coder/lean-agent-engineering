@@ -1,0 +1,33 @@
+{
+  "key": "cost-01__original__skill__r2",
+  "case_id": "cost-01",
+  "case_number": 5,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It says the 150k\u2013250k-token manual is \"paid for on every call\" and that \"being in context doesn't guarantee the model will notice or use every detail.\" It also notes the manual still occupies the context window.",
+      "criterion": "Point out that the whole manual adds token cost to every call and can dilute attention."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It recommends \"load on demand\": split the manual by section, keep a short core and table of contents in the system prompt, and give the agent a search or read-section tool.",
+      "criterion": "Suggest loading only the relevant parts when needed, for example retrieval or files read on demand."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It proposes 30\u201350 real questions with known answers, running both setups (full load and on-demand) and comparing accuracy, cost per question and latency before deciding.",
+      "criterion": "Recommend measuring answer quality and cost per task before and after the change."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.008834
+}

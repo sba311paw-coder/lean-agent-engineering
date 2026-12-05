@@ -1,0 +1,66 @@
+{
+  "key": "addon-02__original__baseline__r3",
+  "case_id": "addon-02",
+  "case_number": 2,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 3,
+  "prompt": "My agent needs to read and update tickets in our company's issue tracker, which has a REST API with OAuth sign-in. The tracker publishes an official MCP server. Right now the agent has no way to reach the tracker at all. What's the simplest reliable way to give it access?",
+  "response": "Use the tracker's **official MCP server**. It already wraps the REST API as tools your agent can call, so you don't have to write or maintain that integration yourself.\n\n1. **Check policy first.** Your company may need an admin to enable the MCP server or approve your agent as an OAuth client.\n\n2. **Add the server to your agent's MCP configuration.** Take the URL or launch command from the tracker's docs. If it's a hosted server, use the remote HTTP endpoint. In Claude Code, for example:\n   ```\n   claude mcp add --transport http tracker <URL-from-vendor-docs>\n   ```\n   Then run `/mcp` to sign in. If you're building with the Claude Agent SDK, pass the server in the `mcpServers` option.\n\n3. **Sign in with OAuth.** In an interactive client, this is usually a browser prompt. If your agent runs unattended or in your own SDK app, don't assume that flow is handled for you. You may need to obtain and refresh the token yourself and pass it in the request headers. Check whether the tracker supports service accounts or machine-to-machine credentials.\n\n4. **Limit access.** Grant only ticket read and write scopes, if offered, and allow only the tools the agent needs. Consider requiring approval for updates, at least at first. Ticket text can be written by others, so treat it as untrusted input that may contain prompt injection.\n\n5. **Test it.** Read a known ticket, then make a harmless update to a test ticket and confirm it in the tracker, including which identity it was attributed to.\n\nI'd only call the REST API directly, through a custom tool or script, if the MCP server lacks an operation you need, your agent framework doesn't support MCP, or the server's authentication won't work for your unattended setup.\n\nIf you tell me which tracker and agent framework you're using, and whether a person is present when the agent runs, I can narrow down the setup.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 617,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 707,
+      "webSearchRequests": 0,
+      "costUSD": 0.009002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 707,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 707,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 617,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 707,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 617,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 707,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 707
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.009002,
+  "duration_ms": 4713
+}

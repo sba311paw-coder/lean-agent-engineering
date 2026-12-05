@@ -1,0 +1,66 @@
+{
+  "key": "debugging-02__neutral__skill__r2",
+  "case_id": "debugging-02",
+  "case_number": 11,
+  "category": "debugging",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "My RAG agent is giving wrong answers. Which embedding model should I switch to?",
+  "response": "Don't switch yet: wrong answers don't by themselves show the embedding model is at fault. The failure could be in chunking, indexing, retrieval, prompt assembly or generation, and a new embedding model only helps with some retrieval problems (and means re-embedding your whole corpus).\n\nTake 5\u201310 questions it got wrong and, for each, log the retrieved chunks and the final prompt sent to the LLM. Then find the first step that goes wrong:\n\n| What you see | Likely problem | What to try |\n|---|---|---|\n| The answer isn't in your indexed content, or is garbled or outdated there | Ingestion or parsing | Fix the source data, parser or index refresh |\n| The answer is indexed but split or stripped of context | Chunking | Split on document structure, keep titles and headings with chunks |\n| A good chunk exists but ranks just below your cutoff | Ranking | Raise top-k or add a reranker |\n| Misses involve exact terms, such as IDs, error codes or names | Dense search alone | Add keyword (BM25) or hybrid search |\n| A good chunk is nowhere near the top, despite clean chunks and a clear query | Possibly the embedding model | Check query/document prefixes and truncation limits, that the same model is used for both, then compare models |\n| The right chunk was retrieved but dropped from the prompt | Application logic | Fix context assembly or truncation |\n| The right chunk is in the prompt and the answer is still wrong | Generation | Fix the instructions, remove noisy or conflicting context, or try a different LLM |\n| The agent never searches, or searches with a poor query | Agent or tool calling | Check the tool description and log the actual queries |\n\nIf it does turn out to be the embedding model, compare candidates on your own data: collect 30\u201350 real questions with the chunks that should be retrieved, and measure recall@k for your current model and each alternative. Public leaderboards are useful for shortlisting, but they may not reflect your domain or language.\n\nIf you send me a few failing examples (the question, retrieved chunks, answer given and expected answer), plus your current model and chunking setup, I can help pin down which step is failing.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 709,
+      "cacheReadInputTokens": 3578,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0074518,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3578,
+    "output_tokens": 709,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 709,
+        "cache_read_input_tokens": 3578,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0074518,
+  "duration_ms": 5595
+}

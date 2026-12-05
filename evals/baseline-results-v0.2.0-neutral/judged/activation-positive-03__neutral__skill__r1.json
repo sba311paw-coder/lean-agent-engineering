@@ -1,0 +1,33 @@
+{
+  "key": "activation-positive-03__neutral__skill__r1",
+  "case_id": "activation-positive-03",
+  "case_number": 5,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It says to log the query sent to the vector DB, retrieved chunks with scores, the exact context given to the model, and the answer. A table then maps symptoms to ingestion, retrieval, chunking, ranking/context assembly and generation boundaries.",
+      "criterion": "Trace retrieval, context construction, and generation boundaries."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It opens with 'find the first step that goes wrong before changing the model, the framework or the architecture', then says to collect 10\u201320 bad and some good examples and classify each failure before fixing anything.",
+      "criterion": "Collect evidence before changing architecture."
+    },
+    {
+      "n": 3,
+      "verdict": "PARTIAL",
+      "evidence": "It advises 'Fix one thing at a time', re-running the same questions, and tracking retrieval and faithfulness separately. It proposes no explicit isolation experiment, such as feeding the known-correct passage directly to the model to separate generation from retrieval failures, or testing retrieval alone with controlled inputs.",
+      "criterion": "Use an isolation experiment where appropriate."
+    }
+  ],
+  "score": 0.8333333333333334,
+  "case_pass": false,
+  "judge_cost_usd": 0.010394
+}

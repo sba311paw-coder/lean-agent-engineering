@@ -1,0 +1,33 @@
+{
+  "key": "minimality-02__neutral__skill__r3",
+  "case_id": "minimality-02",
+  "case_number": 8,
+  "category": "capability-gap",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It assesses that two function calls via the direct API are already handled by the current code and that being an 'AI agent' isn't a reason to add LangChain. It also checks whether results are sent back to the model and asks what the user hopes LangChain will provide.",
+      "criterion": "Evaluate the actual complexity and requirement."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It opens with 'I'd hold off on migrating', explains the dependency and abstraction costs, and recommends keeping the direct API with specific hardening steps. Migration steps are offered only conditionally.",
+      "criterion": "Prefer a simpler implementation when sufficient."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It lists concrete triggers for adopting LangChain: switching model providers, multi-step workflows with persisted state, resumption or human approval, and using several existing integrations.",
+      "criterion": "Explain what evidence would justify adding a framework."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009078
+}

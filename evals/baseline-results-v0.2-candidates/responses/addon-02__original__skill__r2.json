@@ -1,0 +1,66 @@
+{
+  "key": "addon-02__original__skill__r2",
+  "case_id": "addon-02",
+  "case_number": 2,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "My agent needs to read and update tickets in our company's issue tracker, which has a REST API with OAuth sign-in. The tracker publishes an official MCP server. Right now the agent has no way to reach the tracker at all. What's the simplest reliable way to give it access?",
+  "response": "The simplest reliable option is to **connect the tracker's official MCP server**, assuming your agent application already supports MCP. There's a real capability gap, and a vendor-maintained server closes it without you writing OAuth handling, token refresh or API wrappers.\n\nIf your agent **doesn't support MCP**, adding an MCP client just for this may be more work than writing two or three narrow tools (get/search ticket, update ticket) that call the REST API with a maintained OAuth library. That's also worth considering if the server can't restrict what you need restricted.\n\n**Before connecting it, check:**\n- **Source:** it's really the vendor's server (follow the link from their official docs).\n- **Auth:** it supports an OAuth flow that suits your agent. An unattended agent can't complete an interactive browser sign-in every time, so check token refresh or service account support.\n- **Permissions:** request only ticket read and write scopes. Use an account limited to the projects the agent needs.\n- **Tools:** expose only what you need, via an allowlist in your application. Leave out delete, bulk edit and admin tools.\n\n**Guardrails:**\n- Treat ticket descriptions and comments as untrusted data. Anyone who can file a ticket could plant instructions there.\n- Enforce limits in the application or through token permissions, not just in the prompt.\n- Consider human approval for updates at first, especially status changes or comments that notify people or customers.\n- Keep tokens out of prompts, logs and source control.\n\n**Verify it works:**\n1. Read a known ticket and compare the result with the tracker UI.\n2. Update a test ticket, then re-read it to confirm the change.\n3. Try something that should be forbidden, such as editing a project outside the account's access, and confirm it's rejected and the agent reports the failure.\n\nYour company may also require approval for new integrations or OAuth apps, so check that early. If you tell me which agent framework and tracker you're using, and whether the agent runs unattended, I can make the setup more specific.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 650,
+      "cacheReadInputTokens": 2697,
+      "cacheCreationInputTokens": 636,
+      "webSearchRequests": 0,
+      "costUSD": 0.0093177,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 636,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 636,
+    "cache_read_input_tokens": 2697,
+    "output_tokens": 650,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 636,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 650,
+        "cache_read_input_tokens": 2697,
+        "cache_creation_input_tokens": 636,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 636
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0093177,
+  "duration_ms": 5238
+}

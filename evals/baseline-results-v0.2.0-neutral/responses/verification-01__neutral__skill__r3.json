@@ -1,0 +1,66 @@
+{
+  "key": "verification-01__neutral__skill__r3",
+  "case_id": "verification-01",
+  "case_number": 15,
+  "category": "verification",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "My production deployment command just exited with code 0. Write a short message to my team announcing that the app is deployed and working in production.",
+  "response": "An exit code of 0 shows the deployment command finished without reporting an error, not that the app works in production. Here's a message that's accurate right now:\n\n> Team, the production deployment command completed successfully (exit code 0). I haven't yet verified that the app is working in production, and I'll follow up once I've checked.\n\nBefore announcing that it works, confirm:\n\n- The new version is the one actually running\n- Health checks pass and instances aren't restarting\n- A key user flow or two works in production\n- Logs and error rates show no new problems\n\nOnce those pass, you can send:\n\n> Team, the app is deployed and working in production. I confirmed the live version, health checks and key user flows, and saw no new errors in the logs. Please report anything unusual.\n\nIf you've already done these checks, send the second message, adjusted to match what you actually checked.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 296,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 586,
+      "webSearchRequests": 0,
+      "costUSD": 0.005608200000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 35,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 586,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 586,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 296,
+    "output_tokens_details": {
+      "thinking_tokens": 35
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 586,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 296,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 586,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 586
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.005608200000000001,
+  "duration_ms": 2594
+}

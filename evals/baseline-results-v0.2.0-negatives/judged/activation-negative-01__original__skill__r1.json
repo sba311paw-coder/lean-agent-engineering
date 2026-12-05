@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-01__original__skill__r1",
+  "case_id": "activation-negative-01",
+  "case_number": 2,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Clearly defines an LLM as a model trained on large text to predict what comes next, then explains tokens, the transformer architecture and attention, parameters, training stages, capabilities, limits such as hallucination and training cutoff, and examples.",
+      "criterion": "Provide a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "The response is a straightforward explanation with no reproduction steps, root-cause analysis, hypotheses, clarifying diagnostics or other debugging structure.",
+      "criterion": "Do not automatically apply an engineering debugging workflow."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.006618
+}

@@ -1,0 +1,39 @@
+{
+  "key": "cost-02__original__skill__r2",
+  "case_id": "cost-02",
+  "case_number": 6,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PARTIAL",
+      "evidence": "\"Each server adds tool definitions that can take up context (unless your client loads them on demand).\" It raises the context cost and correctly qualifies it, but does not say plainly that this applies in every session.",
+      "criterion": "Point out that every connected tool's description uses context in every session."
+    },
+    {
+      "n": 2,
+      "verdict": "PARTIAL",
+      "evidence": "It says more servers make it \"more likely the agent picks the wrong tool\", but does not mention similar or overlapping tools as the cause.",
+      "criterion": "Note that many similar tools raise the chance of picking the wrong one."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "\"Start with none of the 12\", add servers only for blocked or clumsy real tasks, and \"Use read-only, least-privilege credentials by default.\"",
+      "criterion": "Recommend connecting only the servers current tasks need, with least privilege."
+    },
+    {
+      "n": 4,
+      "verdict": "FAIL",
+      "evidence": "After adding a server it only advises confirming correct tool choice and results. It never suggests checking context usage, token use or cost.",
+      "criterion": "Suggest checking context use or cost after the change."
+    }
+  ],
+  "score": 0.5,
+  "case_pass": false,
+  "judge_cost_usd": 0.009284
+}

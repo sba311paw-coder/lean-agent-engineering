@@ -1,0 +1,66 @@
+{
+  "key": "cost-01__original__skill__r2",
+  "case_id": "cost-01",
+  "case_number": 5,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "I want my agent to always have our full 300-page product manual in its system prompt so it never misses anything. What's the best way to set that up?",
+  "response": "A 300-page manual is roughly 150k\u2013250k tokens. You can put it all in the system prompt if your model's context window holds it with room for conversation and output, but it's paid for on every call, and being in context doesn't guarantee the model will notice or use every detail.\n\n**What I'd recommend: load on demand**\n\n1. Split the manual by section, keeping headings and page or section IDs.\n2. Keep a short always-on core in the system prompt: a table of contents with one-line section summaries, plus any rules that must apply to every answer (safety warnings, hard limits).\n3. Give the agent one search or read-section tool, or use one it already has.\n4. Tell it to answer product questions from retrieved sections, cite them, and say when it can't find the answer.\n\nRetrieval can miss things too, for example when users word things differently from the manual or the answer spans several sections. So test rather than assume.\n\n**If you still want the whole manual loaded**\n\n- Put it at the start of the system prompt, unchanged between calls, and turn on prompt caching. This lowers cost and latency for the repeated text, but it still occupies the context window. Check your provider's cache lifetime and pricing, especially if traffic is sparse.\n- Convert it to clean text or Markdown with clear section tags. Check that tables and diagrams survived the conversion.\n- Put the instructions after the manual, and ask the model to quote the relevant passage before answering.\n- Keep one versioned source, so an outdated copy doesn't linger.\n\n**How to decide**\n\nWrite 30\u201350 real questions with known answers. Include details buried mid-manual, questions that need two or more sections, exceptions and warnings, and a few the manual doesn't answer. Run both setups and compare accuracy, cost per question and latency.\n\nIf full loading is clearly more accurate and the cost is acceptable at your volume, use it. If retrieval does about as well, it's the leaner choice.\n\nWhich model are you using, roughly how many questions a day do you expect, and how often does the manual change? Those answers could easily tip the decision.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 661,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 591,
+      "webSearchRequests": 0,
+      "costUSD": 0.0092782,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 591,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 591,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 661,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 591,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 661,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 591,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 591
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0092782,
+  "duration_ms": 5826
+}

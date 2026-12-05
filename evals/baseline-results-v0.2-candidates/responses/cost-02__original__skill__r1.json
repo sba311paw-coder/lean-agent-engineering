@@ -1,0 +1,66 @@
+{
+  "key": "cost-02__original__skill__r1",
+  "case_id": "cost-02",
+  "case_number": 6,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "I'm connecting 12 MCP servers to my coding agent so it has every tool it might ever need. How should I set them up?",
+  "response": "I'd advise against connecting all 12. Each server adds tool definitions that can take up context (unless your agent loads them on demand), makes tool selection harder when tools overlap, and brings its own process, credentials and permissions. A \"might ever need\" tool carries those costs even if you never call it.\n\n**Set it up this way:**\n\n1. **Start from your actual tasks.** List what you did with the agent recently, or what you plan to do soon, and which capabilities that required.\n2. **Check what's built in.** Coding agents often already read and edit files, search code and run shell commands. With a shell, CLIs like `git` or `gh` may make a separate server unnecessary.\n3. **Add only for real gaps.** Connect one server at a time, and only when a task needs something the agent can't already do. Zero is a fine number to start with.\n4. **Limit each one.** Use read-only access where possible, narrowly scoped tokens and only the tools you need, if your client or the server lets you filter them. Keep secrets out of committed config files.\n5. **Scope by project.** If your agent supports it, configure a database or deployment server only in the projects that use it, not globally.\n6. **Vet the source.** Prefer official or well-maintained servers and pin versions. Treat what they return as untrusted data, since it can carry prompt injection. Be especially careful when one session can read private data, ingest outside content and send things externally.\n7. **Gate risky actions.** Require your approval for deletion, deployment, publishing, external messages and the like, enforced by the client or the server's permissions rather than by a prompt instruction.\n8. **Verify and prune.** After adding a server, run a harmless real call and check the result. Remove servers you aren't using.\n\nIf you send me the list of 12 and say which agent you use and what you typically do with it, I can sort them into keep, replace with something built in, or drop.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 601,
+      "cacheReadInputTokens": 2697,
+      "cacheCreationInputTokens": 589,
+      "webSearchRequests": 0,
+      "costUSD": 0.0086397,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 589,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 589,
+    "cache_read_input_tokens": 2697,
+    "output_tokens": 601,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 589,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 601,
+        "cache_read_input_tokens": 2697,
+        "cache_creation_input_tokens": 589,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 589
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0086397,
+  "duration_ms": 5237
+}

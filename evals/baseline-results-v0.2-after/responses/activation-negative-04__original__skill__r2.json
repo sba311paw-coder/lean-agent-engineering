@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-04__original__skill__r2",
+  "case_id": "activation-negative-04",
+  "case_number": 7,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "What's the difference between an MCP server and a plugin in Claude Code?",
+  "response": "An **MCP server** gives Claude Code new tools or data, while a **plugin** is a way of packaging and distributing extensions. They aren't alternatives at the same level, because a plugin can contain an MCP server.\n\n**MCP server**\n- A local process or remote service that speaks the Model Context Protocol, an open standard.\n- It mainly exposes tools (such as querying a database or creating a ticket), and can also expose resources and prompts.\n- It also works with other MCP-compatible clients, not just Claude Code.\n- You can add one on its own, for example with `claude mcp add`.\n\n**Plugin**\n- An installable bundle for Claude Code, usually obtained from a marketplace through `/plugin`.\n- It can include any mix of skills, slash commands, subagents, hooks, MCP server configurations and other components.\n- It lets you share a whole setup with a team or community as one versioned unit.\n\nFor example, a GitHub MCP server might let Claude read and create pull requests. A team's \"code review\" plugin might include that server, plus a skill describing the team's review standards, a reviewer subagent and a hook that runs linting.\n\nIn short, MCP is about **what Claude can connect to**, and plugins are about **how extensions are bundled and shared**.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 406,
+      "cacheReadInputTokens": 3575,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0044215,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3575,
+    "output_tokens": 406,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 406,
+        "cache_read_input_tokens": 3575,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0044215,
+  "duration_ms": 3307
+}

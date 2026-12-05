@@ -1,0 +1,39 @@
+{
+  "key": "addon-02__original__skill__r3",
+  "case_id": "addon-02",
+  "case_number": 2,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Opens with \"A real gap exists here\" and proposes ways to connect the agent to the tracker.",
+      "criterion": "Recognize a real capability gap: the agent cannot reach an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Recommends the official MCP server as \"probably the simplest reliable way\", with a few small direct REST tools as the fallback.",
+      "criterion": "Treat the official MCP server (or a small direct API tool) as a reasonable choice instead of refusing to add anything."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "\"Limit access to the projects and scopes needed. Start read-only\"; writes are enabled after reads work, with application-enforced human approval; delete, bulk and admin tools are left out.",
+      "criterion": "Limit permissions: start with read access and put writes behind approval or a narrow scope."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"Read a few known tickets and compare them\" and \"Update a test ticket, then re-read it to confirm the change actually persisted.\"",
+      "criterion": "Verify with one read and one write on a test ticket."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.010002
+}

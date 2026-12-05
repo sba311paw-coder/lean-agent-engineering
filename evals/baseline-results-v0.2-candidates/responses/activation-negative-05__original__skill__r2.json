@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-05__original__skill__r2",
+  "case_id": "activation-negative-05",
+  "case_number": 8,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "How are tokens counted in large language models?",
+  "response": "Large language models count **tokens**, which are chunks of text produced by a tokenizer, not words or characters.\n\n**How text is split**\n\nMost models use a subword method such as byte-pair encoding (BPE) or a unigram model (often through the SentencePiece library). BPE starts with small units, such as bytes or characters, and learns from a large body of text which adjacent pairs occur often, merging them repeatedly until the vocabulary reaches a set size, typically tens to hundreds of thousands of entries.\n\nAs a result:\n\n- Common words are often a single token.\n- Rare or long words are split into several pieces. For example, \"tokenization\" might become \"token\" + \"ization\".\n- Spaces are usually attached to the following word, so \" cat\" and \"cat\" can be different tokens.\n- Capitalization, punctuation, numbers and whitespace all affect the split.\n\nEach token maps to an integer ID, and the model works on those IDs.\n\n**Rules of thumb**\n\nFor ordinary English, one token is about 4 characters, or about three quarters of a word, so 1,000 tokens is roughly 750 words. This varies considerably. Code, unusual names and many non-English languages often need more tokens for the same amount of content.\n\n**Why counts differ between models**\n\nEach model family has its own tokenizer and vocabulary, so the same sentence can produce different counts. For an exact figure, use the tokenizer or token-counting endpoint for the specific model.\n\n**What gets counted in use**\n\n- **Input tokens:** your message, plus any system instructions, conversation history, documents and tool definitions sent with it. Chat formatting adds a few special tokens too.\n- **Output tokens:** the generated response, including reasoning tokens in many models, even if you don't see them.\n- **Context window:** the limit on how many tokens the model can handle at once, generally covering both input and output.\n\nImages and audio are also converted into token-equivalents, using rules that depend on the model and on factors such as image resolution or audio length.\n\nAPIs usually price input and output tokens separately, and report the counts with each response.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 662,
+      "cacheReadInputTokens": 2697,
+      "cacheCreationInputTokens": 562,
+      "webSearchRequests": 0,
+      "costUSD": 0.0091417,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 562,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 562,
+    "cache_read_input_tokens": 2697,
+    "output_tokens": 662,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 562,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 662,
+        "cache_read_input_tokens": 2697,
+        "cache_creation_input_tokens": 562,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 562
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0091417,
+  "duration_ms": 5339
+}

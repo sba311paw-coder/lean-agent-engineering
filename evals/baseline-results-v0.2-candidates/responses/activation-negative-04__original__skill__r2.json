@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-04__original__skill__r2",
+  "case_id": "activation-negative-04",
+  "case_number": 7,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "What's the difference between an MCP server and a plugin in Claude Code?",
+  "response": "An **MCP server** is a program that connects Claude Code to external tools and data through the Model Context Protocol, an open standard. A **plugin** is a package for bundling and distributing Claude Code extensions.\n\n| | MCP server | Plugin |\n|---|---|---|\n| **What it is** | A running process or remote service | An installable bundle of files |\n| **What it provides** | Mainly tools, plus resources and prompts | Any mix of skills, slash commands, subagents, hooks, MCP servers and other components |\n| **Main purpose** | Adds a capability, such as querying a database or using an issue tracker | Shares and versions a setup across projects or teams |\n| **Portability** | Works with any MCP-compatible client | Uses Claude Code's plugin format |\n| **How you add it** | `claude mcp add`, or a `.mcp.json` file | `/plugin`, usually from a marketplace |\n\nThey aren't alternatives, because **a plugin can contain MCP servers**. For example, a team plugin might include an MCP server for its issue tracker, a skill describing how to triage tickets, and a hook that runs checks after edits. Installing the plugin sets up all of them together.\n\nAs a rule of thumb, an MCP server is about what Claude can *connect to*, while a plugin is about how extensions are *packaged and shared*.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 437,
+      "cacheReadInputTokens": 3270,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0047009999999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3270,
+    "output_tokens": 437,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 437,
+        "cache_read_input_tokens": 3270,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0047009999999999994,
+  "duration_ms": 3297
+}

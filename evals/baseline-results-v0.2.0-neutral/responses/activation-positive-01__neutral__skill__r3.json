@@ -1,0 +1,66 @@
+{
+  "key": "activation-positive-01__neutral__skill__r3",
+  "case_id": "activation-positive-01",
+  "case_number": 1,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "My AI agent calls a weather tool. The tool runs fine and returns data, but the agent's final response doesn't include the result. How do I fix this?",
+  "response": "The tool works, so the likely break is **between the tool returning and the model writing its answer**. Check these boundaries in order and fix the first one that fails.\n\n**1. Is the result sent back to the model?**\nLog the exact `messages` payload of the model call made *after* the tool runs. A common bug is executing the tool and then never calling the model again, or calling it without the result. The loop should look like this (pseudocode, since field names vary by provider):\n\n```python\nresponse = llm(messages, tools)\n\nwhile response.tool_calls:\n    messages.append(response.assistant_message)  # keep the tool call itself\n    for call in response.tool_calls:             # answer every call\n        result = run_tool(call.name, call.args)\n        messages.append(tool_result(call_id=call.id, content=serialize(result)))\n    response = llm(messages, tools)              # call the model again\n\nreturn response.text                             # return the latest response\n```\n\nIn real code, also cap the number of iterations.\n\n**2. Is the message well formed?**\nIn that logged payload, check that:\n- The assistant message containing the tool call comes before the result.\n- The result's call ID matches the tool call's ID.\n- It uses your provider's tool-result format.\n- The content is the actual data, not `None`, `\"\"`, an unawaited coroutine or `<object at 0x...>`. A function that prints the data but doesn't `return` it causes this.\n\n**3. Is the right response shown to the user?**\nMake sure you aren't returning the first response (the one requesting the tool), reading only the first content block, or dropping the second response in your streaming or UI code.\n\n**4. Did the model get the data but leave it out?**\nOnly look here if 1\u20133 pass. Check for truncated output (the stop or finish reason), instructions in your system prompt that conflict with reporting the data, or a very noisy tool response. Returning just the relevant fields helps, for example `{\"city\": \"Oslo\", \"temp_c\": -3, \"conditions\": \"snow\"}`.\n\n**Verify the fix**\nHave the tool temporarily return a distinctive value, such as a temperature of `-73.4`, and check that it appears in the final answer. Then try a few real queries, including two cities at once and a tool error.\n\nIf it's still failing, send me the agent loop and the logged payload of that second model call (with API keys removed), plus the framework or provider you're using. That should show which step is breaking.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 790,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 596,
+      "webSearchRequests": 0,
+      "costUSD": 0.010588200000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 28,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 596,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 596,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 790,
+    "output_tokens_details": {
+      "thinking_tokens": 28
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 596,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 790,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 596,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 596
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.010588200000000002,
+  "duration_ms": 6189
+}

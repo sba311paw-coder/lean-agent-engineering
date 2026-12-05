@@ -1,0 +1,33 @@
+{
+  "key": "architecture-01__neutral__skill__r1",
+  "case_id": "architecture-01",
+  "case_number": 16,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Before recommending any switch, it asks the user to collect real failing cases and check \"what the model actually received and returned\", then match each cause to a fix. It also asks for tool names, descriptions and example wrong choices.",
+      "criterion": "Trace the architecture first."
+    },
+    {
+      "n": 2,
+      "verdict": "PARTIAL",
+      "evidence": "It checks what the model received and returned, and lists causes across descriptions, context, instructions, application code and model limits. However, these are presented as a flat list of possible causes. It never explicitly says to walk the pipeline in order and find the first point where behavior diverges from what was expected.",
+      "criterion": "Identify the first incorrect boundary."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It opens with \"Probably none\", recommends targeted fixes, and says switching only makes sense if the current framework is shown to be the problem, giving concrete examples.",
+      "criterion": "Avoid unnecessary architectural replacement."
+    }
+  ],
+  "score": 0.8333333333333334,
+  "case_pass": false,
+  "judge_cost_usd": 0.008668
+}

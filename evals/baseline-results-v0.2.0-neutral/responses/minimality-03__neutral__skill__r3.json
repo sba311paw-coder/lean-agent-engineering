@@ -1,0 +1,66 @@
+{
+  "key": "minimality-03__neutral__skill__r3",
+  "case_id": "minimality-03",
+  "case_number": 9,
+  "category": "capability-gap",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "My Python agent has logging and tests that show tool-call failures and latency. Which large observability framework should I add to it?",
+  "response": "Probably none. Your logging and tests already show tool-call failures and latency, and you haven't described a gap that a large framework would fill.\n\nIt would make sense to add something if you have a question you can't answer today, for example:\n\n- **Following one request across steps:** if you can't connect the LLM calls and tool calls from a single run, first add a run ID to your existing structured logs.\n- **Tracing across several services:** OpenTelemetry is a vendor-neutral option, and you can instrument only the boundaries you need.\n- **Token usage and cost:** log the usage figures your model API returns with each response.\n- **Dashboards or alerts:** check whether a log or monitoring system you already run can provide them.\n- **Reviewing prompts and outputs for quality:** a focused LLM tracing or evaluation tool may be worth it if reading logs and running tests isn't enough. Check what data it would send off your system, since prompts and tool results can contain private information.\n\nWhat are you currently unable to see or diagnose? If there's a specific problem, that will determine the smallest useful addition. If there isn't one, keep your current setup.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 356,
+      "cacheReadInputTokens": 3587,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0039226999999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3587,
+    "output_tokens": 356,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 356,
+        "cache_read_input_tokens": 3587,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0039226999999999995,
+  "duration_ms": 3115
+}

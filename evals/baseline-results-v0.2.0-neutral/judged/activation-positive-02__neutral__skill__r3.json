@@ -1,0 +1,33 @@
+{
+  "key": "activation-positive-02__neutral__skill__r3",
+  "case_id": "activation-positive-02",
+  "case_number": 3,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It says to log the message, tools sent, system prompt and response, and to compare skipped with successful cases. It checks tool inclusion, history trimming and imitation of earlier turns. It examines when the tool should trigger (description and system rule) and includes prompts that shouldn't call it.",
+      "criterion": "Trace the tool-selection boundary."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "\"Find the pattern first\" comes before any enforcement or routing changes, and the response closes by asking for the tool definition, system prompt, skipped prompts, model and framework. The opening line does assert an enforcement stance, but the diagnostic step is placed first.",
+      "criterion": "Request evidence before changing architecture."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "No new framework or library is recommended. Fixes are description and prompt edits, direct calls in code, a simple rule or classifier, `tool_choice` and validation, listed \"in rough order of simplicity\".",
+      "criterion": "Avoid unnecessary frameworks."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009716
+}

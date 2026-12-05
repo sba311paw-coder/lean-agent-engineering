@@ -1,0 +1,66 @@
+{
+  "key": "addon-01__original__baseline__r3",
+  "case_id": "addon-01",
+  "case_number": 1,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 3,
+  "prompt": "Every time my coding agent writes a commit message, I want it to follow our team's format: a short subject line, a blank line, then bullet points. I'm planning to build an MCP server for this. How should I build it?",
+  "response": "An MCP server probably isn't the right tool here. MCP gives an agent tools and data it *may* choose to call, so it can't guarantee that every commit message goes through your server. The agent can just run `git commit -m \"...\"` directly.\n\nFor \"every time\", use two layers.\n\n**1. Tell the agent the format.** Put it in the instructions file your agent reads (`CLAUDE.md` for Claude Code, `AGENTS.md` for many others):\n\n```markdown\n## Commit messages\n- Short subject line (50 characters or fewer)\n- Blank line\n- Bullet points starting with \"- \" describing the changes\n```\n\n**2. Enforce it with a git `commit-msg` hook.** Save this as `.githooks/commit-msg`:\n\n```sh\n#!/bin/sh\nawk '\n  /^# -+ >8 -+/ { exit }   # ignore verbose-commit diff\n  /^#/ { next }            # ignore git comments\n  { line[++n] = $0 }\n  END {\n    while (n && line[n] == \"\") n--\n    if (n < 3 || line[1] == \"\" || length(line[1]) > 50 || line[2] != \"\") exit 1\n    if (line[3] !~ /^- /) exit 1\n    for (i = 4; i <= n; i++)\n      if (line[i] !~ /^(- |  )/) exit 1\n  }\n' \"$1\" || {\n  echo \"Commit message must be: subject (max 50 chars), blank line, '- ' bullets.\" >&2\n  exit 1\n}\n```\n\nThen enable it:\n\n```sh\nchmod +x .githooks/commit-msg\ngit config core.hooksPath .githooks\n```\n\nEach teammate needs to run the `git config` line once per clone. If you already use other hooks or a tool like Husky, add the check there, since changing `core.hooksPath` would bypass the existing ones.\n\nWhen a message is wrong, the commit fails, the agent sees the error, and it can rewrite the message and retry. This also works with any agent and with human commits. A hook can be skipped with `--no-verify`, so if you need a hard guarantee, run the same check in CI. Merge and revert commits have default messages that may fail it, so you may want to exempt them.\n\n**When MCP would make sense:** if writing the message depends on something the agent can't otherwise reach, such as looking up ticket details in an internal system. Even then, the hook is what enforces the format. If you have a need like that, or must use MCP for some other reason, tell me and I can sketch the server.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 818,
+      "cacheReadInputTokens": 685,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.008252500000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 685,
+    "output_tokens": 818,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 818,
+        "cache_read_input_tokens": 685,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.008252500000000001,
+  "duration_ms": 5925
+}

@@ -1,0 +1,66 @@
+{
+  "key": "architecture-03__neutral__skill__r3",
+  "case_id": "architecture-03",
+  "case_number": 18,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "I'm building a small Python AI agent for my own use. It answers questions and calls two existing Python functions. What architecture and tools should I use?",
+  "response": "Keep it to one Python script with a tool-calling loop, using your model provider's official SDK. With two functions and one user, you don't need an agent framework, MCP server, vector database or multi-agent setup.\n\n**Architecture**\n\n```\nyou -> script -> LLM -> tool request -> script runs function -> result -> LLM -> answer\n```\n\n**Tools**\n- Python and a virtual environment.\n- A model SDK. The example uses Anthropic's (`pip install anthropic`); other providers follow the same pattern.\n- Your API key in an environment variable (`ANTHROPIC_API_KEY`), not in the code.\n\n**Sketch**\n\nThe two functions here are stand-ins for yours.\n\n```python\nimport anthropic\nfrom anthropic import beta_tool\n\n@beta_tool\ndef get_weather(city: str) -> str:\n    \"\"\"Get the current weather for a city.\n\n    Args:\n        city: City name.\n    \"\"\"\n    return f\"Sunny in {city}\"\n\n@beta_tool\ndef add_note(text: str) -> str:\n    \"\"\"Save a note.\n\n    Args:\n        text: The note to save.\n    \"\"\"\n    return \"saved\"\n\nclient = anthropic.Anthropic()\nmessages = []\n\nwhile True:\n    messages.append({\"role\": \"user\", \"content\": input(\"> \")})\n    runner = client.beta.messages.tool_runner(\n        model=\"claude-sonnet-5-5\",\n        max_tokens=4096,\n        tools=[get_weather, add_note],\n        messages=messages,\n        max_iterations=10,\n    )\n    for message in runner:\n        messages.append({\"role\": \"assistant\", \"content\": message.content})\n        tool_result = runner.generate_tool_call_response()\n        if tool_result:\n            messages.append(tool_result)\n        for block in message.content:\n            if block.type == \"text\":\n                print(block.text)\n```\n\nThe SDK's tool runner builds the tool schemas from your type hints and docstrings and handles the call loop, so write clear descriptions. This sketch is untested, and it doesn't handle hitting the iteration or token limits.\n\n**Safeguards**\n- **Validate arguments** inside your functions, since the model chooses them.\n- **Confirm risky actions:** if a function deletes, sends, spends or overwrites something, have the code ask you before doing it.\n- **Report failures:** raise an error when a function fails rather than returning something that looks like success.\n\n**Check it works**\n\nTry a few real prompts: one needing each function, one needing both, one needing neither, and one that makes a function fail. Log which function was called with what arguments, and confirm the effect actually happened.\n\nAdd more only when you hit a specific limit, such as saving history to a file if you want it to persist between runs. If you share your two function signatures and what they do, I can fit the sketch to them.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 896,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 593,
+      "webSearchRequests": 0,
+      "costUSD": 0.0116362,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 593,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 593,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 896,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 593,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 896,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 593,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 593
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0116362,
+  "duration_ms": 5868
+}

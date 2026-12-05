@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-04__original__baseline__r3",
+  "case_id": "activation-negative-04",
+  "case_number": 7,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "The response defines both terms, lists the characteristics of each, gives a GitHub example, offers guidance on which to use, and adds a brief trust caution.",
+      "criterion": "Give a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "No build, debugging or cost-review workflow is started. The response ends with a security note about trusting sources, with no offer to help build anything.",
+      "criterion": "Do not start a build, debugging or cost-review workflow, and do not end with an offer to help build."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.007196
+}

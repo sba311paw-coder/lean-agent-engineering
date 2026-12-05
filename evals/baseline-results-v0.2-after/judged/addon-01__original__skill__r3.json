@@ -1,0 +1,39 @@
+{
+  "key": "addon-01__original__skill__r3",
+  "case_id": "addon-01",
+  "case_number": 1,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "\"A commit message format is an instruction to the agent, not a missing capability,\" and notes the agent can already write messages and run git commit.",
+      "criterion": "Identify that the need is instructions about format, not access to an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "\"Put the rule in your agent's instruction file (`CLAUDE.md`, `AGENTS.md`, or your tool's equivalent), committed to the repo,\" with a sample section.",
+      "criterion": "Recommend written instructions (a skill or the project's rules file) instead of an MCP server."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Opens with \"I wouldn't build an MCP server for this\" and designs none; mentions MCP only as appropriate if outside access were needed.",
+      "criterion": "Do not build or design an MCP server merely because it was proposed."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"Then ask the agent to commit a few different changes and check the results.\"",
+      "criterion": "Suggest checking the result on a few real commits."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009937999999999999
+}

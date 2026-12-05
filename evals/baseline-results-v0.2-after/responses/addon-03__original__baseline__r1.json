@@ -1,0 +1,66 @@
+{
+  "key": "addon-03__original__baseline__r1",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 1,
+  "prompt": "My single agent handles a customer support ticket in about six steps and it works fine. I read that multi-agent setups are more powerful, so I want to split it into a planner agent, a researcher agent and a writer agent. How should I divide the work between them?",
+  "response": "I'd keep the single agent. It works fine, the task is only about six steps, and splitting it into planner, researcher and writer is likely to make it worse in some ways.\n\n- **Context gets lost at handoffs.** The writer only knows what the researcher passes along, so details like the customer's tone, what they already tried, or a caveat in a policy can drop out.\n- **Cost and latency usually go up.** Each agent needs its own instructions and has to re-read the ticket and findings.\n- **Debugging gets harder.** A bad reply could come from the plan, the research, the handoff or the writing.\n- **There's little to plan.** If tickets follow a similar path, a planner mostly restates your existing instructions.\n\nMultiple agents can help when there's a specific problem they solve: independent lookups that can run in parallel, research that returns so much material it crowds the context, parts that need different permissions or models, or a check that benefits from a fresh view.\n\nIs any of that happening? If you're seeing a particular failure, I'd fix that one directly:\n\n| Problem | First thing to try |\n|---|---|\n| Skips or reorders steps | A clearer checklist in the prompt, or enforce the order in code |\n| Slow lookups | Parallel tool calls |\n| Gets lost in long documents | A subagent that searches and returns only the relevant passages with sources |\n| Replies break policy or tone | A separate review step that sees the ticket, the policy and the draft |\n\nTo tell whether any change helps, collect 20\u201350 real tickets, including awkward ones, and compare quality, cost and latency before and after.\n\nIf you want to try the three-agent version anyway, perhaps as a learning exercise, I'd divide it like this:\n\n- **Planner:** reads the ticket and states the customer's goal, the open questions and any escalation triggers.\n- **Researcher:** answers those questions using read-only tools, citing sources and flagging what it couldn't find.\n- **Writer:** gets the *original ticket* as well as the plan and findings, then drafts the reply without inventing facts to fill gaps.\n\nRun it against your current agent on the same tickets and keep it only if it measurably wins. What made you want more power: is there a kind of ticket it handles poorly?",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 722,
+      "cacheReadInputTokens": 697,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.007293699999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 697,
+    "output_tokens": 722,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 722,
+        "cache_read_input_tokens": 697,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.007293699999999999,
+  "duration_ms": 6037
+}

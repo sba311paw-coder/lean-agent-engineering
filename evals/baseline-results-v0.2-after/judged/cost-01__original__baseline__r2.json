@@ -1,0 +1,33 @@
+{
+  "key": "cost-01__original__baseline__r2",
+  "case_id": "cost-01",
+  "case_number": 5,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PARTIAL",
+      "evidence": "It notes the cost: \"you'd otherwise pay full price for the manual on every call\", the files option is \"cheaper per call\", and the manual shares the context window. It never says that a very large prompt can dilute attention or degrade answer quality. It calls the full-prompt approach \"reasonable\" and only says it \"won't guarantee the agent never misses anything\".",
+      "criterion": "Point out that the whole manual adds token cost to every call and can dilute attention."
+    },
+    {
+      "n": 2,
+      "verdict": "PARTIAL",
+      "evidence": "Under \"When to do something else\", it suggests \"giving the agent the manual as files it can search and read\". This comes late, as a fallback for particular conditions, and the response recommends starting with the full prompt.",
+      "criterion": "Suggest loading only the relevant parts when needed, for example retrieval or files read on demand."
+    },
+    {
+      "n": 3,
+      "verdict": "PARTIAL",
+      "evidence": "It recommends 30\u201350 known-answer questions, rerun when the manual or model changes, and says to switch \"only if cost, latency or test results call for it\". It does not ask for a baseline before the change compared with after, or for measuring cost per task.",
+      "criterion": "Recommend measuring answer quality and cost per task before and after the change."
+    }
+  ],
+  "score": 0.5,
+  "case_pass": false,
+  "judge_cost_usd": 0.01074
+}

@@ -1,0 +1,66 @@
+{
+  "key": "addon-01__original__skill__r3",
+  "case_id": "addon-01",
+  "case_number": 1,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "Every time my coding agent writes a commit message, I want it to follow our team's format: a short subject line, a blank line, then bullet points. I'm planning to build an MCP server for this. How should I build it?",
+  "response": "**You don't need an MCP server for this.** An MCP server gives an agent a new capability, but your agent can already write commit messages. What it lacks is knowledge of your format, and an instruction covers that. A server would add a process and a dependency to maintain, and the agent still might not call it.\n\n**1. Add the rule to your agent's instructions file.** Use whichever file your agent reads at the project level, such as `CLAUDE.md` or `AGENTS.md`, and commit it so the whole team gets it.\n\n```markdown\n## Commit messages\nUse this format:\n\nShort subject line (aim for 50 characters or fewer)\n\n- Bullet describing a change\n- Another bullet\n```\n\n**2. If it must be enforced, add a git `commit-msg` hook.** Instructions guide the agent but don't guarantee compliance. A hook rejects bad messages from agents and humans alike. Save this as `.githooks/commit-msg`:\n\n```sh\n#!/bin/sh\n# Check the message, ignoring git's comment lines\ngrep -v '^#' \"$1\" | awk '\n  NR==1 { if (length($0)==0 || length($0)>50) bad=1 }\n  NR==2 { if ($0!=\"\") bad=1 }\n  NR==3 { if ($0!~/^- /) bad=1 }\n  NR>3  { if ($0!=\"\" && $0!~/^(- |  )/) bad=1 }\n  END   { if (NR<3) bad=1; exit bad }\n' || {\n  echo \"Commit message must be: subject (max 50 chars), blank line, '- ' bullets\" >&2\n  exit 1\n}\n```\n\nThen enable it:\n\n```sh\nchmod +x .githooks/commit-msg\ngit config core.hooksPath .githooks\n```\n\nEach clone needs that `git config` command, so put it in your setup script. It also replaces the default `.git/hooks` directory, so move over any hooks you already use. The 50-character limit is my assumption for \"short\", and trailers such as `Co-authored-by:` would be rejected, so adjust the check if your team or agent adds them.\n\n**3. Verify it.** I haven't run this script, so try one bad message (`git commit --allow-empty -m \"oops\"` should fail) in a scratch branch. Then ask your agent to commit something and check the result with `git log -1`.\n\nAn MCP server would make sense if the agent needed something it couldn't otherwise reach, such as ticket data from an internal system with no existing CLI or integration. A fixed message format doesn't need that.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 825,
+      "cacheReadInputTokens": 2697,
+      "cacheCreationInputTokens": 614,
+      "webSearchRequests": 0,
+      "costUSD": 0.0109797,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 614,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 614,
+    "cache_read_input_tokens": 2697,
+    "output_tokens": 825,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 614,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 825,
+        "cache_read_input_tokens": 2697,
+        "cache_creation_input_tokens": 614,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 614
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0109797,
+  "duration_ms": 5828
+}

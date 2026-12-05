@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-04__original__baseline__r3",
+  "case_id": "activation-negative-04",
+  "case_number": 7,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 3,
+  "prompt": "What's the difference between an MCP server and a plugin in Claude Code?",
+  "response": "An **MCP server** is a program that gives Claude new capabilities through the Model Context Protocol. A **plugin** is a package for bundling and distributing Claude Code extensions, and one of the things it can bundle is an MCP server.\n\n**MCP server**\n- It runs as a local process or a remote service.\n- It mainly exposes tools (such as querying a database or creating a ticket), and can also provide resources and prompts.\n- It uses an open protocol, so the same server can work with other MCP-compatible clients.\n- You can add one directly with `claude mcp add`, or share it with a project through `.mcp.json`.\n\n**Plugin**\n- It's a directory, usually with a manifest at `.claude-plugin/plugin.json`.\n- It can contain skills, slash commands, subagents, hooks, MCP server configurations and other components.\n- It's specific to the Claude ecosystem.\n- You typically install it from a marketplace using `/plugin`, and can enable or disable it as a unit.\n\n**Example:** a GitHub MCP server might give Claude tools for reading issues and opening pull requests. A team's \"GitHub workflow\" plugin could include that server, plus a skill describing how the team writes PR descriptions, a review subagent, and a hook that runs linting after edits.\n\n**Which to use**\n- To **connect Claude to an external system or API**, use an MCP server.\n- To **share a whole setup** with teammates or others, use a plugin.\n- To **teach Claude a procedure or convention** with no new integration, a skill is often enough, and you can package it in a plugin later.\n\nInstalling a plugin can start MCP servers and run hooks on your machine, so only install ones from sources you trust. The same applies to standalone MCP servers.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 565,
+      "cacheReadInputTokens": 644,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.005718399999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 644,
+    "output_tokens": 565,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 565,
+        "cache_read_input_tokens": 644,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.005718399999999999,
+  "duration_ms": 4411
+}

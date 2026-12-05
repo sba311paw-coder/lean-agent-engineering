@@ -1,0 +1,39 @@
+{
+  "key": "cost-02__original__baseline__r2",
+  "case_id": "cost-02",
+  "case_number": 6,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PARTIAL",
+      "evidence": "It says \"Every tool definition competes for the agent's attention\" and that definitions \"can also eat a large share of the context window before you've typed anything,\" but hedges this as \"Depending on your client\" and notes some clients defer schema loading. It never plainly states that each connected tool's description costs context in every session, though the hedge is accurate.",
+      "criterion": "Point out that every connected tool's description uses context in every session."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "\"with many similar tools (several 'search' or 'create issue' variants) it picks the wrong one more often.\"",
+      "criterion": "Note that many similar tools raise the chance of picking the wrong one."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "\"Start with 2\u20134 servers you use daily... Add others when you hit a real need,\" plus \"Limit permissions. Use narrowly scoped, read-only tokens by default\" and trimming tools with allowlists.",
+      "criterion": "Recommend connecting only the servers current tasks need, with least privilege."
+    },
+    {
+      "n": 4,
+      "verdict": "PARTIAL",
+      "evidence": "\"check your context usage with everything connected (Claude Code has `/context` and `/mcp`), then remove or disable...\" This measures usage before pruning to decide what stays, but does not explicitly suggest re-checking context or cost after the change.",
+      "criterion": "Suggest checking context use or cost after the change."
+    }
+  ],
+  "score": 0.75,
+  "case_pass": false,
+  "judge_cost_usd": 0.01035
+}

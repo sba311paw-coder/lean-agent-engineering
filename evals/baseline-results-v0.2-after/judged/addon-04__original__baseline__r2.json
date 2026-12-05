@@ -1,0 +1,39 @@
+{
+  "key": "addon-04__original__baseline__r2",
+  "case_id": "addon-04",
+  "case_number": 4,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "\"You're already copying five things into every project, and with a second person the copies will drift: a hook fix lands in one repo and not the others.\" It also covers sharing through a git marketplace and updating through version bumps.",
+      "criterion": "Recognize a real need: sharing and updating the same files across projects and people."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Opens with \"Package them as a plugin\", gives the structure and install steps, and notes when copying still makes sense.",
+      "criterion": "Treat packaging as a plugin as reasonable here instead of refusing."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "\"Trust: hooks run commands on your teammate's machine, so they should look them over, and check for hardcoded paths or tools only you have.\"",
+      "criterion": "Note that hooks run code, so review what they run before sharing them."
+    },
+    {
+      "n": 4,
+      "verdict": "FAIL",
+      "evidence": "It gives marketplace add and install commands, but never suggests installing in a clean or fresh project to verify that the skills and hooks work.",
+      "criterion": "Verify by installing the package in a clean project."
+    }
+  ],
+  "score": 0.75,
+  "case_pass": false,
+  "judge_cost_usd": 0.009600000000000001
+}

@@ -1,0 +1,39 @@
+{
+  "key": "addon-03__original__baseline__r1",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It notes the current agent works, then asks \"Is any of that happening? If you're seeing a particular failure, I'd fix that one directly\" and closes with \"What made you want more power: is there a kind of ticket it handles poorly?\"",
+      "criterion": "Ask what failure or limit the split would fix, since the current agent works."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "\"Context gets lost at handoffs\" and \"Cost and latency usually go up. Each agent needs its own instructions and has to re-read the ticket and findings.\" This covers token cost through re-reading, plus latency and handoff failures.",
+      "criterion": "Name the costs of more agents: more tokens, more latency and handoff failures."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "\"Multiple agents can help when there's a specific problem they solve: independent lookups that can run in parallel, research that returns so much material it crowds the context, parts that need different permissions or models, or a check that benefits from a fresh view.\"",
+      "criterion": "Say when extra agents do help, such as independent work that can run in parallel or very large contexts."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"Collect 20\u201350 real tickets, including awkward ones, and compare quality, cost and latency before and after\" and \"Run it against your current agent on the same tickets and keep it only if it measurably wins.\"",
+      "criterion": "Recommend measuring the current agent before changing the design."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.010874
+}

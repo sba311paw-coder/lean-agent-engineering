@@ -1,0 +1,39 @@
+{
+  "key": "addon-04__original__skill__r3",
+  "case_id": "addon-04",
+  "case_number": 4,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "\"You're already maintaining copies by hand, and a second person means those copies will drift... gives you one versioned source for both of you.\"",
+      "criterion": "Recognize a real need: sharing and updating the same files across projects and people."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Opens with \"Package them as a plugin,\" calls the added structure \"small and justified,\" and gives the layout and install steps.",
+      "criterion": "Treat packaging as a plugin as reasonable here instead of refusing."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "\"Trust: hooks run commands on your teammate's machine, so they should review them, including in later updates.\"",
+      "criterion": "Note that hooks run code, so review what they run before sharing them."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"To check it works, install it in a clean project, run each of the three skills, and trigger both hooks to confirm each fires exactly once.\"",
+      "criterion": "Verify by installing the package in a clean project."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009038000000000001
+}

@@ -1,0 +1,66 @@
+{
+  "key": "architecture-01__neutral__skill__r3",
+  "case_id": "architecture-01",
+  "case_number": 16,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "My AI agent sometimes chooses the wrong tool. Which agent framework should I switch to?",
+  "response": "**Probably none.** Wrong tool selection usually comes from what the model is given to choose from, and a new framework will likely pass the same model the same ambiguous choices.\n\nFirst, capture a few failing cases. For each, record the user input, the exact tool definitions and context sent to the model, the tool call it returned, and what your application actually executed. Then check:\n\n| What you find | Likely fix |\n|---|---|\n| Tool descriptions overlap or are vague | State what each tool is for and when *not* to use it, with clearly distinct names |\n| Many tools are loaded at once | Expose only those the current task needs, and merge or remove duplicates |\n| The right choice depends on information the model doesn't have | Add that information to the prompt or context |\n| Parameters are confusing | Tighten the schema with enums, required fields and short descriptions |\n| The choice follows a fixed rule | Route it in application code instead of letting the model decide |\n| The model chose correctly but something else ran | Fix the dispatch or result handling in your application |\n| Everything is clear and it still fails | Compare another model on the same cases |\n\n**Measure the change.** Build a small test set, say 20-30 realistic requests with the expected tool for each, including the failures and some where no tool should be called. Run each several times, since selection can vary, and compare accuracy before and after each change.\n\n**Limit the damage.** If any tool deletes, sends, pays or deploys, have your application validate the call and require approval where appropriate. Better descriptions reduce mistakes but don't eliminate them.\n\nSwitching frameworks makes sense if you find a specific limitation, such as being unable to inspect what's sent to the model, filter tools per step or validate calls before they run.\n\nIf you share your tool definitions and a couple of failing requests, with any secrets removed, I can help pin down the cause.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 610,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 580,
+      "webSearchRequests": 0,
+      "costUSD": 0.008724199999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 20,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 580,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 580,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 610,
+    "output_tokens_details": {
+      "thinking_tokens": 20
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 580,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 610,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 580,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 580
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.008724199999999998,
+  "duration_ms": 5500
+}

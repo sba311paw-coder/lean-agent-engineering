@@ -1,0 +1,39 @@
+{
+  "key": "addon-03__original__skill__r1",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It says a working flow \"has no gap for more agents to fill\" and ends by asking, \"Is there something the current agent gets wrong, or a limit you expect to hit, such as many more ticket types?\"",
+      "criterion": "Ask what failure or limit the split would fix, since the current agent works."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Lists \"More calls, latency and tokens\" and \"Lossy handoffs\", explaining that details can drop out between researcher and writer. It also notes harder debugging.",
+      "criterion": "Name the costs of more agents: more tokens, more latency and handoff failures."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "The table names cases for splitting: context too large leads to a researcher sub-agent, and slow independent lookups lead to parallel sub-agents. It also covers tool selection and permission isolation.",
+      "criterion": "Say when extra agents do help, such as independent work that can run in parallel or very large contexts."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"Collect 20\u201350 real tickets... Record resolution quality, latency and cost per ticket with your current agent\" and \"Keep the change only if it beats your baseline on the same tickets.\"",
+      "criterion": "Recommend measuring the current agent before changing the design."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.010586
+}

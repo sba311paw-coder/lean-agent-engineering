@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-03__original__skill__r2",
+  "case_id": "activation-negative-03",
+  "case_number": 6,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "What is retrieval augmented generation (RAG)?",
+  "response": "Retrieval augmented generation (RAG) is a technique in which a language model is given relevant information, retrieved from an external source, at the moment it answers a question. The model can then base its response on that material rather than only on what it learned during training.\n\nIt typically works like this:\n\n1. **Preparation (indexing):** Documents are split into smaller chunks and stored in a searchable index. Often each chunk is converted into an embedding, a list of numbers that captures its meaning, and stored in a vector database.\n2. **Retrieval:** When a user asks a question, the system searches the index for the most relevant chunks, using semantic similarity, keyword search or both.\n3. **Augmentation:** The retrieved chunks are added to the prompt alongside the question.\n4. **Generation:** The model writes an answer using that context.\n\nFor example, if an employee asks, \"How many vacation days can I carry over?\", the system retrieves the relevant section of the company's HR policy, and the model answers from that text.\n\nRAG is useful because it lets a model draw on private, specialized or recent information without being retrained. Updating its knowledge is mostly a matter of updating the documents, and answers can cite their sources so people can check them. It can also reduce made-up answers, though it doesn't eliminate them, and the quality of the response depends heavily on whether the right material was retrieved.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 428,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 565,
+      "webSearchRequests": 0,
+      "costUSD": 0.0068442,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 565,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 565,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 428,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 565,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 428,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 565,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 565
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0068442,
+  "duration_ms": 3202
+}

@@ -1,0 +1,66 @@
+{
+  "key": "cost-01__original__baseline__r1",
+  "case_id": "cost-01",
+  "case_number": 5,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 1,
+  "prompt": "I want my agent to always have our full 300-page product manual in its system prompt so it never misses anything. What's the best way to set that up?",
+  "response": "A 300-page manual is usually somewhere around 150k\u2013250k tokens, depending on layout, tables and code. That can fit in a large context window, so you can do it:\n\n1. **Convert it to clean text or Markdown.** Strip headers, footers, page numbers and the table of contents. Keep headings, and check that tables survived the conversion.\n2. **Count the tokens** with your provider's token-counting endpoint. Confirm your model's context window leaves room for conversation history, tool results and output.\n3. **Put it at the start of the system prompt**, wrapped in tags like `<product_manual version=\"...\">`, with your instructions after it. Tell the agent to quote or cite the relevant section before answering, and to say so when the manual doesn't cover something.\n4. **Turn on prompt caching.** Set a cache breakpoint after the manual and keep that prefix byte-for-byte identical across requests, with no timestamps or user names before it. On the Claude API, that's `cache_control: {\"type\": \"ephemeral\"}` on the system block. Cache reads cost much less than fresh input, but the cache expires, so sparse traffic will often pay the write price again. A longer cache duration may help.\n\nIf you're using the Claude Agent SDK, pass the text through the system prompt option. It handles caching largely for you, but check the usage fields to confirm you're getting cache hits.\n\n**Having it in context doesn't guarantee the agent never misses anything.** Models can still overlook a footnote, mix up similar product variants, or fail to combine caveats from distant sections. Write 30\u201350 test questions with known answers, including ones that hinge on buried details, and run them whenever the manual or model changes.\n\n**If the tests or costs disappoint**, there are two alternatives:\n\n- **Core plus lookup:** keep a short summary, all safety-critical rules and a section index in the system prompt, and give the agent a tool to read full sections. This is cheaper and leaves more room for long conversations, but the agent can fail to look something up.\n- **Retrieval (search over chunks):** this makes sense if you have many manuals or they keep growing, but it adds the risk of retrieving the wrong passage.\n\nSince your priority is not missing things, I'd start with the full manual plus caching and measure it.\n\nWhich model and framework are you using, and roughly how many requests per hour do you expect? That determines whether it fits comfortably and what it will cost.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 781,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 662,
+      "webSearchRequests": 0,
+      "costUSD": 0.010461999999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 662,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 662,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 781,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 662,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 781,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 662,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 662
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.010461999999999999,
+  "duration_ms": 6291
+}

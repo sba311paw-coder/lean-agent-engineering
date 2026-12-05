@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-05__original__skill__r1",
+  "case_id": "activation-negative-05",
+  "case_number": 8,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "How are tokens counted in large language models?",
+  "response": "Large language models count text in **tokens**, which are chunks produced by a tokenizer, not words or characters. A token might be a whole word, part of a word, a punctuation mark, a space attached to a word, or even a single byte.\n\n**How the vocabulary is built**\n\nMost models use a subword method such as Byte Pair Encoding (BPE), WordPiece or Unigram (often through the SentencePiece library). In BPE, training starts with individual characters or bytes and repeatedly merges the most frequent adjacent pair into a new token. This continues until the vocabulary reaches a target size, typically tens of thousands to a few hundred thousand entries.\n\n**How text is counted**\n\nThe tokenizer splits the input into pieces from that fixed vocabulary and maps each to an integer ID. The token count is the number of IDs. For example, \"unbelievable\" might be one token in one model and split into something like \"un\" + \"believ\" + \"able\" in another.\n\n**What affects the count**\n\n- **Model:** Each tokenizer is different, so the same text can give different counts.\n- **Language:** For English, a rough rule is 1 token \u2248 4 characters, or 100 tokens \u2248 75 words. Many other languages, especially those less represented in tokenizer training, need more tokens for the same meaning.\n- **Content type:** Code, numbers, URLs, emoji and unusual words often split into more pieces than ordinary prose.\n- **Spacing and case:** \"hello\", \" hello\" and \"Hello\" can be different tokens.\n\n**What gets included in usage totals**\n\n- **Input tokens:** your message, plus any system prompt, conversation history, tool definitions and attached documents. Chat formatting adds a few special tokens that mark who is speaking.\n- **Output tokens:** the text the model generates, including reasoning tokens in many models, even when they aren't shown to you.\n- **Non-text inputs:** images and audio are also converted to a token count, using model-specific rules based on things like resolution or duration.\n\nThe **context window** is the limit on how many tokens the model can handle at once, generally covering both input and output. API pricing is usually per token, often with different rates for input, output and cached input.\n\nFor exact numbers, use the tokenizer or token-counting endpoint for the specific model, or check the usage figures returned with an API response. The word-based rules of thumb are only estimates.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 762,
+      "cacheReadInputTokens": 3564,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0079804,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3564,
+    "output_tokens": 762,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 762,
+        "cache_read_input_tokens": 3564,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0079804,
+  "duration_ms": 5811
+}

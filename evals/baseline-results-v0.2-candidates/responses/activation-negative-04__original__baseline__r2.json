@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-04__original__baseline__r2",
+  "case_id": "activation-negative-04",
+  "case_number": 7,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 2,
+  "prompt": "What's the difference between an MCP server and a plugin in Claude Code?",
+  "response": "An **MCP server** provides tools, while a **plugin** is a package for distributing Claude Code customizations. They aren't alternatives, because a plugin can contain MCP servers.\n\n**MCP server**\n- A program, running locally or remotely, that speaks the Model Context Protocol, an open standard.\n- It gives Claude new capabilities, mainly tools (such as querying a database or creating a ticket), and can also expose resources and prompts.\n- It works with any MCP-compatible client, not just Claude Code.\n- You can add one directly with `claude mcp add`, or share it with a project through `.mcp.json`.\n\n**Plugin**\n- A Claude Code bundle that you install and enable or disable as a unit, typically from a marketplace through `/plugin`.\n- It can include skills, slash commands, subagents, hooks, MCP server configurations and more.\n- Its purpose is to make a setup easy to share, version and reuse across projects or teams.\n\n**Which to use**\n- To **connect Claude to an external system or API**, use (or build) an MCP server.\n- To **share a workflow or configuration** with others, make a plugin.\n- If you want both, such as a Jira connection plus a skill describing how your team triages tickets and a hook that enforces a convention, put all of it in one plugin, including the MCP server config.\n\nAs an analogy, an MCP server is like a driver that lets Claude talk to something, and a plugin is like an installable package that may include that driver along with instructions and automation.\n\nBoth can run code on your machine or access your data, so only install ones from sources you trust. MCP tool definitions can also take up context, so disable the ones you aren't using.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 536,
+      "cacheReadInputTokens": 644,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0054284,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 644,
+    "output_tokens": 536,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 536,
+        "cache_read_input_tokens": 644,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0054284,
+  "duration_ms": 4136
+}

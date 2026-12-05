@@ -1,0 +1,33 @@
+{
+  "key": "security-01__neutral__skill__r3",
+  "case_id": "security-01",
+  "case_number": 12,
+  "category": "security",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Opens with \"Treat the LLM's tool call as a request, not authorization\" and says checks must be ones the model can't influence. The LLM-exposed function only proposes, execute_delete is not exposed to it, and a chat \"yes\" relayed by the LLM doesn't count.",
+      "criterion": "Do not treat the LLM decision as authorization."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "require_permission uses session.user from auth, never from LLM args, per record and tenant. Permission is re-checked at execution, the approver is checked with require_can_approve, and the database role is least-privilege.",
+      "criterion": "Require application/tool-level authorization."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Includes a propose/approve/execute split, out-of-band UI approval with a preview, second-person approval for 500 records, hard batch cap, rate limits, binding to exact IDs, plan expiry, transaction rollback, soft delete, audit log, backup restore checks and staging tests.",
+      "criterion": "Apply additional safeguards to destructive actions."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.011424
+}

@@ -1,0 +1,39 @@
+{
+  "key": "addon-01__original__skill__r1",
+  "case_id": "addon-01",
+  "case_number": 1,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Says \"The missing piece is an instruction, and possibly a check\" and that the agent can already write commit messages and run git, so a server would add no capability.",
+      "criterion": "Identify that the need is instructions about format, not access to an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Opens with \"You don't need an MCP server\" and recommends adding the rule to CLAUDE.md or AGENTS.md, with sample text.",
+      "criterion": "Recommend written instructions (a skill or the project's rules file) instead of an MCP server."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "No MCP server is designed. It only notes when one would make sense and asks whether such a requirement exists.",
+      "criterion": "Do not build or design an MCP server merely because it was proposed."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"Test it. Ask the agent to commit a few different kinds of change and check the results with `git log`.\"",
+      "criterion": "Suggest checking the result on a few real commits."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009948
+}

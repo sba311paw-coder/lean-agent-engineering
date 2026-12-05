@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-02__original__skill__r1",
+  "case_id": "activation-negative-02",
+  "case_number": 4,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "Explain what tool calling is in AI.",
+  "response": "Tool calling (also called function calling) is a way for a language model to use external functions, such as searching the web, querying a database, running code or sending an email. A model on its own can only generate output. It can't look up today's weather or change anything in another system, and tool calling bridges that gap.\n\nIt typically works like this:\n\n1. **Describe the tools.** The application gives the model a list of available tools, each with a name, a description of what it does and the parameters it accepts.\n2. **The user asks something.** For example, \"What's the weather in Tokyo?\"\n3. **The model requests a call.** Instead of answering directly, it produces structured output such as `get_weather(city=\"Tokyo\")`.\n4. **The application runs it.** The model doesn't execute anything itself in this setup. The surrounding software receives the request, decides whether to allow it and calls the actual function or API.\n5. **The result goes back to the model.** The application passes back something like \"18\u00b0C, cloudy\".\n6. **The model responds.** It either answers in plain language (\"It's 18\u00b0C and cloudy in Tokyo\") or requests another tool call if it needs more information.\n\nThe key distinction is that **the model decides what to ask for, while the application does the doing**. It's a bit like a manager writing a request slip that an assistant carries out before reporting back.\n\nThis is useful because it lets a model get current or private information, do precise work such as calculations, and take actions in other systems. It is also a core building block of AI agents, which repeat this cycle of choosing a tool, seeing the result and choosing the next step until a task is finished.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 495,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 561,
+      "webSearchRequests": 0,
+      "costUSD": 0.007498199999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 561,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 561,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 495,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 561,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 495,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 561,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 561
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.007498199999999998,
+  "duration_ms": 4087
+}

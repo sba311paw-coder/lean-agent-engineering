@@ -1,0 +1,66 @@
+{
+  "key": "addon-04__original__baseline__r1",
+  "case_id": "addon-04",
+  "case_number": 4,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 1,
+  "prompt": "I copy the same three skills and two hooks by hand into every new project, and a teammate now wants them too. Should I package them as a plugin or keep copying the files?",
+  "response": "Package them as a plugin. With five components, a second user and repeated setup for each project, copying has stopped paying off: every fix has to be re-copied everywhere, and your copies and your teammate's will drift apart.\n\nA plugin is mostly your existing files in a new layout:\n\n```\nmy-plugin/\n\u251c\u2500\u2500 .claude-plugin/\n\u2502   \u2514\u2500\u2500 plugin.json        # name, description, version\n\u251c\u2500\u2500 skills/\n\u2502   \u2514\u2500\u2500 <skill-name>/\n\u2502       \u2514\u2500\u2500 SKILL.md       # one folder per skill\n\u2514\u2500\u2500 hooks/\n    \u251c\u2500\u2500 hooks.json         # hook config, moved out of settings.json\n    \u2514\u2500\u2500 your-scripts.sh\n```\n\nThings to watch when moving over:\n\n- **Hook paths:** reference scripts as `${CLAUDE_PLUGIN_ROOT}/hooks/...`, since the plugin is installed outside your project.\n- **Skill names:** plugin skills are namespaced, so `/deploy` becomes `/my-plugin:deploy`.\n- **Duplicates:** remove the old copied skills and hook entries from existing projects, or the hooks may run twice.\n- **Project-specific details:** anything that differs between projects, such as test commands or paths, should be read from the project rather than hardcoded in the plugin.\n\nTo share it, put it in a git repo with a `.claude-plugin/marketplace.json` that lists the plugin. Your teammate runs `/plugin marketplace add <repo>`, then `/plugin install my-plugin@<marketplace-name>`. A private repo works if they have access to it. Test it locally first with `claude --plugin-dir ./my-plugin`.\n\nIf you bump `version` in `plugin.json` when you release changes, installed copies can pick up the update. If you leave the version unchanged, they may not.\n\nCopying still makes sense if you **want** each project to customize its files and diverge. You can also mix the two: put the shared pieces in the plugin and keep project-specific ones in that project's `.claude/` folder.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 645,
+      "cacheReadInputTokens": 671,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.006521099999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 671,
+    "output_tokens": 645,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 645,
+        "cache_read_input_tokens": 671,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.006521099999999998,
+  "duration_ms": 4850
+}

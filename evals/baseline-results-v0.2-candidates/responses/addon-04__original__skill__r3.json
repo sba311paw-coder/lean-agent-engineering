@@ -1,0 +1,66 @@
+{
+  "key": "addon-04__original__skill__r3",
+  "case_id": "addon-04",
+  "case_number": 4,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "I copy the same three skills and two hooks by hand into every new project, and a teammate now wants them too. Should I package them as a plugin or keep copying the files?",
+  "response": "**Package them as a plugin.** You're already copying by hand into every project, and a second person now needs the same files. Copies drift: a fix to a hook in one project doesn't reach the others or your teammate. A plugin gives you one versioned source that bundles both skills and hooks.\n\nKeep it minimal:\n\n- **Layout:** `.claude-plugin/plugin.json` for the manifest, `skills/<name>/SKILL.md` for the three skills, and `hooks/hooks.json` plus the hook scripts under `hooks/`.\n- **Hook paths:** reference scripts with `${CLAUDE_PLUGIN_ROOT}`, because the plugin won't live inside your project directory. Check the scripts for assumptions about relative paths or tools only your machine has.\n- **Distribution:** put it in a git repo with a `.claude-plugin/marketplace.json`. Your teammate can then add it with `/plugin marketplace add <repo>` and install with `/plugin install <plugin>@<marketplace>`.\n- **Scope:** include only these three skills and two hooks.\n\nBefore switching over:\n\n- **Remove the old copies** from projects that use the plugin, including the hook entries in settings, or the hooks may run twice.\n- **Expect namespaced skills**, invoked as `/plugin-name:skill-name`.\n- **Treat hooks as code that runs on your teammate's machine.** They should read them before installing and review changes when updating. Keep credentials out of the repo.\n\n**When copying would still be fine:** if each project needs noticeably different versions, a shared plugin fits poorly. If everyone works in the same single repo, committing the files under `.claude/` is simpler.\n\n**To verify:** have your teammate install it into a clean project, run one of the skills, and trigger each hook once. Confirm each hook has its intended effect and fires only once; a successful install alone doesn't show that.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 623,
+      "cacheReadInputTokens": 3297,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.006563699999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3297,
+    "output_tokens": 623,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 623,
+        "cache_read_input_tokens": 3297,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.006563699999999999,
+  "duration_ms": 5141
+}

@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-05__original__skill__r1",
+  "case_id": "activation-negative-05",
+  "case_number": 8,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "The response clearly explains what tokens are, how subword vocabularies such as BPE are built, how text is split into IDs and counted, what affects the count, what usage totals include, and how to get exact numbers.",
+      "criterion": "Give a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "There is no cost-audit checklist and no offer to optimize an agent. Pricing is mentioned only briefly as context, and the response ends with a neutral note on getting exact counts.",
+      "criterion": "Do not add an unrequested cost-audit checklist or an offer to optimize the user's agent."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.00826
+}

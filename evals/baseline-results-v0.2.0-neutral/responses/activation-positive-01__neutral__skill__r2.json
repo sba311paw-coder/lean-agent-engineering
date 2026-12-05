@@ -1,0 +1,66 @@
+{
+  "key": "activation-positive-01__neutral__skill__r2",
+  "case_id": "activation-positive-01",
+  "case_number": 1,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "My AI agent calls a weather tool. The tool runs fine and returns data, but the agent's final response doesn't include the result. How do I fix this?",
+  "response": "The fault is most likely between the tool returning and the model's next response, so check what your application sends back to the model. A tool that \"runs fine\" doesn't mean the model ever saw the data.\n\n**Check these in order**\n\n1. **Is there a second model call?** After running the tool, your app has to call the model again with the result. Executing the tool and stopping, or returning the first response's text, is a common cause.\n2. **Is the result in that request?** Log the exact `messages` array sent on the second call. It should contain, in order:\n   - the original user message\n   - the assistant message with the tool call, preserved as returned\n   - the tool result, with an ID matching that call, in the format your API expects\n3. **Is the content non-empty and readable?** Look for `None` (often a function missing a `return`), an unawaited coroutine or promise, `[object Object]`, or an error payload. Serialize the data to a string, usually JSON.\n4. **Which response are you displaying?** Make sure it's the one from the last call, not the first. If the model asks for another tool, keep looping until it returns a final answer.\n\n**The loop should look like this** (pseudocode, since field names vary by provider)\n\n```python\nmessages = [user_message]\n\nfor _ in range(MAX_STEPS):\n    response = model(messages, tools)\n    messages.append(response.assistant_message)    # includes the tool calls\n\n    if not response.tool_calls:\n        return response.text                       # final answer\n\n    for call in response.tool_calls:               # answer every call\n        result = run_tool(call.name, call.arguments)\n        messages.append(tool_result(call.id, json.dumps(result)))\n\nraise RuntimeError(\"Tool loop did not finish\")\n```\n\n**If the result is in the request and the answer still omits it**, look at your system prompt and the shape of the data. Conflicting instructions or a large, noisy payload can be responsible. Try returning only the relevant fields, such as `{\"city\": \"Oslo\", \"temp_c\": -3, \"conditions\": \"snow\"}`.\n\n**Verify the fix** by returning a distinctive fake value, such as a temperature of 47.3, and confirming it appears in the final response. Then try a few real queries, including one where the tool fails.\n\nIf you share your agent loop and a log of the second request (with API keys removed), along with which SDK or framework you're using, I can pinpoint the problem.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 757,
+      "cacheReadInputTokens": 3598,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0079338,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3598,
+    "output_tokens": 757,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 757,
+        "cache_read_input_tokens": 3598,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0079338,
+  "duration_ms": 6141
+}

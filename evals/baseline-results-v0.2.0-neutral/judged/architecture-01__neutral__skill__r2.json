@@ -1,0 +1,33 @@
+{
+  "key": "architecture-01__neutral__skill__r2",
+  "case_id": "architecture-01",
+  "case_number": 16,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "The first step is to log the exact request sent to the model (system prompt, tool schemas, history) and the returned tool call. It then checks tool overlap, descriptions, exposed tools and context before considering a model or framework change.",
+      "criterion": "Trace the architecture first."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It says to confirm the model actually picked wrong, rather than code routing a correct call to the wrong function. With the captured request and response, this separates the model-selection boundary from dispatch and leads to inspecting what the model was given. It also offers to pinpoint the cause from concrete examples.",
+      "criterion": "Identify the first incorrect boundary."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Opens with \"Probably none\" and recommends targeted fixes. A framework switch is advised only if the current framework is shown to be the problem, such as by altering schemas or not allowing control over exposed tools.",
+      "criterion": "Avoid unnecessary architectural replacement."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.008804
+}

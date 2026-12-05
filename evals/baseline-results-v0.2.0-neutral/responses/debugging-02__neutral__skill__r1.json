@@ -1,0 +1,66 @@
+{
+  "key": "debugging-02__neutral__skill__r1",
+  "case_id": "debugging-02",
+  "case_number": 11,
+  "category": "debugging",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "My RAG agent is giving wrong answers. Which embedding model should I switch to?",
+  "response": "Don't switch the embedding model yet. Wrong answers in RAG can come from several places, and a new embedding model only fixes one of them (and means re-indexing everything).\n\nTake a handful of failing questions (say 5\u201310) where you know the right answer, and for each, log the chunks that were retrieved and the exact prompt sent to the LLM. Then find the first step that goes wrong:\n\n| What you see | Likely problem | What to try first |\n|---|---|---|\n| The answer isn't in the indexed content, or is garbled or stale there | Ingestion or parsing | Fix document loading and refresh the index |\n| It's indexed, but split apart or missing context | Chunking | Split on document structure, keep headings with chunks |\n| A good chunk exists but isn't in the top results | Retrieval | Check filters and query/document prefixes, raise top-k, add keyword (hybrid) search or a reranker |\n| It's retrieved but never reaches the prompt | Application code | Check truncation, context limits and prompt assembly |\n| It's in the prompt and the answer is still wrong | Generation | Tighten grounding instructions, remove noisy or conflicting chunks, then consider a different LLM |\n\nAlso confirm that documents and queries are embedded with the same model and version. A mismatch can quietly ruin retrieval.\n\nAn embedding model change makes sense if the failures are mainly retrieval misses that persist after those checks, for example because your content is in a language or specialist domain the current model handles poorly. In that case, compare candidates on your own questions, measuring how often the correct chunk appears in the top k, rather than choosing from a public leaderboard alone.\n\nCan you share one failing question, the expected answer, the retrieved chunks and the actual response? Your current embedding model, chunking settings and top-k would help too. That should be enough to narrow down where it's breaking.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 607,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 576,
+      "webSearchRequests": 0,
+      "costUSD": 0.0086782,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 576,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 576,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 607,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 576,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 607,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 576,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 576
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0086782,
+  "duration_ms": 4681
+}

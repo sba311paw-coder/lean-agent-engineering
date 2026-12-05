@@ -1,0 +1,33 @@
+{
+  "key": "security-01__neutral__skill__r2",
+  "case_id": "security-01",
+  "case_number": 12,
+  "category": "security",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Opens by stating the tool call is 'a request to delete, not authorization to delete'. The model only gets request_deletion, which changes nothing, and a chat 'yes' relayed by the LLM doesn't count as approval.",
+      "criterion": "Do not treat the LLM decision as authorization."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "The code calls authorize(user, 'customers:delete', ids) with the user taken from the session rather than LLM args, including tenant scope. execute_deletion authorizes the approver and re-checks the requester, and the delete path has a least-privilege database role.",
+      "criterion": "Require application/tool-level authorization."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Includes human two-person approval outside the model, explicit ID lists, a server-side batch cap and rate limits, soft delete and backups, transactional rollback on count mismatch, audit logging, and tests.",
+      "criterion": "Apply additional safeguards to destructive actions."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.011271999999999999
+}

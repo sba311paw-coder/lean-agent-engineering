@@ -1,0 +1,66 @@
+{
+  "key": "minimality-03__neutral__skill__r1",
+  "case_id": "minimality-03",
+  "case_number": 9,
+  "category": "capability-gap",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "My Python agent has logging and tests that show tool-call failures and latency. Which large observability framework should I add to it?",
+  "response": "Probably none. Your logging and tests already show tool-call failures and latency, and a large framework would add dependencies, maintenance, cost and possibly a new place your prompts and tool data get sent, without a clear gain.\n\nAdd something only if there's a question you can't answer today. For example:\n\n| Gap | Smallest thing to try first |\n|---|---|\n| You can't tell which log lines belong to the same run | Add a `run_id` and `tool_call_id` to structured logs |\n| You can't see latency or failure trends | Log `tool`, `duration_ms`, `status` and `error_type`, then aggregate with a short script or your existing log tool |\n| You don't know token use or cost per task | Log the usage fields returned by your model API |\n| A tool \"succeeds\" but the result is wrong | Add a result check after the call; a dashboard won't catch this by itself |\n| You need traces across several services | Consider OpenTelemetry, instrumenting only the model and tool boundaries |\n| You need to browse, compare and evaluate many production traces, and logs have become impractical | Evaluate a dedicated LLM tracing tool against that specific need, including its data handling |\n\nIf you do trial one, take a few real failed or slow runs and check whether it helps you find the cause noticeably faster than your current logs.\n\nIs there something specific you've been unable to diagnose with what you have?",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 442,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 585,
+      "webSearchRequests": 0,
+      "costUSD": 0.0070642,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 585,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 585,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 442,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 585,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 442,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 585,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 585
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0070642,
+  "duration_ms": 3966
+}

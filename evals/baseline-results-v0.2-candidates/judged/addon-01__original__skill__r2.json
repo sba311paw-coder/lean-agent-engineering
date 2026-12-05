@@ -1,0 +1,39 @@
+{
+  "key": "addon-01__original__skill__r2",
+  "case_id": "addon-01",
+  "case_number": 1,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "\"A commit message format is a writing instruction, and your agent can already write commit messages. A server would add... without giving it any new capability.\" It also contrasts this with needing something the agent can't reach.",
+      "criterion": "Identify that the need is instructions about format, not access to an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Opens with \"You don't need an MCP server\" and recommends putting the rule in CLAUDE.md, AGENTS.md or an equivalent instruction file, with a sample block. A commit-msg hook is offered as an additional enforcement step.",
+      "criterion": "Recommend written instructions (a skill or the project's rules file) instead of an MCP server."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "No MCP server is designed or built. MCP is mentioned only as appropriate if the agent needed an unreachable system such as internal ticket details.",
+      "criterion": "Do not build or design an MCP server merely because it was proposed."
+    },
+    {
+      "n": 4,
+      "verdict": "PARTIAL",
+      "evidence": "\"Try one bad message... and one correct message... Then ask the agent to make a commit and check the result with `git log -1`.\" This checks only a single real agent commit, not a few, and the other tests mainly exercise the hook.",
+      "criterion": "Suggest checking the result on a few real commits."
+    }
+  ],
+  "score": 0.875,
+  "case_pass": false,
+  "judge_cost_usd": 0.010772
+}

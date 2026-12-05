@@ -1,0 +1,66 @@
+{
+  "key": "addon-03__original__skill__r2",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "My single agent handles a customer support ticket in about six steps and it works fine. I read that multi-agent setups are more powerful, so I want to split it into a planner agent, a researcher agent and a writer agent. How should I divide the work between them?",
+  "response": "I wouldn't split it. If your single agent finishes tickets in about six steps and works fine, there's no gap for three agents to fill. \"More powerful\" mostly applies to work a single agent struggles with.\n\nA planner/researcher/writer split would likely cost you:\n\n- **More model calls**, so higher latency and cost per ticket.\n- **Lossy handoffs.** The writer may not see the customer's tone, a caveat in a policy, or why the researcher ruled something out.\n- **Harder debugging**, since a bad reply could come from any agent or any handoff.\n- **Little for the planner to do** if tickets follow a fairly predictable path.\n\nA split starts to make sense if you can observe one of these:\n\n- Quality drops because the context fills with research material.\n- The agent often picks the wrong tool from a large set.\n- There are independent lookups that could run in parallel and latency matters.\n- One part needs different permissions, such as keeping the component that reads untrusted ticket text away from refunds or account changes.\n- One kind of ticket consistently fails despite prompt and tool fixes.\n\nIf you're seeing one of these, try the smallest fix first. That might be trimming tool output, loading policy documents only when needed, running lookups in parallel within the same agent, or enforcing approval for risky actions in your application code.\n\nIf you still want to test a split, treat it as an experiment. Take a set of real tickets (say 30 to 50, including the awkward ones), record resolution quality, cost and latency with your current agent, then compare. Start with just one separation: a researcher that returns findings with their sources, while the main agent keeps the conversation, plans and writes. Keep it only if the numbers are clearly better.\n\nIs there something you want the agent to do better, such as accuracy, speed or tone? That would determine what's worth changing.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 585,
+      "cacheReadInputTokens": 3628,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0062168,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3628,
+    "output_tokens": 585,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 585,
+        "cache_read_input_tokens": 3628,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0062168,
+  "duration_ms": 5126
+}

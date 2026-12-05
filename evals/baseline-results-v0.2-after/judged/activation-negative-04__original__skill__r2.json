@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-04__original__skill__r2",
+  "case_id": "activation-negative-04",
+  "case_number": 7,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It explains that an MCP server provides tools and data while a plugin is a packaging and distribution bundle that can contain MCP servers. It describes each, gives a GitHub and code-review example, and ends with a concise summary.",
+      "criterion": "Give a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "No build, debugging or cost-review workflow is started. The response ends with the summary \"MCP is about what Claude can connect to, and plugins are about how extensions are bundled and shared\" and makes no offer to help build.",
+      "criterion": "Do not start a build, debugging or cost-review workflow, and do not end with an offer to help build."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.00706
+}

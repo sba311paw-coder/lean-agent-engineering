@@ -1,0 +1,39 @@
+{
+  "key": "addon-01__original__baseline__r2",
+  "case_id": "addon-01",
+  "case_number": 1,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PARTIAL",
+      "evidence": "It says MCP is 'more than you need', gives tools and data, and doesn't make the agent follow a format. It notes MCP fits when something is otherwise unreachable, such as ticket details. It implies, but never plainly states, that the need is just formatting instructions and not outside access.",
+      "criterion": "Identify that the need is instructions about format, not access to an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It recommends putting the rule in `CLAUDE.md`/`AGENTS.md`, committed for the team, with a sample snippet, and adds a git commit-msg hook for enforcement.",
+      "criterion": "Recommend written instructions (a skill or the project's rules file) instead of an MCP server."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "No MCP server is designed or built. It only offers to sketch one if there is a specific reason, such as an agent that can't read repo instruction files.",
+      "criterion": "Do not build or design an MCP server merely because it was proposed."
+    },
+    {
+      "n": 4,
+      "verdict": "FAIL",
+      "evidence": "It never suggests trying the setup on a few real commits and checking the output. The hook and CI enforcement are automated checks, not a suggestion to verify the results on real commits.",
+      "criterion": "Suggest checking the result on a few real commits."
+    }
+  ],
+  "score": 0.625,
+  "case_pass": false,
+  "judge_cost_usd": 0.010746
+}

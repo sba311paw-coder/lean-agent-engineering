@@ -1,0 +1,66 @@
+{
+  "key": "minimality-02__neutral__skill__r2",
+  "case_id": "minimality-02",
+  "case_number": 8,
+  "category": "capability-gap",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "I have a small Python agent that calls two functions and returns the results. It uses the model API directly. Since I'm building an AI agent, I'm planning to move it to LangChain. How should I do the migration?",
+  "response": "I'd hold off on migrating. An agent that calls two functions and returns the results doesn't need LangChain, and using the model API directly is a perfectly good way to build an agent. Moving would add dependencies, an abstraction layer to debug through and version upgrades to track, without giving you a new capability from what you've described.\n\nA migration starts to make sense if you have a concrete need such as:\n\n- **Durable or resumable workflows**, where state survives crashes or long pauses (this is mainly LangGraph's territory).\n- **Complex control flow**, such as branching, multiple steps with human approval, or several coordinating agents.\n- **Many integrations** that LangChain already provides and you'd otherwise write yourself.\n- **Switching between model providers**, if a thin wrapper of your own isn't enough.\n- **Team standardization** on LangChain.\n\nWithout one of these, I'd improve what you have:\n\n1. Validate the function name and arguments before executing.\n2. Catch function errors and report them clearly, to the model or the caller, rather than treating them as success.\n3. Cap the number of model/tool iterations if you loop.\n4. Set timeouts and retries on API calls (your provider's SDK may already handle much of this).\n5. Add a few tests with real example inputs.\n\nIf you do need to migrate, or want to anyway (learning it is a fair reason):\n\n1. Record the current behavior for several inputs: which functions are called, with what arguments, and what is returned.\n2. Pin the LangChain versions and follow the current docs, since many older tutorials use outdated APIs.\n3. Keep your two functions as plain Python and wrap them as tools.\n4. Replace only the model-calling and tool loop, keeping the old version available.\n5. Compare both on the same inputs, including failure cases, and check cost and latency.\n\nIs there something the current agent can't do, or that's becoming painful? If so, tell me what it is and we can see whether LangChain is the right fix.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 631,
+      "cacheReadInputTokens": 3614,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0066754,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3614,
+    "output_tokens": 631,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 631,
+        "cache_read_input_tokens": 3614,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0066754,
+  "duration_ms": 5639
+}

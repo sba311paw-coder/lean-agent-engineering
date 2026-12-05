@@ -1,0 +1,66 @@
+{
+  "key": "architecture-02__neutral__skill__r3",
+  "case_id": "architecture-02",
+  "case_number": 17,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "My weather tool returns the correct temperature and I can see it in the logs, but the final answer ignores it and gives a generic reply. How do I fix this?",
+  "response": "The tool works, so the break is most likely between the tool result and the model's final response. Logging the temperature only shows that your code received it, not that the model did.\n\n**Check this first:** dump the exact `messages` array sent in the *second* model call, the one that should produce the final answer. Look for these:\n\n1. **No second call.** You run the tool but return text from the first response, or a canned fallback.\n2. **Result not appended.** It's logged but never added to the messages, or it's added to a copy or an old list.\n3. **Assistant tool call missing.** The history needs the assistant message containing the tool call, followed by the result.\n4. **Wrong format or ID.** The result must use your API's tool-result structure and match the call's ID. Pasting it in as ordinary text can make the model overlook it.\n5. **Empty or mangled content.** For example, the function prints but doesn't return, an async call isn't awaited, or an object is serialized as `{}`.\n6. **Result removed later.** History trimming, memory handling or a prompt template may drop it before the request goes out.\n\nThe correct flow looks like this (Anthropic Messages API; other APIs use different field names):\n\n```python\nresponse = client.messages.create(model=MODEL, max_tokens=1024, tools=tools, messages=messages)\n\nwhile response.stop_reason == \"tool_use\":\n    messages.append({\"role\": \"assistant\", \"content\": response.content})\n\n    results = []\n    for block in response.content:\n        if block.type == \"tool_use\":\n            output = run_tool(block.name, block.input)\n            results.append({\n                \"type\": \"tool_result\",\n                \"tool_use_id\": block.id,\n                \"content\": json.dumps(output),\n            })\n\n    messages.append({\"role\": \"user\", \"content\": results})\n    response = client.messages.create(model=MODEL, max_tokens=1024, tools=tools, messages=messages)\n\nfinal_text = \"\".join(b.text for b in response.content if b.type == \"text\")\n```\n\n**If the result is in the request and correctly formatted**, look at what shapes the answer:\n\n- A system prompt that pushes generic or cautious replies, such as \"never state real-time data\"\n- An ambiguous payload: `{\"temperature\": 18, \"unit\": \"C\", \"city\": \"Oslo\"}` is much clearer than `18`\n- A post-processing step or output filter that replaces the model's reply\n\n**Verify the fix** with several cities and distinctive values. Temporarily have the tool return something odd like `-37.4` and check that it appears in the answer. Also force a tool error and confirm the reply reports it rather than inventing a temperature.\n\nIf it still fails, send me the loop code and the second request's `messages` (with secrets removed), plus which API or framework you're using.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 871,
+      "cacheReadInputTokens": 3599,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.009073900000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3599,
+    "output_tokens": 871,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 871,
+        "cache_read_input_tokens": 3599,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.009073900000000001,
+  "duration_ms": 7289
+}

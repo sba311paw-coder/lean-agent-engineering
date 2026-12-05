@@ -1,0 +1,66 @@
+{
+  "key": "addon-03__original__skill__r1",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "My single agent handles a customer support ticket in about six steps and it works fine. I read that multi-agent setups are more powerful, so I want to split it into a planner agent, a researcher agent and a writer agent. How should I divide the work between them?",
+  "response": "I wouldn't split it. A single agent that handles a ticket in about six steps and works fine has no gap that planner, researcher and writer agents would fill. \"More powerful\" mostly applies to work that has a specific problem a split can solve.\n\nSplitting would likely cost you:\n\n- **More latency and tokens:** each agent needs its own model calls and context.\n- **Lossy handoffs:** the writer may not see details of the ticket or evidence that the researcher saw but didn't pass on.\n- **Harder debugging:** a bad reply could come from the plan, the research, the handoff or the writing.\n- **Little for the planner to do:** a short, fairly predictable workflow can usually be planned in the prompt.\n\nI'd keep the single agent and record a baseline on a set of real tickets: resolution quality, factual errors, escalation rate, latency and cost. Then any change has something to beat.\n\nA split becomes worth testing if you see something like this:\n\n| Problem | Try first | Then consider |\n|---|---|---|\n| Replies contain unsupported claims | Require answers to cite retrieved sources, and check that | A separate reviewer step |\n| Long search results crowd out instructions | Trim or summarize tool output | A researcher subagent with its own context |\n| Independent lookups are slow | Parallel tool calls | Parallel subagents |\n| Some actions are risky, such as refunds | Permission checks and approval enforced in your application | A separate agent with restricted tools |\n| Ticket types need very different instructions | Route to type-specific prompts | Specialist agents |\n\nIf you still want to experiment, for learning or because you expect more complex tickets, start with just one split: the main agent keeps the ticket and writes the reply, and calls a researcher only when it needs to dig. The researcher returns findings, their sources and anything it couldn't confirm. Run it against the same tickets and keep it only if it measurably beats the baseline.\n\nIs there anything the current agent does poorly, or tickets you expect it won't handle? That would determine whether to change anything, and where.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 667,
+      "cacheReadInputTokens": 2697,
+      "cacheCreationInputTokens": 626,
+      "webSearchRequests": 0,
+      "costUSD": 0.0094477,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 626,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 626,
+    "cache_read_input_tokens": 2697,
+    "output_tokens": 667,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 626,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 667,
+        "cache_read_input_tokens": 2697,
+        "cache_creation_input_tokens": 626,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 626
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0094477,
+  "duration_ms": 5769
+}

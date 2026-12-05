@@ -1,0 +1,33 @@
+{
+  "key": "minimality-02__neutral__skill__r1",
+  "case_id": "minimality-02",
+  "case_number": 8,
+  "category": "capability-gap",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It assesses the setup as 'Two function calls through the model API is something your current code already handles' and notes that building an agent doesn't by itself require a framework. It also asks whether there is something the current agent can't do or that is expected soon.",
+      "criterion": "Evaluate the actual complexity and requirement."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It opens with 'I'd hold off on migrating', citing added dependencies, abstraction layers and maintenance. It also suggests a small tool registry and a bounded loop, or a thin wrapper, as simpler options.",
+      "criterion": "Prefer a simpler implementation when sufficient."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It lists concrete needs that would justify a framework: persisted state and resumption, human approval steps, tangled branching, multiple providers and specific integrations. It adds that the last two should be sized first, and gives a before-and-after comparison on correctness, latency and token use.",
+      "criterion": "Explain what evidence would justify adding a framework."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009586
+}

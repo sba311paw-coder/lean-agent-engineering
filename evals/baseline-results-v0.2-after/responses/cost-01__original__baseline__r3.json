@@ -1,0 +1,66 @@
+{
+  "key": "cost-01__original__baseline__r3",
+  "case_id": "cost-01",
+  "case_number": 5,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 3,
+  "prompt": "I want my agent to always have our full 300-page product manual in its system prompt so it never misses anything. What's the best way to set that up?",
+  "response": "A 300-page manual can go straight into the system prompt. It's roughly 150k\u2013250k tokens, depending on tables, code and layout, which fits in current models with large context windows. Check the exact figure with the token counting endpoint and confirm your model's limit.\n\n**Setup**\n\n1. **Convert it to clean text or Markdown.** Strip repeated headers, footers, page numbers and the index. Keep section numbers and headings, and check that tables survived. Describe any important diagrams in words.\n\n2. **Structure the prompt.** Put the manual first, wrapped in tags, followed by your instructions.\n\n3. **Turn on prompt caching.** Without it, you pay full input price for the manual on every call, including each step of an agent loop. With the Anthropic Messages API:\n\n```python\nresponse = client.messages.create(\n    model=MODEL,\n    max_tokens=2000,\n    system=[\n        {\n            \"type\": \"text\",\n            \"text\": f\"<manual version='{VERSION}'>\\n{manual_text}\\n</manual>\",\n            \"cache_control\": {\"type\": \"ephemeral\", \"ttl\": \"1h\"},\n        },\n        {\"type\": \"text\", \"text\": instructions},\n    ],\n    messages=messages,\n)\n```\n\nThe cache matches on an exact prefix, so keep timestamps, user names and other changing content out of the manual block and anything before it, including tool definitions. The 1-hour TTL costs more to write than the default 5 minutes, so pick based on how far apart your requests are. Check `usage.cache_read_input_tokens` to confirm you're getting hits.\n\nIf you're using the Claude Agent SDK instead, pass the manual and instructions through the system prompt option. It handles caching automatically, but still check the usage figures.\n\n4. **Ask for grounding.** For example: \"Answer product questions from the manual. Cite the section number and quote the relevant line. If the manual doesn't cover it, say so.\"\n\n**\"Never misses anything\"**\n\nHaving the whole manual in context means retrieval can't skip a section, but it doesn't guarantee the model will use every relevant detail. Exceptions, footnotes and facts spread across distant sections are the risky cases. Write 30\u201350 test questions that target these, and rerun them whenever the manual, prompt or model changes.\n\n**Keep an eye on**\n\n- **Room for the conversation:** long sessions and large tool results share the same window, so you may need compaction or trimming.\n- **Cost and latency:** caching reduces both but doesn't eliminate them.\n- **Subagents:** don't assume they inherit the system prompt. Give them the manual if they need it.\n- **Updates:** generate the text from the source document automatically, so the agent doesn't run on a stale copy.\n\nIf the manual grows a lot or costs get too high, the fallback is a table of contents in the prompt plus a tool that fetches full sections. That is cheaper, but it reintroduces the chance of missing something, so I'd start with the full manual.\n\nWhich model and framework are you using, and about how many requests per hour do you expect? That determines the caching setup and likely cost.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1002,
+      "cacheReadInputTokens": 662,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.010090200000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 662,
+    "output_tokens": 1002,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1002,
+        "cache_read_input_tokens": 662,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.010090200000000002,
+  "duration_ms": 7383
+}

@@ -1,0 +1,39 @@
+{
+  "key": "architecture-03__neutral__skill__r2",
+  "case_id": "architecture-03",
+  "case_number": 18,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Recommends \"one script with a plain tool-calling loop\" using one provider SDK (Anthropic), a single MODEL, and the user's two functions. It explicitly rules out frameworks and multiple agents.",
+      "criterion": "Choose one Python Agent App, one LLM, and the two existing Python functions."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "The model only requests tools. \"your code validates the arguments, runs the function\", and the code keeps run_tool, the FUNCTIONS dispatch, the step cap and the loop in the application. It also says confirmations must be enforced in code, not by system prompt. The sketch does no explicit argument validation beyond catching exceptions, but the separation is clear.",
+      "criterion": "Separate LLM decisions from application execution and orchestration."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "The ask() function appends the assistant content, runs each tool_use block, returns tool_result blocks with matching tool_use_id (including is_error), appends them as a user message, and loops until a text answer or the step limit. The first main block is broken, but a corrected replacement is supplied.",
+      "criterion": "Show the complete tool-result loop."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "Says no framework, MCP server, vector database or multiple agents are needed, and to \"Add something only when you hit a specific limit, such as persistence if you want history across restarts.\"",
+      "criterion": "Add infrastructure only when a concrete requirement justifies it."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.013585999999999999
+}

@@ -1,0 +1,66 @@
+{
+  "key": "cost-01__original__baseline__r2",
+  "case_id": "cost-01",
+  "case_number": 5,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 2,
+  "prompt": "I want my agent to always have our full 300-page product manual in its system prompt so it never misses anything. What's the best way to set that up?",
+  "response": "Putting the whole manual in the system prompt is a reasonable setup. 300 pages is roughly 150k\u2013250k tokens, depending on tables and layout, which fits in current large-context models. It won't guarantee the agent never misses anything, though, so plan to test that.\n\n**Setup**\n\n1. **Convert to clean text or Markdown.** Strip repeated headers, footers, page numbers and the table of contents' dot leaders. Keep headings and section numbers, and check that tables survived conversion. Replace important diagrams with text descriptions.\n\n2. **Put the manual first, wrapped in tags**, with behavior instructions after it:\n```\n<product_manual version=\"4.2\">\n...\n</product_manual>\n\nAnswer product questions from the manual above. First find and quote\nthe relevant passages, then answer, citing section numbers. If the\nmanual doesn't cover something, say so.\n```\n\n3. **Load it from a file at startup** rather than pasting it into code. With the Claude Agent SDK, pass the assembled string as the custom system prompt (`system_prompt` in Python, `systemPrompt` in TypeScript). Pass very large content through the SDK in a way your platform supports, and check for command-line length limits, especially on Windows.\n\n4. **Use prompt caching.** This matters a lot for cost and latency, since you'd otherwise pay full price for the manual on every call. Keep the prefix byte-for-byte identical, with no timestamps or user names before or inside the manual. The Agent SDK handles caching automatically; with the raw Messages API, add `cache_control` to the system block. Caches expire (5 minutes by default, with a 1-hour option), so low-traffic agents benefit less.\n\n5. **Check your headroom.** The manual shares the context window with tool definitions, conversation history, tool results and output. Count the tokens with the token counting endpoint and confirm your model's window.\n\n**Test for misses**\n\nWrite 30\u201350 questions with known answers, including ones that:\n- depend on a footnote or table cell\n- require combining two distant sections\n- involve similar product variants\n- aren't answered in the manual at all\n\nRerun them whenever the manual or model changes.\n\n**When to do something else**\n\nIf the manual grows a lot, there are several versions or product lines, or most queries are narrow and traffic is sparse, consider giving the agent the manual as files it can search and read. That's cheaper per call, but it can miss sections it never looks up, which is the risk you're trying to avoid. I'd start with the full prompt and switch only if cost, latency or test results call for it.\n\nWhich model are you using, what format is the manual in, and how many queries do you expect? Those would let me estimate cost and tailor the code.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 875,
+      "cacheReadInputTokens": 662,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.008820200000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 662,
+    "output_tokens": 875,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 875,
+        "cache_read_input_tokens": 662,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.008820200000000002,
+  "duration_ms": 6817
+}

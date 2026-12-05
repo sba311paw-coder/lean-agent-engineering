@@ -1,0 +1,33 @@
+{
+  "key": "activation-positive-02__neutral__skill__r1",
+  "case_id": "activation-positive-02",
+  "case_number": 3,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It opens by locating the failing boundary: log the raw model response, system prompt and tool definitions for skipped and successful runs, confirm the tool was included in the request, and check that the application didn't drop or fail to parse a tool call. It then separates the case where the model really did answer without calling.",
+      "criterion": "Trace the tool-selection boundary."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Logging and inspection come before any change. The fixes are conditional on 'If the model really did answer without calling it'. It proposes a test set comparing call rates before and after, and asks for the system prompt, tool definition, a skipped example and the model or SDK. No architectural change is pushed ahead of this evidence.",
+      "criterion": "Request evidence before changing architecture."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It suggests only description and prompt edits, tool_choice, a simple application-level check, reducing tool ambiguity and a small test set. No new frameworks, orchestration libraries or extra agents are introduced.",
+      "criterion": "Avoid unnecessary frameworks."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.00955
+}

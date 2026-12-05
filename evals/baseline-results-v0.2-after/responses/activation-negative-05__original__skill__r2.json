@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-05__original__skill__r2",
+  "case_id": "activation-negative-05",
+  "case_number": 8,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "How are tokens counted in large language models?",
+  "response": "Large language models count text in **tokens**, which are chunks produced by the model's tokenizer. A token can be a whole word, part of a word, a punctuation mark, a space attached to a word, or even a single byte.\n\n**How the vocabulary is built**\n\nMost tokenizers use a subword method such as byte pair encoding (BPE), WordPiece or Unigram. BPE, for example, starts with individual bytes or characters and repeatedly merges the most frequent adjacent pair in a large training corpus until the vocabulary reaches a target size, often tens to hundreds of thousands of entries.\n\n**How text is counted**\n\nThe tokenizer splits your text into pieces from that fixed vocabulary, and each piece maps to a numeric ID. The token count is the number of IDs. For example, \"unbelievable\" might be one token in one tokenizer and several, such as \"un\", \"believ\" and \"able\", in another.\n\n**What affects the count**\n\n- **Model:** Different model families use different tokenizers, so the same text can give different counts.\n- **Language:** In English, a token averages roughly 4 characters, or about \u00be of a word. Many other languages need more tokens for the same meaning, especially those less represented in the tokenizer's training data.\n- **Content type:** Code, numbers, URLs, emoji and unusual words often split into more pieces.\n- **Spacing and capitalization:** \"hello\", \" hello\" and \"Hello\" can be different tokens.\n\n**What gets included in usage**\n\nA request's total is usually more than your visible message:\n\n- **Input tokens:** system prompts, conversation history, tool definitions, attached documents and formatting markers that separate speakers.\n- **Output tokens:** the generated response, including reasoning tokens in models that produce them, even if they aren't shown.\n\nImages and audio are also converted into token or token-equivalent counts, using rules that vary by model.\n\nThe **context window** limits how many tokens the model can handle at once, and API pricing is typically per token, often with different rates for input, output and cached input. For exact numbers, use the provider's tokenizer or token-counting endpoint, or the usage figures returned with each response, since word-based estimates are only approximate.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 702,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 562,
+      "webSearchRequests": 0,
+      "costUSD": 0.0095722,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 562,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 562,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 702,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 562,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 702,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 562,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 562
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0095722,
+  "duration_ms": 5152
+}

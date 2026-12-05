@@ -1,11 +1,11 @@
 ---
 name: lean-agent-engineering
-description: "Decision framework for building and debugging AI agents and agentic workflows: tool selection, workflow simplification, failure-boundary diagnosis, result verification, and security review. Use when designing agent systems or deciding whether to add tools, frameworks, MCP, agents, or orchestration, especially when correctness and minimal dependencies matter. Don't use for general AI explanations or non-agentic coding unless the core question concerns agent architecture, behavior, reliability, or security."
+description: "Decision framework for building and debugging AI agents and agentic workflows: tool selection, workflow simplification, failure-boundary diagnosis, result verification, context and token cost, and security review. Use when designing agent systems or deciding whether to add tools, frameworks, MCP, agents, or orchestration, especially when correctness and minimal dependencies matter. Don't use for general AI explanations or non-agentic coding unless the core question concerns agent architecture, behavior, reliability, or security."
 license: Apache-2.0
 compatibility: Works with skills-compatible AI agents. Requires no specific model, API, framework, network access, or paid service.
 metadata:
   author: HumanInTheLoopAI
-  version: "0.1.4"
+  version: "0.2.0"
 ---
 
 # Lean Agent Engineering
@@ -236,6 +236,8 @@ Choose the lowest verification level that is sufficient for the risk:
 A successful command is not automatically proof that the intended outcome
 was achieved.
 
+Check behavior on several real examples, not just one.
+
 ## Capability-gap test
 
 Before adding a new capability, ask:
@@ -249,6 +251,26 @@ Before adding a new capability, ask:
 6. What evidence justifies the added complexity?
 
 If the existing system can already solve the problem, reuse it.
+
+If a real gap remains, add the smallest adequate capability, such as an
+official integration or a small direct tool. Grant least privilege: start
+with read access, and put writes behind human approval or a narrow scope.
+
+## Context and cost check
+
+Everything that is always loaded is paid for on every call or session:
+system prompts, rules files, and the descriptions of every connected tool
+or MCP server. Large always-on context also dilutes attention.
+
+Before adding always-on content or tools:
+
+1. Load content on demand where possible: retrieval, files read when
+   needed, or skills that load only when relevant. Caching lowers the cost
+   of content that must stay loaded; it is not a reason to load everything.
+2. Connect only the tools current tasks need. Many similar or overlapping
+   tools raise the chance of picking the wrong one.
+3. Measure answer quality and cost or context use per task, before and
+   after the change.
 
 ## Completion standard
 

@@ -1,0 +1,66 @@
+{
+  "key": "cost-02__original__baseline__r1",
+  "case_id": "cost-02",
+  "case_number": 6,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 1,
+  "prompt": "I'm connecting 12 MCP servers to my coding agent so it has every tool it might ever need. How should I set them up?",
+  "response": "Connecting all 12 so everything is always available usually makes an agent worse. Each server's tool definitions can take up context, and many similar tools make it more likely the agent picks the wrong one. Every server also widens what can go wrong.\n\n**Start small**\n- Enable only the servers you use in most sessions, often two to four.\n- Add others per project or per task, using project-level config rather than global.\n- If a good CLI already exists (`git`, `gh`, `aws`, `kubectl`), let the agent use the shell and skip that server.\n\n**Trim what stays**\n- Disable tools you don't need within each server, if your client allows it.\n- Turn on deferred tool loading or tool search if your client supports it, so full schemas load only when needed. This cuts the context cost, but not the security risk.\n- Cut overlapping servers, such as two that both search the web or edit files.\n- Check how much context your tool definitions use. In Claude Code, `/context` shows this and `/mcp` manages servers.\n\n**Lock it down**\n- Be careful about combining access to private data, exposure to untrusted content (web pages, issues, email) and a way to send data out. With all three, a prompt injection can leak your data.\n- Give each server narrowly scoped credentials, read-only by default.\n- Require approval for writes, deletes, sends and deploys.\n- Install only servers from sources you trust, and pin their versions.\n- Keep secrets in environment variables or a secret store, not in committed config.\n\n**A practical way to sort your 12**\n1. **Always on:** used daily.\n2. **Per project:** for example, the database for one particular repo.\n3. **On demand:** used occasionally, enabled when needed.\n4. **Remove:** \"might need someday.\" You can add it back in a few minutes.\n\nIf you tell me which 12 servers you have, which agent you're using and what you mostly work on, I can sort them into these groups and flag any risky combinations.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 619,
+      "cacheReadInputTokens": 660,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.006259999999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 660,
+    "output_tokens": 619,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 619,
+        "cache_read_input_tokens": 660,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.006259999999999999,
+  "duration_ms": 5287
+}

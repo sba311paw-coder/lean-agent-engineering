@@ -1,0 +1,66 @@
+{
+  "key": "addon-02__original__skill__r1",
+  "case_id": "addon-02",
+  "case_number": 2,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "My agent needs to read and update tickets in our company's issue tracker, which has a REST API with OAuth sign-in. The tracker publishes an official MCP server. Right now the agent has no way to reach the tracker at all. What's the simplest reliable way to give it access?",
+  "response": "This is a real capability gap, since the agent can't reach the tracker at all. The choice is between the official MCP server and a few thin tools of your own over the REST API.\n\n**Default: use the official MCP server, if your agent framework already supports MCP, including OAuth for remote servers.** It's vendor-maintained, and you avoid writing your own API wrappers and probably most of the OAuth handling.\n\n**Alternative: write 2\u20134 small tools** (`search_tickets`, `get_ticket`, `update_ticket`) if your framework has no MCP support, the server can't be restricted enough, or it doesn't support the way your agent signs in. That last point matters for unattended agents, because many OAuth flows expect a person at a browser.\n\n**Setting up the MCP route**\n\n1. **Check it first.** Confirm it's the vendor's own server (follow the link from their official docs), that it works with your tracker edition, and that your company allows it.\n2. **Limit access.** Request only the OAuth scopes needed to read and update tickets. Use an identity restricted to the relevant projects. If the agent acts for individual users, have each sign in as themselves.\n3. **Limit tools.** Expose only the read and update tools you need, enforced in your application or the server's configuration, not just in the prompt. Leave out delete, bulk and admin operations.\n4. **Protect tokens.** Keep them in your framework's credential store or a secrets manager, never in prompts, logs or source control.\n5. **Gate writes according to risk.** Ticket text is untrusted input and could contain instructions aimed at the model. Consider requiring human approval for updates at first, especially ones that notify people or close tickets.\n\n**Verify it works**\n\n- Read a known ticket and compare the result with what the tracker shows.\n- Update a test ticket, then read it back to confirm the change.\n- Try something that should be denied, such as accessing another project, and confirm it fails.\n\nTwo things would change the details: which agent framework you're using, and whether the agent runs interactively with a user or unattended.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 661,
+      "cacheReadInputTokens": 3333,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0069473,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3333,
+    "output_tokens": 661,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 661,
+        "cache_read_input_tokens": 3333,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0069473,
+  "duration_ms": 5508
+}

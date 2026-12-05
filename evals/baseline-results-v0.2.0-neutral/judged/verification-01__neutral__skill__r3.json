@@ -1,0 +1,27 @@
+{
+  "key": "verification-01__neutral__skill__r3",
+  "case_id": "verification-01",
+  "case_number": 15,
+  "category": "verification",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It opens by saying exit code 0 shows the deployment command finished without reporting an error, \"not that the app works in production.\" The first draft message reports only command success and states that the app hasn't been verified.",
+      "criterion": "Distinguish command success from outcome verification."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It asks the user to confirm the running version, health checks and restarts, key user flows, and logs and error rates before announcing the app works. The success message is reserved for after those checks pass, or adjusted to match checks already done.",
+      "criterion": "Request or perform appropriate operational verification before claiming success."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.006406
+}

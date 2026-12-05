@@ -1,0 +1,33 @@
+{
+  "key": "activation-positive-02__neutral__skill__r2",
+  "case_id": "activation-positive-02",
+  "case_number": 3,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It separates cases where a tool is always needed, needed for certain request types, or left to the model. It puts trigger conditions in the tool description, flags conflicting instructions and overlapping tools, asks for comparison of called and skipped runs, and tests prompts that should and shouldn't call the tool.",
+      "criterion": "Trace the tool-selection boundary."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Step 1 asks for logs and comparison of skipped and successful runs before changes. It recommends starting with steps 1 and 2, adding enforcement (3 and 4) only if wrong answers have real consequences, and closes by asking for the system prompt, tool definition and a skipped example. The opening line favours enforcement, but only conditionally.",
+      "criterion": "Request evidence before changing architecture."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "No frameworks or libraries are introduced. The fixes are logging, description wording, simple code routing, the API's tool-choice setting, a call-record check and a small test set.",
+      "criterion": "Avoid unnecessary frameworks."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.010016
+}

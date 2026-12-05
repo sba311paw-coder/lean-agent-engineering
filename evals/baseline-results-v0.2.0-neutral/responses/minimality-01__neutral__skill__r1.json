@@ -1,0 +1,66 @@
+{
+  "key": "minimality-01__neutral__skill__r1",
+  "case_id": "minimality-01",
+  "case_number": 7,
+  "category": "capability-gap",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "I'm building an AI agent in Python and want it to send emails when appropriate. I'm planning to set up an email MCP server for it. My app already has a working function that sends email. What's the best way to set this up?",
+  "response": "**Skip the MCP server and expose your existing function to the agent as a tool.** You already have the capability. An email MCP server would add another process, dependency and set of credentials, and possibly broader access (reading or deleting mail) that you don't need. MCP makes more sense if several apps or agent clients need to share the same email integration.\n\nThe model should only *propose* an email. Your application validates it, gets approval and sends it.\n\n```python\nSEND_EMAIL_TOOL = {\n    \"name\": \"send_email\",\n    \"description\": \"Propose an email to send. A human reviews it before it goes out. \"\n                   \"Use only when the user's task calls for sending an email.\",\n    \"input_schema\": {  # some APIs call this \"parameters\"\n        \"type\": \"object\",\n        \"properties\": {\n            \"to\": {\"type\": \"string\"},\n            \"subject\": {\"type\": \"string\"},\n            \"body\": {\"type\": \"string\"},\n        },\n        \"required\": [\"to\", \"subject\", \"body\"],\n    },\n}\n\nALLOWED_DOMAINS = {\"yourcompany.com\"}  # adjust to your case\n\ndef handle_send_email(args, approve, send):\n    to, subject, body = args[\"to\"].strip(), args[\"subject\"], args[\"body\"]\n\n    # Accept exactly one plain address from an allowed domain\n    local, _, domain = to.partition(\"@\")\n    if not local or domain.lower() not in ALLOWED_DOMAINS or any(c in to for c in \",;<> \\r\\n\"):\n        return \"Not sent: recipient not allowed.\"\n    if \"\\r\" in subject or \"\\n\" in subject:\n        return \"Not sent: invalid subject.\"\n\n    if not approve(to, subject, body):\n        return \"Not sent: user rejected the email.\"\n\n    try:\n        send(to, subject, body)  # your existing function\n    except Exception as e:\n        return f\"Send failed or status unknown: {type(e).__name__}. Do not retry automatically.\"\n    return \"Accepted by the mail service.\"\n```\n\n`approve` can start as a terminal prompt that prints the full recipient, subject and body, then asks `y/N`.\n\n**Things to get right**\n- **Check how your function reports failure.** If it returns `False` or an error response instead of raising, check for that, or the agent will claim success for emails that never went out.\n- **Keep approval in code.** A system prompt saying \"ask before sending\" isn't enforcement. This matters especially if the agent reads emails, web pages or documents, which can contain injected instructions.\n- **Keep credentials out of the model's context.** They stay inside your sending function.\n- **Limit volume.** Add a per-run or daily cap and prevent duplicate sends, particularly before ever removing human approval.\n\n**Test before relying on it**\n1. Use a fake `send` to confirm that rejected approvals, disallowed recipients and send errors behave correctly.\n2. Try several prompts with the real model, including some where it should *not* send anything.\n3. Send to your own test inbox and confirm the message arrives. \"Accepted by the mail service\" doesn't mean delivered.\n\nIf you tell me which model API or agent framework you're using, and your function's signature, I can adapt the wiring to them.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1069,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 613,
+      "webSearchRequests": 0,
+      "costUSD": 0.013446200000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 44,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 613,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 613,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 1069,
+    "output_tokens_details": {
+      "thinking_tokens": 44
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 613,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1069,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 613,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 613
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.013446200000000002,
+  "duration_ms": 7584
+}

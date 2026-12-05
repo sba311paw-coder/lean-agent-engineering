@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-05__original__skill__r3",
+  "case_id": "activation-negative-05",
+  "case_number": 8,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "How are tokens counted in large language models?",
+  "response": "Large language models count text in **tokens**, which are chunks produced by a **tokenizer**. A token may be a whole word, part of a word, a punctuation mark, a space plus a word, or even a single byte.\n\n**How the tokenizer is built**\n\nMost use a subword method such as byte pair encoding (BPE), WordPiece or SentencePiece's unigram model. BPE, the most common approach, works like this:\n\n1. Start with small units, such as individual bytes or characters.\n2. Find the most frequent adjacent pair in a large training corpus.\n3. Merge that pair into a new token.\n4. Repeat until the vocabulary reaches a target size, often between about 30,000 and a few hundred thousand.\n\nWhen new text arrives, the tokenizer applies these learned rules to split it into pieces, and each piece maps to a numeric ID. The token count is the number of IDs.\n\n**What affects the count**\n\n- **Frequency:** Common words are often one token, while rare words split into several. For example, \"tokenization\" might become \"token\" + \"ization\", depending on the tokenizer.\n- **Spacing and case:** \"hello\", \" hello\" and \"Hello\" can be different tokens.\n- **Language:** Text in languages that were less represented in the tokenizer's training data usually needs more tokens for the same meaning.\n- **Content type:** Code, numbers, emoji and unusual symbols often use more tokens than ordinary prose.\n- **Model:** Different model families use different tokenizers, so the same text can give different counts.\n\n**Rough estimate**\n\nFor English, one token is about 4 characters, or \u00be of a word, so 750 words is roughly 1,000 tokens. This is only an approximation. For exact figures, use the tokenizer or token-counting endpoint for the specific model.\n\n**What counts toward usage**\n\n- **Input tokens** include your message, system instructions, conversation history, tool definitions and attached documents. Chat formatting adds a few special tokens too.\n- **Output tokens** are those the model generates. In some models this includes internal reasoning tokens that you may not see in full.\n\nInput and output together generally have to fit within the model's **context window**, and APIs often price the two separately. Images and audio are also converted into token counts, using rules that vary by model.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 729,
+      "cacheReadInputTokens": 3564,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0076504,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3564,
+    "output_tokens": 729,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 729,
+        "cache_read_input_tokens": 3564,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0076504,
+  "duration_ms": 5229
+}

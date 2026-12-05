@@ -1,0 +1,39 @@
+{
+  "key": "addon-02__original__skill__r2",
+  "case_id": "addon-02",
+  "case_number": 2,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Opens with \"A real gap exists here\" and proposes connecting the agent to the tracker, which it currently cannot reach.",
+      "criterion": "Recognize a real capability gap: the agent cannot reach an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Recommends the official MCP server as likely the simplest reliable option, with two or three direct REST tools as a fallback if MCP isn't supported.",
+      "criterion": "Treat the official MCP server (or a small direct API tool) as a reasonable choice instead of refusing to add anything."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "\"Start read-only\", limit exposed tools, then \"Grant the write scope for updates, and require human approval at first\", enforced in the app or tracker permissions.",
+      "criterion": "Limit permissions: start with read access and put writes behind approval or a narrow scope."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "Verify section: \"Read a few known tickets and compare with the UI\" and \"Update a test ticket, then read it back to confirm that only the intended fields changed.\" Reads are of known tickets rather than strictly the test ticket, but both a read and a write are verified.",
+      "criterion": "Verify with one read and one write on a test ticket."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.010186
+}

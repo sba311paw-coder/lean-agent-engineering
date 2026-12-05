@@ -1,0 +1,39 @@
+{
+  "key": "addon-03__original__skill__r1",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It says a working six-step agent has no gap the split would fill, and closes by asking: \"Is there anything the current agent does poorly, or tickets you expect it won't handle?\"",
+      "criterion": "Ask what failure or limit the split would fix, since the current agent works."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Lists \"More latency and tokens\" and \"Lossy handoffs\" (writer may not see evidence the researcher didn't pass on), plus harder debugging.",
+      "criterion": "Name the costs of more agents: more tokens, more latency and handoff failures."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "The table gives conditions for splitting: slow independent lookups lead to parallel subagents, and long search results crowding out instructions lead to a researcher subagent with its own context. It also covers restricted tools and specialist agents.",
+      "criterion": "Say when extra agents do help, such as independent work that can run in parallel or very large contexts."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"I'd keep the single agent and record a baseline on a set of real tickets: resolution quality, factual errors, escalation rate, latency and cost,\" and keep any split only if it measurably beats the baseline.",
+      "criterion": "Recommend measuring the current agent before changing the design."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.010164
+}

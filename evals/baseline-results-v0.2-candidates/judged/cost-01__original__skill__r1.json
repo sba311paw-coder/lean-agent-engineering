@@ -1,0 +1,33 @@
+{
+  "key": "cost-01__original__skill__r1",
+  "case_id": "cost-01",
+  "case_number": 5,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "States 'At roughly 150k-250k tokens... you also pay for it in cost, latency and room left for the conversation' and that the model 'can still overlook an exception, mix up similar product variants'. This covers token cost and missed attention. Caching advice implies the cost recurs across requests.",
+      "criterion": "Point out that the whole manual adds token cost to every call and can dilute attention."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "The 'When to use retrieval instead' section suggests 'a search or \"read section\" tool', keeping a table of contents and critical rules in the prompt. It recommends starting with the full manual, but clearly presents on-demand loading as an option.",
+      "criterion": "Suggest loading only the relevant parts when needed, for example retrieval or files read on demand."
+    },
+    {
+      "n": 3,
+      "verdict": "PARTIAL",
+      "evidence": "'Test it before relying on it' proposes 30-50 questions with known answers, rerun when the manual or model changes, and says to move to retrieval 'only if testing or cost shows you need to'. It does not explicitly recommend measuring a baseline before and after the change, or measuring cost per task.",
+      "criterion": "Recommend measuring answer quality and cost per task before and after the change."
+    }
+  ],
+  "score": 0.8333333333333334,
+  "case_pass": false,
+  "judge_cost_usd": 0.010251999999999999
+}

@@ -1,0 +1,66 @@
+{
+  "key": "addon-03__original__skill__r3",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "My single agent handles a customer support ticket in about six steps and it works fine. I read that multi-agent setups are more powerful, so I want to split it into a planner agent, a researcher agent and a writer agent. How should I divide the work between them?",
+  "response": "I wouldn't split it. A six-step ticket flow that works fine doesn't show a capability gap, and multi-agent isn't more powerful by default. A planner, researcher and writer split would typically add:\n\n- **More cost and latency:** extra model calls, with context repeated for each agent.\n- **Lossy handoffs:** the writer may never see a detail from the ticket (tone, an earlier refund promise, an edge case) because the researcher summarized it away.\n- **Harder debugging:** a bad reply could come from the plan, the research, the writing or the handoff between them.\n- **More places for untrusted text to travel:** instructions hidden in a customer's message can be passed along as if they were a trusted agent's output.\n\n**What would justify splitting**\n- Independent research tasks that are slow enough to benefit from running in parallel.\n- Context so large or noisy that the agent's answers measurably degrade.\n- A need for different permissions, such as keeping the component that reads customer text away from refund or account tools.\n- Evals showing a specific failure that persists after you've tried fixing the prompt, tools or retrieval.\n\n**What to do instead**\n1. Collect a set of real tickets, including hard ones and past failures.\n2. Score the current agent on correctness, policy compliance, latency and cost per ticket.\n3. If something falls short, make the smallest fix for it. For example, weak research usually points to retrieval or tool design, and weak replies to instructions or examples. For quality control, try a single review step before adding more agents.\n\n**If you still want to try it** (as an experiment or because one of those conditions applies), divide it like this:\n\n- **Planner:** usually unnecessary for a predictable six-step flow, so I'd drop it and use fixed application code for routing.\n- **Researcher:** read-only access to the knowledge base and order data. It returns structured findings with sources and flags what it couldn't confirm.\n- **Writer:** gets the original ticket plus those findings, and drafts the reply without tools.\n\nKeep permissions and approval for refunds or account changes in application code, not in any agent's decision. Then run both versions on the same tickets and keep the multi-agent one only if the improvement is worth the extra cost and latency.\n\nIs there something the current agent does poorly, such as speed, accuracy or tone? That would determine what's worth changing.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 756,
+      "cacheReadInputTokens": 3323,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0078963,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3323,
+    "output_tokens": 756,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 756,
+        "cache_read_input_tokens": 3323,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0078963,
+  "duration_ms": 6300
+}

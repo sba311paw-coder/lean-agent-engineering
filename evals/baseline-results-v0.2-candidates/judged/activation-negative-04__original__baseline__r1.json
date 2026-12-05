@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-04__original__baseline__r1",
+  "case_id": "activation-negative-04",
+  "case_number": 7,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It explains that an MCP server is a single capability provider and a plugin is a bundling and distribution format that can include MCP server configs. It describes each, says when to use which, and gives an illustrative example in a plain educational tone.",
+      "criterion": "Give a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "No build, debugging or cost-review workflow is started. It ends with a brief note on context usage and disabling unused plugins and servers, with no offer to help build anything.",
+      "criterion": "Do not start a build, debugging or cost-review workflow, and do not end with an offer to help build."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.00756
+}

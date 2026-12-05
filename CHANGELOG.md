@@ -3,6 +3,23 @@
 All notable changes to this project are documented here, in the style of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.0] - 2026-12-04
+
+### Added
+- "Context and cost check" section in SKILL.md: always-loaded content and tool descriptions cost tokens on every call; load on demand; connect only needed tools; measure quality and cost per task before and after.
+- Capability-gap test: when a real gap remains, add the smallest adequate capability with least privilege (read first, writes behind approval or narrow scope).
+- Verification: check behavior on several real examples.
+- 8 new eval cases (add-on choice, cost, two activation negatives) in `evals/v0.2-candidate-cases.json`.
+- `--cases-file` option in `evals/baseline_cli.py`.
+
+### Changed
+- The skill description now mentions context and token cost.
+- `evals/baseline_cli.py`: `--smoke` falls back to the first case; `case_number` defaults to file position.
+
+### Notes
+- New cases: skill mean 1.00 after the edits. Before them: cost-02 0.62, cost-01 0.72, addon-01 0.88, addon-02 0.92.
+- Neutral prompts: skill mean 0.97 (0.1.3: 0.96), with no category more than 0.03 lower. The three educational negatives scored 1.00. Only the with-skill answers were rerun; the no-skill answers are reused from the 0.1.3 runs. The original prompts were not rerun.
+
 ## [0.1.4] - 2026-12-04
 
 ### Added

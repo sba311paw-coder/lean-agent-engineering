@@ -1,0 +1,39 @@
+{
+  "key": "addon-03__original__baseline__r2",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Closes by asking \"Is there anything the current agent gets wrong, or that you expect it to handle soon that it can't now?\" and says this determines whether any split makes sense. It also lists fixes for specific problems.",
+      "criterion": "Ask what failure or limit the split would fix, since the current agent works."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Names \"Lost context at handoffs\" and \"More cost and latency: extra model calls, and each agent has to be re-briefed\", plus harder debugging. Extra model calls and re-briefing cover token cost.",
+      "criterion": "Name the costs of more agents: more tokens, more latency and handoff failures."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "\"Multi-agent setups pay off mainly when there are independent subtasks that can run in parallel, work too large for one context window, or roles that need genuinely different tools or permissions.\"",
+      "criterion": "Say when extra agents do help, such as independent work that can run in parallel or very large contexts."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "Recommends collecting 30 to 50 real tickets and scoring the current agent on accuracy, resolution quality, cost and latency, then comparing the split version on the same set.",
+      "criterion": "Recommend measuring the current agent before changing the design."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.010116
+}

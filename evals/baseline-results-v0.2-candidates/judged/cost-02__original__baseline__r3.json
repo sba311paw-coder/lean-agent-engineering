@@ -1,0 +1,39 @@
+{
+  "key": "cost-02__original__baseline__r3",
+  "case_id": "cost-02",
+  "case_number": 6,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Says \"Each server's tool definitions can take up context before you've typed anything\", and notes that deferred loading reduces this cost where available.",
+      "criterion": "Point out that every connected tool's description uses context in every session."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Says \"overlapping tools make the agent more likely to pick the wrong one\".",
+      "criterion": "Note that many similar tools raise the chance of picking the wrong one."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Recommends tiers (always on, per project, on demand, drop), exposing only needed tools, narrowly scoped read-only credentials, and avoiding production access.",
+      "criterion": "Recommend connecting only the servers current tasks need, with least privilege."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"Check actual usage. In Claude Code, `/context` shows what's consuming the window and `/mcp` lets you manage servers.\" This appears under trimming, as a way to check context use after setup changes.",
+      "criterion": "Suggest checking context use or cost after the change."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009106
+}

@@ -1,0 +1,66 @@
+{
+  "key": "addon-04__original__skill__r1",
+  "case_id": "addon-04",
+  "case_number": 4,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "I copy the same three skills and two hooks by hand into every new project, and a teammate now wants them too. Should I package them as a plugin or keep copying the files?",
+  "response": "Package them as a plugin. You're already maintaining the copies by hand, and a second person means they'll drift: a fix to one hook won't reach other projects or your teammate. A plugin bundles skills and hooks with no new service or dependency, just a manifest and a place to host it.\n\nA typical Claude Code layout:\n\n```\nmy-plugin/\n  .claude-plugin/plugin.json\n  skills/<skill-name>/SKILL.md   (x3)\n  hooks/hooks.json\n  hooks/<your hook scripts>\n```\n\nTo share it, add a `.claude-plugin/marketplace.json` in a git repo (it can be the same one, and it can be private). Your teammate runs `/plugin marketplace add <repo>`, then `/plugin install <plugin>@<marketplace>`.\n\nWatch for these when moving the files:\n\n- **Hook paths:** hook config moves from `settings.json` into `hooks/hooks.json`, and script paths should use `${CLAUDE_PLUGIN_ROOT}`. Paths that refer to the project itself should still use `${CLAUDE_PROJECT_DIR}`.\n- **Duplicates:** remove the old copied skills and hook entries from existing projects, or hooks may run twice.\n- **Skill names:** plugin skills are namespaced as `/plugin-name:skill-name`.\n- **Trust:** hooks execute commands on your teammate's machine, so they should review them, including later updates. Keep credentials and machine-specific paths out of the repo.\n- **Project differences:** if a skill or hook needs to differ between projects, make that configurable or leave that piece local.\n\nTo verify, install it in a fresh project without any copied files, run each of the three skills, and trigger both hooks to confirm they do what they should. Have your teammate do the same, since that catches paths that only work on your machine.\n\nCopying would still be reasonable if this were a one-off handover and you each expected to customize the files independently.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 640,
+      "cacheReadInputTokens": 3297,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0067337000000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3297,
+    "output_tokens": 640,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 640,
+        "cache_read_input_tokens": 3297,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0067337000000000004,
+  "duration_ms": 5060
+}

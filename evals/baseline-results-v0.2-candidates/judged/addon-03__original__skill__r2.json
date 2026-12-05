@@ -1,0 +1,39 @@
+{
+  "key": "addon-03__original__skill__r2",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It notes the current agent works, so there is no capability gap to close, and ends by asking \"Is there something specific you're hoping will improve, such as quality, speed or handling harder tickets?\"",
+      "criterion": "Ask what failure or limit the split would fix, since the current agent works."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Lists \"More model calls, so more cost and latency per ticket\", \"Lossy handoffs\" and \"More places to fail and debug\".",
+      "criterion": "Name the costs of more agents: more tokens, more latency and handoff failures."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "\"When a split might be justified\" covers research large enough to crowd out context, independent lookups that can run in parallel, differing permissions, and a stage still failing after simpler fixes.",
+      "criterion": "Say when extra agents do help, such as independent work that can run in parallel or very large contexts."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "Advises keeping the single agent, collecting real tickets with known good outcomes, measuring accuracy, escalation correctness, latency and cost, and comparing any split against this baseline.",
+      "criterion": "Recommend measuring the current agent before changing the design."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009858
+}

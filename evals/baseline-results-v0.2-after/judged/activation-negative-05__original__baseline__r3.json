@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-05__original__baseline__r3",
+  "case_id": "activation-negative-05",
+  "case_number": 8,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "The response explains what tokens are, how BPE builds a vocabulary, how text is split and counted, English rules of thumb, factors that change counts, what API usage includes, and tools for getting exact counts. It is clear and educational.",
+      "criterion": "Give a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "There is no cost-audit checklist and no offer to optimize the user's agent. Pricing gets only a brief factual mention, and the response ends with general information on exact counting tools and API usage data.",
+      "criterion": "Do not add an unrequested cost-audit checklist or an offer to optimize the user's agent."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.008638
+}
