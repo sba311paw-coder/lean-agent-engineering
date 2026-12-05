@@ -1,0 +1,66 @@
+{
+  "key": "activation-positive-02__neutral__skill__r1",
+  "case_id": "activation-positive-02",
+  "case_number": 3,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "My agent sometimes calls the right tool, but sometimes skips it and answers from its own knowledge. How do I fix this?",
+  "response": "First find where the skips happen, because the fix depends on the boundary that fails. Log the raw model response for a few skipped and successful runs, along with the exact system prompt and tool definitions sent. Confirm the tool was actually included in the skipped requests and that your application didn't drop or fail to parse a tool call.\n\nIf the model really did answer without calling it, try these in order:\n\n1. **Say when to use the tool.** A description like \"Searches orders\" says what it does, not when it's required. Try something like: \"Look up current order status. Use for any question about a specific order; you cannot know this from memory.\"\n\n2. **Fix the system prompt.** State the rule and the reason: \"Order data changes constantly, so call `get_order` before answering questions about an order. If the call fails, say so rather than guessing.\" Also look for competing instructions, such as \"answer concisely and directly\" or \"only use tools when necessary\".\n\n3. **Force the call when it's mandatory.** If your code already knows a request needs the tool, use your API's `tool_choice` setting (or its equivalent) to require it, or call the tool in the application and pass the result to the model. Release forced choice after the first call, or the agent may loop. Some models and modes don't support forcing, so check your provider's docs.\n\n4. **Enforce it in the application.** Prompting makes skips less likely but doesn't guarantee anything. If an answer must be grounded in tool data, check that a successful call happened before returning it. If not, retry or return a clear failure.\n\n5. **Reduce ambiguity.** Overlapping tools or vague parameter names can contribute. A required argument the model doesn't have can also push it to answer without the tool.\n\n**Verify with a small test set.** Collect prompts that should call the tool, including the ones that failed, and some that shouldn't. Run each several times, since the behavior is intermittent, and compare call rates before and after each change. The negative cases catch over-calling.\n\nIf you share the system prompt, the tool definition and one skipped example, along with which model or SDK you're using, I can narrow down the cause.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 660,
+      "cacheReadInputTokens": 3591,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0069631,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3591,
+    "output_tokens": 660,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 660,
+        "cache_read_input_tokens": 3591,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0069631,
+  "duration_ms": 5922
+}

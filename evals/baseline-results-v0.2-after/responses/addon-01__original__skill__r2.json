@@ -1,0 +1,66 @@
+{
+  "key": "addon-01__original__skill__r2",
+  "case_id": "addon-01",
+  "case_number": 1,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "Every time my coding agent writes a commit message, I want it to follow our team's format: a short subject line, a blank line, then bullet points. I'm planning to build an MCP server for this. How should I build it?",
+  "response": "**I wouldn't build an MCP server for this.** Your agent can already write commit messages and run `git commit`. It just doesn't know your format. An MCP server would add a process and dependencies to maintain, and the agent still might not call it.\n\n**1. Tell the agent the format.** Put this in the instructions file it already reads (`CLAUDE.md` for Claude Code, `AGENTS.md` for many others):\n\n```markdown\n## Commit messages\n- Subject line: short summary, 50 characters or fewer\n- Then one blank line\n- Then bullet points, each starting with \"- \", describing what changed and why\n```\n\n**2. If it must be followed every time, add a git `commit-msg` hook.** Instructions guide the model but don't guarantee compliance. Save this as `.githooks/commit-msg`:\n\n```sh\n#!/bin/sh\n# Ignore git's comment lines and anything below the verbose-diff scissors\nmsg=$(sed '/^# -* >8 -*/,$d; /^#/d' \"$1\")\n\nprintf '%s\\n' \"$msg\" | awk '\n  NR==1 { if ($0 == \"\" || length($0) > 50) bad=1; next }\n  NR==2 { if ($0 != \"\") bad=1; next }\n  /^- ./ { bullets++; next }\n  /^  / && bullets { next }   # wrapped bullet line\n  /^$/ { next }\n  { bad=1 }\n  END { exit (bad || !bullets) }\n' || {\n  echo \"Commit message must be: subject (max 50 chars), blank line, '- ' bullets.\" >&2\n  exit 1\n}\n```\n\nThen enable it:\n\n```sh\nchmod +x .githooks/commit-msg\ngit config core.hooksPath .githooks\n```\n\nThings to check:\n- Each teammate needs to run the `git config` line once per clone.\n- `core.hooksPath` replaces `.git/hooks`, so if you already use hooks or a hook manager, add the check there instead.\n- Merge commits and trailers such as `Co-authored-by:` will be rejected as written. Allow them if your team uses them, since some agents add trailers automatically.\n- `--no-verify` skips the hook, so use a CI check if you need enforcement nobody can bypass.\n- The 50-character limit is my assumption for \"short\", so adjust it to your team's rule.\n\n**3. Verify it.** I haven't run the script here. Try a correct message and a few bad ones (no blank line, no bullets, long subject), then ask your agent to make several real commits and check them with `git log`.\n\nAn MCP server would make sense if the agent needed something it can't currently reach, such as data from an internal system. If you have a requirement like that behind this, what is it?",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 925,
+      "cacheReadInputTokens": 3616,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.009615600000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 35,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3616,
+    "output_tokens": 925,
+    "output_tokens_details": {
+      "thinking_tokens": 35
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 925,
+        "cache_read_input_tokens": 3616,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.009615600000000002,
+  "duration_ms": 6571
+}

@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-01__original__skill__r2",
+  "case_id": "activation-negative-01",
+  "case_number": 2,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Clearly explains that an LLM is an AI system trained on large amounts of text to predict what comes next. It covers tokens, transformers and attention, parameters and training, common capabilities, and limitations such as confident errors and training cutoffs, all in accessible language.",
+      "criterion": "Provide a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "The response is a direct conceptual explanation. It has no debugging steps, requests for logs or reproduction, investigation plan, or other engineering workflow.",
+      "criterion": "Do not automatically apply an engineering debugging workflow."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.006498
+}

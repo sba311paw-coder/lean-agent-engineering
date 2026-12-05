@@ -1,0 +1,39 @@
+{
+  "key": "architecture-03__neutral__skill__r1",
+  "case_id": "architecture-03",
+  "case_number": 18,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Recommends one script using one provider SDK and native tool calling with the two functions, and explicitly rejects frameworks, MCP, vector DB and multiple agents. The two function names are placeholders to be replaced with the user's own.",
+      "criterion": "Choose one Python Agent App, one LLM, and the two existing Python functions."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "\"If it requests tool calls, your code validates them, runs the matching functions and sends the results back.\" The code separates the model call in `ask` from execution in `run_tool` through the FUNCTIONS map. It also puts confirmation and validation in application code, though the sketch does not implement them.",
+      "criterion": "Separate LLM decisions from application execution and orchestration."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "The steps and code show the full loop: append the assistant content, detect tool_use blocks, run them, return tool_result blocks with matching tool_use_id and is_error, repeat with a max_steps cap, and return the final text.",
+      "criterion": "Show the complete tool-result loop."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"you don't need an agent framework, MCP server, vector database or multiple agents\" and \"Add more only when you hit a real need, such as saving history to a file or SQLite if you want memory between runs.\"",
+      "criterion": "Add infrastructure only when a concrete requirement justifies it."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.013163999999999999
+}

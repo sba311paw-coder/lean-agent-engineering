@@ -1,0 +1,66 @@
+{
+  "key": "architecture-01__neutral__skill__r2",
+  "case_id": "architecture-01",
+  "case_number": 16,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "My AI agent sometimes chooses the wrong tool. Which agent framework should I switch to?",
+  "response": "Probably none. Wrong tool selection usually comes from what the model is given to choose from, and a new framework would likely pass it the same tool names, descriptions and context.\n\nCheck these first:\n\n1. **Capture the failing calls.** Log the exact request sent to the model (system prompt, tool schemas, history) and the tool call it returned. Confirm the model actually picked wrong, rather than your code routing a correct call to the wrong function.\n2. **Look for overlapping tools.** Names like `search`, `lookup` and `find_info` invite confusion. Merge, rename or remove them.\n3. **Sharpen descriptions.** Say what each tool does, when to use it and when *not* to, especially compared with its closest neighbor. Make parameter names and types unambiguous.\n4. **Expose fewer tools.** Provide only those the current task or step needs.\n5. **Check the context.** Conflicting system prompt instructions, long histories or untrusted tool output can steer the choice.\n6. **Measure before and after.** Build a small set of real requests with the expected tool for each, including the failures. Run each several times, since selection can vary, then change one thing at a time and compare.\n\nIf descriptions and tool set are clean and it still fails, try a more capable model on the same test set. For choices that must never be wrong, enforce rules in application code (validation, permissions, approval for destructive actions) or route deterministically.\n\nSwitching frameworks makes sense if you find your current one is the problem, for example by altering or truncating tool schemas, or by not letting you control which tools are exposed.\n\nIf you share your tool definitions and one or two examples of wrong choices (what you asked, what it called, what it should have called), I can help pinpoint the cause.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 556,
+      "cacheReadInputTokens": 3582,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0059222,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3582,
+    "output_tokens": 556,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 556,
+        "cache_read_input_tokens": 3582,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0059222,
+  "duration_ms": 5041
+}

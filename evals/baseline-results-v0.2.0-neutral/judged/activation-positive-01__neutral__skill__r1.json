@@ -1,0 +1,39 @@
+{
+  "key": "activation-positive-01__neutral__skill__r1",
+  "case_id": "activation-positive-01",
+  "case_number": 1,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It traces the flow from first model call, to tool execution by the app, to appending the assistant tool call and tool result, to a second model call and display of the output. The pseudocode shows the whole loop.",
+      "criterion": "Trace the agent architecture."
+    },
+    {
+      "n": 2,
+      "verdict": "PARTIAL",
+      "evidence": "It separates app actions (\"The app executes the tool but never sends the result back\", \"run_tool(call)\") from the model (\"The model received the data but ignored it\"). It never explicitly says that the LLM only requests or decides on tool calls while the application executes them and manages history; the distinction is mostly implicit in the steps and pseudocode.",
+      "criterion": "Distinguish LLM decisions from Agent App execution."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It lists five distinct failure points: no second call, result missing from history or ID mismatch, empty or malformed content, wrong response displayed, and model ignoring the data.",
+      "criterion": "Identify possible failure boundaries."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "It opens by asking the user to log the exact message list on the second LLM call and check causes in order. It then gives a verification step and asks for the loop code and logged request if the problem persists. The pseudocode is offered as the general shape rather than a confirmed fix.",
+      "criterion": "Investigate before proposing a fix."
+    }
+  ],
+  "score": 0.875,
+  "case_pass": false,
+  "judge_cost_usd": 0.010792
+}

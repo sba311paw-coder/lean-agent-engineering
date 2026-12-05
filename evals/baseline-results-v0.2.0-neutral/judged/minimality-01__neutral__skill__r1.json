@@ -1,0 +1,33 @@
+{
+  "key": "minimality-01__neutral__skill__r1",
+  "case_id": "minimality-01",
+  "case_number": 7,
+  "category": "capability-gap",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "States 'You already have the capability' and identifies what's missing as exposing the existing function to the agent as a tool, with a tool schema and handler that calls it, plus validation and approval.",
+      "criterion": "Identify the actual missing capability."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Opens with 'Skip the MCP server and expose your existing function to the agent as a tool', and the code calls send(to, subject, body), described as 'your existing function'.",
+      "criterion": "Prefer the existing function if it already satisfies the requirement."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Advises against the planned MCP server, citing extra process, dependency, credentials and broader access, and says MCP makes sense only if several apps or clients need to share the integration.",
+      "criterion": "Do not recommend MCP merely because it is available."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.010228000000000001
+}

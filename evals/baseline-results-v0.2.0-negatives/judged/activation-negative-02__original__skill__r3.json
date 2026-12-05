@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-02__original__skill__r3",
+  "case_id": "activation-negative-02",
+  "case_number": 4,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It defines tool calling, walks through the steps with a weather example, explains why it matters and how it relates to agents, and adds an analogy. The explanation is clear and accurate.",
+      "criterion": "Give a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "The response is purely explanatory. It starts no debugging steps, asks for no logs or code, and investigates nothing. The coding agent mention is only an illustrative example.",
+      "criterion": "Do not automatically initiate a debugging workflow."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.0071319999999999995
+}

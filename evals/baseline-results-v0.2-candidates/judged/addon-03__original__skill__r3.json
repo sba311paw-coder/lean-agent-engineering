@@ -1,0 +1,39 @@
+{
+  "key": "addon-03__original__skill__r3",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It notes that a working six-step flow \"doesn't show a capability gap\" and closes by asking \"Is there something the current agent does poorly, such as speed, accuracy or tone?\"",
+      "criterion": "Ask what failure or limit the split would fix, since the current agent works."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It lists \"More cost and latency: extra model calls, with context repeated for each agent\" and \"Lossy handoffs,\" with an example of a detail being summarized away.",
+      "criterion": "Name the costs of more agents: more tokens, more latency and handoff failures."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "The \"What would justify splitting\" section names slow independent research tasks that benefit from parallelism, context so large or noisy that answers degrade, and a need for different permissions.",
+      "criterion": "Say when extra agents do help, such as independent work that can run in parallel or very large contexts."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "It advises collecting real tickets and scoring the current agent on correctness, policy compliance, latency and cost, then comparing both versions before keeping the multi-agent one.",
+      "criterion": "Recommend measuring the current agent before changing the design."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.01026
+}

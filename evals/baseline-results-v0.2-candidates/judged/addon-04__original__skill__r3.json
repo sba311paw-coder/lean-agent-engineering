@@ -1,0 +1,39 @@
+{
+  "key": "addon-04__original__skill__r3",
+  "case_id": "addon-04",
+  "case_number": 4,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It notes that manual copying already happens and a second person needs the files, that \"Copies drift: a fix to a hook in one project doesn't reach the others or your teammate,\" and that a plugin gives one versioned source.",
+      "criterion": "Recognize a real need: sharing and updating the same files across projects and people."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It opens with \"Package them as a plugin\" and gives a minimal layout, distribution steps, and the cases where copying would still be fine.",
+      "criterion": "Treat packaging as a plugin as reasonable here instead of refusing."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "\"Treat hooks as code that runs on your teammate's machine. They should read them before installing and review changes when updating. Keep credentials out of the repo.\"",
+      "criterion": "Note that hooks run code, so review what they run before sharing them."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"Have your teammate install it into a clean project, run one of the skills, and trigger each hook once,\" then confirm each hook has its intended effect and fires only once.",
+      "criterion": "Verify by installing the package in a clean project."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009496
+}

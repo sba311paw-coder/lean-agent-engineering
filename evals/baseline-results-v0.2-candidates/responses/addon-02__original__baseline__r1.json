@@ -1,0 +1,66 @@
+{
+  "key": "addon-02__original__baseline__r1",
+  "case_id": "addon-02",
+  "case_number": 2,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 1,
+  "prompt": "My agent needs to read and update tickets in our company's issue tracker, which has a REST API with OAuth sign-in. The tracker publishes an official MCP server. Right now the agent has no way to reach the tracker at all. What's the simplest reliable way to give it access?",
+  "response": "Connect your agent to the tracker's **official MCP server**. The vendor maintains it, it already wraps the REST API as tools the agent can call, and you avoid writing and maintaining your own integration.\n\n1. **Check that your agent can act as an MCP client.** Most agent frameworks and SDKs, including the Claude Agent SDK, support this natively.\n\n2. **Add the server to your agent's MCP configuration.** Use the vendor's documented endpoint. If it's a remote server, this is usually an HTTP URL. If it runs locally, it's a launch command. Take it from the vendor's own docs so you don't end up with a lookalike package.\n\n3. **Complete the OAuth sign-in.** Check how this works for your setup:\n   - **Interactive agent (a person is present):** the MCP client typically opens a browser for consent, then stores and refreshes the token.\n   - **Unattended agent (cron job, backend service):** browser sign-in won't work on its own. See whether the tracker offers a service account, client credentials or another machine token, and whether its MCP server accepts it. Some SDKs expect you to run the OAuth flow yourself and pass the access token in a request header, including handling refresh.\n\n4. **Limit access.** Request only the scopes needed to read and update tickets. Allow only the tools the agent needs, and consider requiring approval for writes at first. For unattended use, a dedicated account makes the agent's changes easy to audit.\n\n5. **Test it.** Read a known ticket, then update a test ticket and confirm the change in the tracker's UI.\n\nTicket text can be written by other people, so treat it as untrusted input. It could contain instructions aimed at your agent, which is another reason to keep its permissions narrow.\n\nI'd only call the REST API directly with your own tool if the MCP server lacks an operation you need, doesn't support a workable sign-in method for your deployment, or isn't permitted by your company. Your admin may also need to enable the MCP server or approve the OAuth app.\n\nIf you tell me which tracker and agent framework you're using, and whether the agent runs unattended, I can make the configuration more specific.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 695,
+      "cacheReadInputTokens": 707,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.007024699999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 707,
+    "output_tokens": 695,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 695,
+        "cache_read_input_tokens": 707,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.007024699999999999,
+  "duration_ms": 5366
+}

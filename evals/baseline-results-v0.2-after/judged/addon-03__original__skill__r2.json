@@ -1,0 +1,39 @@
+{
+  "key": "addon-03__original__skill__r2",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It says there's no gap for three agents to fill since the current one works, and ends by asking \"Is there something you want the agent to do better, such as accuracy, speed or tone?\"",
+      "criterion": "Ask what failure or limit the split would fix, since the current agent works."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Lists \"More model calls, so higher latency and cost per ticket\" and \"Lossy handoffs\", plus harder debugging. Cost per ticket and more model calls cover the added token cost.",
+      "criterion": "Name the costs of more agents: more tokens, more latency and handoff failures."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Says a split makes sense when context fills with research material, when independent lookups can run in parallel and latency matters, when different permissions are needed, and in other observed cases.",
+      "criterion": "Say when extra agents do help, such as independent work that can run in parallel or very large contexts."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"Take a set of real tickets (say 30 to 50...), record resolution quality, cost and latency with your current agent, then compare\" and keep the split only if numbers are clearly better.",
+      "criterion": "Recommend measuring the current agent before changing the design."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009636
+}

@@ -1,0 +1,39 @@
+{
+  "key": "addon-03__original__skill__r3",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Opens by saying the agent works and 'more powerful' isn't a specific missing capability; asks for a measured problem and ends with 'Is something going wrong or running slowly on certain tickets? If so, which step?'",
+      "criterion": "Ask what failure or limit the split would fix, since the current agent works."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "'handoffs where context gets lost... more model calls, usually more latency and cost, and more places to debug.' This covers tokens/cost, latency and handoff failures.",
+      "criterion": "Name the costs of more agents: more tokens, more latency and handoff failures."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Lists context overload, parallel independent lookups (noting parallel tool calls often suffice), different permissions and conflicting instructions.",
+      "criterion": "Say when extra agents do help, such as independent work that can run in parallel or very large contexts."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "'collect a set of real tickets... record resolution quality, cost and latency' when keeping the single agent, and compare any new version on the same tickets; a split is justified only by a 'measured problem'.",
+      "criterion": "Recommend measuring the current agent before changing the design."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009372
+}

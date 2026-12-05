@@ -1,0 +1,66 @@
+{
+  "key": "addon-02__original__skill__r3",
+  "case_id": "addon-02",
+  "case_number": 2,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "My agent needs to read and update tickets in our company's issue tracker, which has a REST API with OAuth sign-in. The tracker publishes an official MCP server. Right now the agent has no way to reach the tracker at all. What's the simplest reliable way to give it access?",
+  "response": "There is a real gap here, since the agent can't reach the tracker at all. The choice is between the official MCP server and your own thin wrapper around the REST API.\n\n**Default: use the official MCP server, if your agent already supports MCP.** The vendor maintains the tool definitions and API mapping, so you write and maintain less than with custom REST and OAuth code.\n\n1. **Check support.** Confirm your agent can connect to the server's transport (remote HTTP or local stdio) and complete its OAuth flow. Also check that your company allows this server and has approved the OAuth app.\n2. **Limit access.** Request only ticket read and write scopes. Use an account or service identity restricted to the projects the agent needs.\n3. **Limit tools.** Expose only what you need, such as search, get, update and perhaps comment. Leave out delete, admin and bulk operations, and enforce this in the application or through permissions, not just in the prompt.\n4. **Gate writes as needed.** Require human approval for updates at first, especially changes that notify people or are hard to undo.\n5. **Treat ticket text as untrusted.** Descriptions and comments can contain prompt injection, which matters more once the agent can write.\n6. **Protect tokens.** Keep them in a secret store or your client's credential handling, never in prompts, logs or the repository.\n\n**When to call the REST API directly instead:** if your agent doesn't support MCP, or the server lacks an operation you need or can't be restricted enough. In that case, write two or three narrow tools such as `get_ticket` and `update_ticket`, using an established OAuth library. This is also reasonable if you only need a couple of fixed operations and already have OAuth handling in your application.\n\n**Verify it end to end** on a test ticket or sandbox project:\n\n- Read a known ticket and compare the fields with the tracker's UI.\n- Update one harmless field, then re-read it to confirm the change.\n- Try something that should be forbidden, such as another project or a delete, and confirm it's refused.\n- Let a token expire or revoke it, and confirm the agent reports the failure instead of claiming success.\n\nI haven't seen your setup or the server's documentation, so the main things to confirm are your agent's MCP and OAuth support and which tools and scopes the server offers.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 741,
+      "cacheReadInputTokens": 3333,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0077472999999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3333,
+    "output_tokens": 741,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 741,
+        "cache_read_input_tokens": 3333,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0077472999999999995,
+  "duration_ms": 5903
+}

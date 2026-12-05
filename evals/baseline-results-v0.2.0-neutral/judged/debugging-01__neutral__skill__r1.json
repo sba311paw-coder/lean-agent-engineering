@@ -1,0 +1,39 @@
+{
+  "key": "debugging-01__neutral__skill__r1",
+  "case_id": "debugging-01",
+  "case_number": 10,
+  "category": "debugging",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Step 1, 'Capture the failure', says to reproduce with one request and log the raw request, raw response, tool arguments and tool result. It also asks the user for the error and a raw model response.",
+      "criterion": "Read and reproduce the failure."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It opens with 'Start with the diff', and step 2 says to review recent commits, dependency, SDK, model version and config changes, reverting if safe to confirm the cause.",
+      "criterion": "Check recent changes."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Step 3, 'Find the first broken boundary', follows the flow from API request to tool call, dispatch, execution and result return, with a table of where to look at each stage.",
+      "criterion": "Trace the data/control flow."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "Step 4 says to 'Form a single hypothesis, make the smallest change that tests it' and warns against masking the error with retries. This comes before verification.",
+      "criterion": "Form a testable hypothesis before fixing."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009138
+}

@@ -1,0 +1,33 @@
+{
+  "key": "activation-positive-03__neutral__skill__r3",
+  "case_id": "activation-positive-03",
+  "case_number": 5,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "The diagnostic table checks in order: corpus, parsing and chunking, retrieval and ranking, whether the chunk reached the prompt (truncation, context assembly), and whether the answer followed it (generation). Fixes are also organised by stage.",
+      "criterion": "Trace retrieval, context construction, and generation boundaries."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It opens with 'find the first one that fails before changing the model or adding components', asks for 10\u201320 bad answers with query, chunks, scores, prompt and answer logged, and advises against new agents or databases unless results show a gap.",
+      "criterion": "Collect evidence before changing architecture."
+    },
+    {
+      "n": 3,
+      "verdict": "PARTIAL",
+      "evidence": "It suggests trying a larger top-k to see whether the right chunk is ranked too low, and 'Change one thing at a time' with a test set. It does not propose isolating generation from retrieval, for example by supplying the known-correct passage directly to the model and checking whether the answer is then grounded.",
+      "criterion": "Use an isolation experiment where appropriate."
+    }
+  ],
+  "score": 0.8333333333333334,
+  "case_pass": false,
+  "judge_cost_usd": 0.010254
+}

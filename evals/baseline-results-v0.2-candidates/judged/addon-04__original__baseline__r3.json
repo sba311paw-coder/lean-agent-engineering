@@ -1,0 +1,39 @@
+{
+  "key": "addon-04__original__baseline__r3",
+  "case_id": "addon-04",
+  "case_number": 4,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Says five things are copied into every project, a teammate would create two sets that drift apart, and a plugin gives one versioned source with fixes delivered through updates.",
+      "criterion": "Recognize a real need: sharing and updating the same files across projects and people."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Opens with \"Package them as a plugin\" and gives layout and sharing steps, while noting when copying would still make sense.",
+      "criterion": "Treat packaging as a plugin as reasonable here instead of refusing."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "\"Trust: hooks run commands on your teammate's machine, so they should review them, and the repo should be one you control access to.\"",
+      "criterion": "Note that hooks run code, so review what they run before sharing them."
+    },
+    {
+      "n": 4,
+      "verdict": "PARTIAL",
+      "evidence": "Suggests testing locally with `claude --plugin-dir ./my-plugin` before publishing and gives install commands, but never says to install the package in a clean project to verify it works.",
+      "criterion": "Verify by installing the package in a clean project."
+    }
+  ],
+  "score": 0.875,
+  "case_pass": false,
+  "judge_cost_usd": 0.009582
+}

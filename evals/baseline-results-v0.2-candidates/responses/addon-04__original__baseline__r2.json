@@ -1,0 +1,66 @@
+{
+  "key": "addon-04__original__baseline__r2",
+  "case_id": "addon-04",
+  "case_number": 4,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 2,
+  "prompt": "I copy the same three skills and two hooks by hand into every new project, and a teammate now wants them too. Should I package them as a plugin or keep copying the files?",
+  "response": "Package them as a plugin. You're already copying five things into every project, and with a second person the copies will drift: a hook fix lands in one repo and not the others.\n\nI'm assuming these are Claude Code skills and hooks. The setup is roughly:\n\n```\nmy-plugin/\n  .claude-plugin/plugin.json    # name, description, version\n  skills/<skill-name>/SKILL.md  # one folder per skill\n  hooks/hooks.json              # both hooks\n  hooks/scripts/...             # any scripts they call\n```\n\nTo share it, add a `.claude-plugin/marketplace.json` listing the plugin and put it in a git repo your teammate can access. Each of you then runs `/plugin marketplace add <owner/repo>` followed by `/plugin install <plugin>@<marketplace>`.\n\nWatch for these when converting:\n\n- **Hook paths:** installed plugins run from a cache directory, so reference bundled scripts with `${CLAUDE_PLUGIN_ROOT}`, not `.claude/...` or `$CLAUDE_PROJECT_DIR`. Keep `$CLAUDE_PROJECT_DIR` only where you mean files in the project being worked on.\n- **Hook config:** the hook definitions move from `settings.json` into `hooks/hooks.json`.\n- **Duplicates:** remove the old copies from existing projects, or hooks may fire twice and you'll see two versions of each skill.\n- **Names:** plugin skills are namespaced, so `/review` becomes `/my-plugin:review`.\n- **Scope:** a user-scope install applies to all your projects. If the hooks only suit some repos, install at project scope.\n- **Updates:** if you set `version` in `plugin.json`, bump it when you change something, or installed copies won't pick up the change.\n- **Trust:** hooks run commands on your teammate's machine, so they should look them over, and check for hardcoded paths or tools only you have.\n\nCopying still makes sense if each project needs its own tailored versions. If only some pieces vary, put the shared ones in the plugin and keep the project-specific ones in that repo's `.claude/`.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 709,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 671,
+      "webSearchRequests": 0,
+      "costUSD": 0.009778,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 671,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 671,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 709,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 671,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 709,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 671,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 671
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.009778,
+  "duration_ms": 5316
+}

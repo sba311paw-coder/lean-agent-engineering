@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-04__original__skill__r1",
+  "case_id": "activation-negative-04",
+  "case_number": 7,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "What's the difference between an MCP server and a plugin in Claude Code?",
+  "response": "An **MCP server** is a program that gives Claude Code access to external tools and data over the Model Context Protocol, a standard also supported by other AI applications. A server might let Claude query a database, read issues from a tracker or control a browser. It runs as a local process or a remote service, and it can expose tools, resources and prompts.\n\nA **plugin** is a Claude Code packaging and distribution format. It bundles extensions into one installable unit, which can include:\n\n- Skills and slash commands\n- Subagents\n- Hooks\n- MCP server configurations\n- Other components, such as LSP server configurations\n\nSo they aren't alternatives at the same level: **an MCP server provides a capability, while a plugin is a container that can deliver one or more capabilities, including MCP servers.** A plugin doesn't need to include an MCP server at all, and you can add an MCP server directly without any plugin.\n\nFor example, you might add a single MCP server so Claude can reach your issue tracker. A team might instead publish a plugin containing that server configuration, a skill describing how to triage issues and a hook that runs checks, so everyone gets the same setup in one install.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 364,
+      "cacheReadInputTokens": 2697,
+      "cacheCreationInputTokens": 573,
+      "webSearchRequests": 0,
+      "costUSD": 0.0062057,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 573,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 573,
+    "cache_read_input_tokens": 2697,
+    "output_tokens": 364,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 573,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 364,
+        "cache_read_input_tokens": 2697,
+        "cache_creation_input_tokens": 573,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 573
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0062057,
+  "duration_ms": 3264
+}

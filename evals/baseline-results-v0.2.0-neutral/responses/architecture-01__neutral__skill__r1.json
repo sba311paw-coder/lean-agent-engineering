@@ -1,0 +1,66 @@
+{
+  "key": "architecture-01__neutral__skill__r1",
+  "case_id": "architecture-01",
+  "case_number": 16,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "My AI agent sometimes chooses the wrong tool. Which agent framework should I switch to?",
+  "response": "**Probably none.** Wrong tool choice usually comes from what the model is given to choose from, and a new framework won't fix that if you carry over the same tools and descriptions.\n\nFirst, collect several real cases where it chose wrong, and for each one check what the model actually received and returned. Then match the cause to a fix:\n\n- **Overlapping tools:** merge them, or state in each description when to use it and when to use the other one.\n- **Vague names or descriptions:** make them specific, including parameter meanings and a short \"don't use this for...\" where confusion occurs.\n- **Too many tools:** expose only those the current task or step needs.\n- **Missing context:** make sure the information needed to decide is in the prompt or conversation, and isn't truncated or buried.\n- **Conflicting instructions:** check that the system prompt doesn't push toward a different tool than the descriptions suggest.\n- **Application bug:** confirm your code runs the tool the model asked for and returns the result to the matching call.\n- **Model limits:** if all of the above look right, try a more capable model on the same cases.\n\nTurn those failures, plus some cases that already work, into a small test set. Run each case several times, since tool choice can vary, change one thing at a time, and compare before and after.\n\nIf a wrong choice could delete data, spend money or send messages, enforce permissions or require approval in your application, because better descriptions only reduce mistakes.\n\nSwitching frameworks makes sense if you find that your current one is the problem, for example if it rewrites your tool definitions, mishandles tool results or won't let you limit which tools are exposed.\n\nIf you share your tool names and descriptions and one or two wrong choices (the request, the tool picked and the tool you expected), I can help pinpoint the cause.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 562,
+      "cacheReadInputTokens": 3582,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0059822,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3582,
+    "output_tokens": 562,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 562,
+        "cache_read_input_tokens": 3582,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0059822,
+  "duration_ms": 4992
+}

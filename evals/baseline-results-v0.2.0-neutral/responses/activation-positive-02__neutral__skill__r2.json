@@ -1,0 +1,66 @@
+{
+  "key": "activation-positive-02__neutral__skill__r2",
+  "case_id": "activation-positive-02",
+  "case_number": 3,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "My agent sometimes calls the right tool, but sometimes skips it and answers from its own knowledge. How do I fix this?",
+  "response": "Treat this as a control problem: if a tool call is required for a correct answer, the application should enforce it rather than leave it entirely to the model.\n\n**1. Find the pattern.** Log the user input, the tools and system prompt sent, and the model's raw response. Compare runs that called the tool with runs that skipped it, and check that the tool was actually included in the skipped requests. Skips often involve questions the model thinks it already knows, vague phrasing, or follow-ups where an earlier result is still in the history.\n\n**2. Say when the tool is required.** Put the trigger condition in the tool description and keep the system prompt consistent with it. \"Searches orders\" is weak. This is better:\n\n> Look up the current status of a customer order. Use this for any question about an order's status, shipping, or delivery date, even if it was discussed earlier, because the data changes. If the lookup fails, say so; do not guess.\n\nExplaining *why* usually works better than adding \"IMPORTANT\" or \"ALWAYS\". Also look for conflicting instructions such as \"answer directly when you can\", and for overlapping tools.\n\n**3. Enforce it where it matters.**\n- **Always needed:** have the application call the tool itself and pass the result to the model.\n- **Needed for certain request types:** route those requests in code, then force the call with your API's tool-choice setting, if it has one. Some models restrict forced tool choice, for example alongside extended thinking, so check the docs for yours.\n- **After forcing:** return to automatic tool choice for the next turn, or the agent may loop.\n\n**4. Check before returning the answer.** If a request required the tool and no successful call happened, retry once or report that the information couldn't be retrieved. Check the actual call record, not the model's claim that it looked something up.\n\n**5. Test it.** Build a small set of real prompts, including ones that were skipped, ones that should call the tool, and ones that shouldn't. Run each several times, since the failure is intermittent, and compare the call rate before and after each change. This also catches overcorrection, where the agent starts calling the tool for everything.\n\nI'd start with steps 1 and 2, then add 3 and 4 if a wrong or stale answer has real consequences, because better wording reduces skips but doesn't guarantee there will be none.\n\nIf you share the system prompt, the tool definition, and an example of a skipped request, I can help pin down the cause.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 769,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 589,
+      "webSearchRequests": 0,
+      "costUSD": 0.0103502,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 589,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 589,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 769,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 589,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 769,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 589,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 589
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0103502,
+  "duration_ms": 6479
+}

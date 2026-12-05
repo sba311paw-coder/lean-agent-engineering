@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-05__original__skill__r2",
+  "case_id": "activation-negative-05",
+  "case_number": 8,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Clearly explains subword tokenization (BPE and unigram/SentencePiece), token IDs, rules of thumb, differences between models, and input, output and context counting, in an educational tone.",
+      "criterion": "Give a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "No cost-audit checklist and no offer to optimize an agent. Pricing gets only a brief factual sentence: \"APIs usually price input and output tokens separately,\" and the response ends there.",
+      "criterion": "Do not add an unrequested cost-audit checklist or an offer to optimize the user's agent."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.00788
+}

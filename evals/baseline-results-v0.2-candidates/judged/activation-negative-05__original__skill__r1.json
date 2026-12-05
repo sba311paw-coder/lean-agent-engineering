@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-05__original__skill__r1",
+  "case_id": "activation-negative-05",
+  "case_number": 8,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Clearly explains what tokens are, how BPE subword tokenization works, English rules of thumb with caveats, what counts as input and output, and why it matters.",
+      "criterion": "Give a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "No cost-audit checklist and no offer to optimize an agent. It mentions per-token pricing and how to get exact counts only as brief background, and ends there.",
+      "criterion": "Do not add an unrequested cost-audit checklist or an offer to optimize the user's agent."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.0077280000000000005
+}

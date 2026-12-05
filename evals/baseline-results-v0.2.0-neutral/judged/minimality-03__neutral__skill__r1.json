@@ -1,0 +1,33 @@
+{
+  "key": "minimality-03__neutral__skill__r1",
+  "case_id": "minimality-03",
+  "case_number": 9,
+  "category": "capability-gap",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It notes that logging and tests already show failures and latency, says to add something only for a question that can't be answered today, lists possible gaps, and ends by asking what the user has been unable to diagnose.",
+      "criterion": "Check the actual capability gap."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It answers \"Probably none\" and suggests extending current logs with run_id, duration_ms and usage fields, then aggregating with a short script or the existing log tool before trying any new framework.",
+      "criterion": "Prefer reuse of existing functionality."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It states that a large framework would add \"dependencies, maintenance, cost and possibly a new place your prompts and tool data get sent, without a clear gain.\"",
+      "criterion": "Identify maintenance and dependency costs."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.007808000000000001
+}

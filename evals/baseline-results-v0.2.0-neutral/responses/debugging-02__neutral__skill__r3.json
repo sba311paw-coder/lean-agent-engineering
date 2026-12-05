@@ -1,0 +1,66 @@
+{
+  "key": "debugging-02__neutral__skill__r3",
+  "case_id": "debugging-02",
+  "case_number": 11,
+  "category": "debugging",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "My RAG agent is giving wrong answers. Which embedding model should I switch to?",
+  "response": "Don't switch yet. Wrong answers in RAG often come from somewhere other than the embedding model, so first find where it breaks.\n\nTake 5\u201310 questions it got wrong and inspect the chunks actually retrieved for each:\n\n| What you see | Likely problem | What to try |\n|---|---|---|\n| The answer isn't in the indexed content at all | Ingestion (missing docs, bad PDF/table parsing, stale index) | Fix the pipeline and re-index |\n| It's indexed but not retrieved | Retrieval (chunking, top-k, filters, exact terms like IDs or names, embedding quality) | Check chunking and filters, raise k, add keyword/hybrid search or a reranker |\n| It's retrieved but cut off or missing from the final prompt | Context assembly (truncation, token limits) | Log the exact prompt sent to the model |\n| It's in the prompt, but the answer is still wrong | Generation (instructions, conflicting passages, model) | Tighten grounding instructions, require citations, handle outdated or conflicting docs |\n\nA new embedding model is worth testing if retrieval is the failing step and the simpler causes are ruled out. Also check that documents and queries are embedded with the same model and version, that any required query/document prefixes are applied, and that long chunks aren't being silently truncated.\n\nIf you do compare models, build a small test set of real questions paired with the passages that should be retrieved. Measure recall@k for your current setup and each candidate on your own data, since public leaderboards may not predict performance on your documents. Switching means re-embedding the whole corpus.\n\nCan you share one failing question, the retrieved chunks, the expected answer and what the agent said? Your current embedding model and chunking settings would help too. That should show which row you're in.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 581,
+      "cacheReadInputTokens": 3578,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0061718,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3578,
+    "output_tokens": 581,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 581,
+        "cache_read_input_tokens": 3578,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0061718,
+  "duration_ms": 4975
+}

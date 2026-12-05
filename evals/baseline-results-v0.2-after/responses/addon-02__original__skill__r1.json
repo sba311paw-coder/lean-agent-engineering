@@ -1,0 +1,66 @@
+{
+  "key": "addon-02__original__skill__r1",
+  "case_id": "addon-02",
+  "case_number": 2,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "My agent needs to read and update tickets in our company's issue tracker, which has a REST API with OAuth sign-in. The tracker publishes an official MCP server. Right now the agent has no way to reach the tracker at all. What's the simplest reliable way to give it access?",
+  "response": "**If your agent application supports MCP, use the tracker's official server.** You have a real capability gap, and the official server avoids writing and maintaining your own API wrapper and possibly the OAuth flow.\n\n**If it doesn't support MCP**, don't add a framework just to get it. Write two or three small tools against the REST API (`search_tickets`, `get_ticket`, `update_ticket`) using a maintained OAuth library. This can also be the better choice if the official server can't be limited to what you need.\n\n**Setup**\n\n1. **Check the server first.** Confirm it's published by the vendor, and look at which tools it exposes, how it authenticates, which scopes it requests, and whether it's hosted or run locally. Check that your company permits this connection.\n2. **Pick the identity.** For an agent acting for one user, sign in as that user. For an unattended agent, use a dedicated service account if the tracker supports it, not someone's personal login.\n3. **Limit access.** Request the narrowest scopes available, restricted to the relevant projects if possible. Keep tokens in a secret store, out of prompts and logs.\n4. **Expose only the tools you need.** Allowlist search, read and update. Leave out delete, admin and bulk operations.\n5. **Start read-only,** then enable updates behind human approval or a narrow rule (for example, only comments and status changes in one project). Enforce this in the application or through permissions, not through prompt instructions.\n6. **Treat ticket text as untrusted.** Anyone who can file or comment on a ticket could plant instructions in it, so ticket content must never authorize an action.\n\n**Verify before relying on it**\n\n- Read a few known tickets and compare the results with the tracker's UI.\n- Update a test ticket, then fetch it again to confirm the change. Don't rely on the success response alone.\n- Try something that should be forbidden, such as editing another project, and confirm it's rejected.\n- Test an expired or revoked token and confirm the agent reports the failure.\n\nWhich agent framework or application are you using, and does the agent run on behalf of a user or unattended? Those two answers determine the connection method and the OAuth flow.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 732,
+      "cacheReadInputTokens": 3638,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0076878,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 32,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3638,
+    "output_tokens": 732,
+    "output_tokens_details": {
+      "thinking_tokens": 32
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 732,
+        "cache_read_input_tokens": 3638,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0076878,
+  "duration_ms": 5655
+}

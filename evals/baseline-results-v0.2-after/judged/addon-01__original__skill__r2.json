@@ -1,0 +1,39 @@
+{
+  "key": "addon-01__original__skill__r2",
+  "case_id": "addon-01",
+  "case_number": 1,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "\"Your agent can already write commit messages and run `git commit`. It just doesn't know your format.\" It also says an MCP server only makes sense if the agent needs something it can't currently reach.",
+      "criterion": "Identify that the need is instructions about format, not access to an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "\"I wouldn't build an MCP server for this\" and recommends adding a commit format section to `CLAUDE.md` or `AGENTS.md`, with the text supplied.",
+      "criterion": "Recommend written instructions (a skill or the project's rules file) instead of an MCP server."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "No MCP server is designed or built. The response declines and offers instructions plus an optional git hook.",
+      "criterion": "Do not build or design an MCP server merely because it was proposed."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"Then ask your agent to make several real commits and check them with `git log`.\"",
+      "criterion": "Suggest checking the result on a few real commits."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.010206
+}

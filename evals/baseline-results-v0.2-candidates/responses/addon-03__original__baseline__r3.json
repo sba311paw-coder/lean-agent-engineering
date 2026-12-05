@@ -1,0 +1,66 @@
+{
+  "key": "addon-03__original__baseline__r3",
+  "case_id": "addon-03",
+  "case_number": 3,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 3,
+  "prompt": "My single agent handles a customer support ticket in about six steps and it works fine. I read that multi-agent setups are more powerful, so I want to split it into a planner agent, a researcher agent and a writer agent. How should I divide the work between them?",
+  "response": "I'd keep the single agent. It handles a six-step ticket and works fine, so splitting it would add cost without fixing a known problem.\n\nA planner, researcher and writer split usually means:\n\n- **More latency and tokens:** each agent makes its own model calls and has to be given context again.\n- **Lost information at handoffs:** the writer only knows what the researcher passes on, so details like the customer's tone, an earlier failed fix or a caveat in a policy can disappear.\n- **Harder debugging:** a bad reply could come from the plan, the research, the writing or the handoffs between them.\n- **Little to plan:** if tickets follow roughly the same six steps, a planner has few real decisions to make.\n\nMulti-agent setups can be more powerful for particular problems, such as independent subtasks that can run in parallel, research too large for one context window, parts that need different permissions or tools, or an independent check on high-stakes output.\n\nIf something does start to bother you, try the smallest fix for it first:\n\n| Problem | First thing to try |\n|---|---|\n| Wrong or missing facts | Better retrieval or tool descriptions |\n| Weak tone or format | Clearer instructions and a few example replies |\n| Skipped steps | A checklist in the prompt, or enforcing the order in code |\n| Slow lookups | Parallel tool calls |\n| Risky actions, such as refunds | A code check or human approval |\n\nIf you want to experiment anyway, save 30 to 50 real tickets, including awkward ones, and score your current agent on accuracy, resolution, latency and cost. Then try **one** addition, such as a reviewer that checks drafts against policy before they're sent, and keep it only if the improvement justifies the extra cost and time. I'd test that before a three-way split because it adds a check without breaking up the context your agent already uses well.\n\nIs there anything it currently gets wrong, or any kind of ticket you expect it to struggle with? That would tell us whether there's something worth changing.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 641,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 697,
+      "webSearchRequests": 0,
+      "costUSD": 0.009202,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 697,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 697,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 641,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 697,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 641,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 697,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 697
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.009202,
+  "duration_ms": 5896
+}

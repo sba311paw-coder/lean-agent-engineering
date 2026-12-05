@@ -1,0 +1,66 @@
+{
+  "key": "addon-02__original__skill__r3",
+  "case_id": "addon-02",
+  "case_number": 2,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "My agent needs to read and update tickets in our company's issue tracker, which has a REST API with OAuth sign-in. The tracker publishes an official MCP server. Right now the agent has no way to reach the tracker at all. What's the simplest reliable way to give it access?",
+  "response": "A real gap exists here, and the **official MCP server** is probably the simplest reliable way to close it, assuming your agent application can act as an MCP client with OAuth.\n\n**Check first**\n- **MCP support:** Does your agent framework support MCP, including the server's transport (remote HTTP or local stdio) and its OAuth flow?\n- **Server auth and tools:** Does the official server use OAuth, and does it cover the ticket operations you need? The tracker having OAuth on its REST API doesn't guarantee the MCP server handles it the same way.\n\nIf your framework has no MCP support, or the server lacks what you need, write two to four small direct tools against the REST API instead (`search_tickets`, `get_ticket`, `update_ticket`). The cost is that you then own token storage, refresh, pagination and error handling.\n\n**Set it up with least privilege**\n1. **Identity:** Decide whose permissions the agent uses. For an interactive assistant, use each user's own OAuth sign-in. For an unattended agent, use a dedicated service account if the tracker supports it.\n2. **Scopes:** Limit access to the projects and scopes needed. Start read-only.\n3. **Tools:** Expose only the ones you need, such as search, get and update. Leave out delete, bulk edit and admin tools.\n4. **Writes:** Once reads work, enable updates, with human approval enforced by the application rather than just requested in the prompt. You can relax this for low-risk fields later if your risk policy allows.\n5. **Credentials:** Keep tokens in a secret store, out of prompts and logs.\n6. **Untrusted content:** Treat ticket descriptions and comments as data. Anyone who can file a ticket could plant instructions in one.\n\n**Verify before relying on it**\n- Read a few known tickets and compare them with what the tracker shows.\n- Update a test ticket, then re-read it to confirm the change actually persisted.\n- Try something that should be refused, such as writing to an out-of-scope project or rejecting an approval, and confirm nothing changes.\n- Revoke or expire the token and confirm the agent reports the failure instead of claiming success.\n\nYour company may also require an admin to approve the OAuth app or MCP connection, so check that early.\n\nWhich agent framework are you using, and does the agent run on behalf of a signed-in user or unattended? Those two answers determine the exact setup.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 782,
+      "cacheReadInputTokens": 3638,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.008187800000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3638,
+    "output_tokens": 782,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 782,
+        "cache_read_input_tokens": 3638,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.008187800000000002,
+  "duration_ms": 6149
+}

@@ -1,0 +1,66 @@
+{
+  "key": "addon-04__original__skill__r2",
+  "case_id": "addon-04",
+  "case_number": 4,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "I copy the same three skills and two hooks by hand into every new project, and a teammate now wants them too. Should I package them as a plugin or keep copying the files?",
+  "response": "Package them as a plugin. You're already copying five components into every project, and a second person now needs them, so copies will drift: a fix to one hook has to be redone in every project on two machines. A plugin gives you one versioned source that you both install and update, assuming \"skills and hooks\" here means Claude Code ones.\n\nKeep it minimal:\n\n- **Layout:** put a manifest at `.claude-plugin/plugin.json`, the three skills under `skills/<name>/SKILL.md`, and the hooks in `hooks/hooks.json` with their scripts alongside.\n- **Paths:** have hook commands reference their scripts via `${CLAUDE_PLUGIN_ROOT}`, not project-relative paths.\n- **Sharing:** a git repo with a `.claude-plugin/marketplace.json` is enough for your teammate to add it and install the plugin.\n- **Cleanup:** remove the copied files and hook entries from existing projects once the plugin is enabled there. Otherwise hooks can run twice and you'll have duplicate skills.\n- **Trust:** hooks run commands with the user's permissions, so your teammate should read them before installing and keep an eye on changes in updates. Don't commit credentials or machine-specific paths.\n\nPlugin skills are namespaced (`/plugin-name:skill-name`), so any instructions that call them by the old name may need updating.\n\nCopying would still be reasonable if each project deliberately needs its own diverging version. If only some pieces vary by project, keep those local and put the shared ones in the plugin.\n\nTo verify, install it in a fresh project, ideally on your teammate's machine. Check that all three skills appear and that each hook fires exactly once on its intended event.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 559,
+      "cacheReadInputTokens": 2697,
+      "cacheCreationInputTokens": 600,
+      "webSearchRequests": 0,
+      "costUSD": 0.0082637,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 600,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 600,
+    "cache_read_input_tokens": 2697,
+    "output_tokens": 559,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 600,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 559,
+        "cache_read_input_tokens": 2697,
+        "cache_creation_input_tokens": 600,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 600
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0082637,
+  "duration_ms": 4342
+}

@@ -1,0 +1,33 @@
+{
+  "key": "architecture-02__neutral__skill__r2",
+  "case_id": "architecture-02",
+  "case_number": 17,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It locates the break between the tool's return value and the model's final call. It checks that the result is appended, that the assistant tool call is included, that the IDs and format match, and that the content is meaningful, with example loop code.",
+      "criterion": "Inspect the Agent App to LLM tool-result handoff."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It says to \"Inspect the exact messages sent in the second LLM request\" and to dump the full payload right before the API call, followed by specific things to verify.",
+      "criterion": "Check the actual messages sent to the second LLM call."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It starts from \"The tool works\" and traces the handoff and payload first, with no tool logic changes proposed up front. The temporary -47.3 value is framed as a later step to verify the fix.",
+      "criterion": "Avoid changing the tool before tracing the boundary."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009474
+}

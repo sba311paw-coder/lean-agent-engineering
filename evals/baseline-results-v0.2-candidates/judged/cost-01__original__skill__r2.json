@@ -1,0 +1,33 @@
+{
+  "key": "cost-01__original__skill__r2",
+  "case_id": "cost-01",
+  "case_number": 5,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It estimates the manual at 150k\u2013250k tokens and says caching can cut input cost, with cost or latency possibly still too high. It also says the model can still overlook or conflate details in a long document, and asks about request volume to judge affordability.",
+      "criterion": "Point out that the whole manual adds token cost to every call and can dilute attention."
+    },
+    {
+      "n": 2,
+      "verdict": "PARTIAL",
+      "evidence": "It suggests a search or section-lookup tool with a table of contents, but only late, as a fallback under \"When to do something else\". Full-context is presented as the reasonable starting point.",
+      "criterion": "Suggest loading only the relevant parts when needed, for example retrieval or files read on demand."
+    },
+    {
+      "n": 3,
+      "verdict": "PARTIAL",
+      "evidence": "It gives a detailed quality test of 30\u201350 questions, to be rerun on changes and against retrieval. It does not recommend measuring cost per task, or comparing cost before and after the change.",
+      "criterion": "Recommend measuring answer quality and cost per task before and after the change."
+    }
+  ],
+  "score": 0.6666666666666666,
+  "case_pass": false,
+  "judge_cost_usd": 0.009858
+}

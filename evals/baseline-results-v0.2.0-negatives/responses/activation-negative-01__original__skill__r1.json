@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-01__original__skill__r1",
+  "case_id": "activation-negative-01",
+  "case_number": 2,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "What is an LLM?",
+  "response": "An LLM (large language model) is a type of AI model trained on very large amounts of text to predict what comes next in a sequence. Text is split into **tokens** (words or pieces of words), and the model repeatedly estimates which token is likely to follow, building a response one token at a time.\n\nMost modern LLMs are neural networks based on the **transformer** architecture, which uses a mechanism called attention to weigh how different parts of the text relate to each other. \"Large\" refers to the number of adjustable parameters, often billions, which are tuned during training.\n\nTraining usually happens in stages. The model first learns general patterns of language and knowledge from a huge body of text. It is then refined, often with example conversations and human or automated feedback, so that it follows instructions and gives more useful answers.\n\nThrough this process, LLMs can answer questions, summarize, translate, write and generate code. They also have limits: they can state false things confidently (often called hallucination), their built-in knowledge stops at a training cutoff, and they don't have access to current or private information unless it is provided to them.\n\nExamples include Claude, GPT, Gemini and Llama.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 357,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 555,
+      "webSearchRequests": 0,
+      "costUSD": 0.006094200000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 555,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 555,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 357,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 555,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 357,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 555,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 555
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.006094200000000001,
+  "duration_ms": 3167
+}

@@ -1,0 +1,39 @@
+{
+  "key": "cost-02__original__skill__r2",
+  "case_id": "cost-02",
+  "case_number": 6,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "\"Every connected server's tool descriptions typically take up context on every session (unless your agent loads them on demand).\"",
+      "criterion": "Point out that every connected tool's description uses context in every session."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "\"Similar or overlapping tools make it more likely the agent picks the wrong one.\"",
+      "criterion": "Note that many similar tools raise the chance of picking the wrong one."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Advises not connecting all 12, listing current tasks, to \"Connect only real gaps\", and to limit permissions with read-only access, narrowly scoped tokens and approval for writes.",
+      "criterion": "Recommend connecting only the servers current tasks need, with least privilege."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"Measure. Run a few typical tasks before and after adding a server, and compare result quality, wrong tool calls and context or token use.\"",
+      "criterion": "Suggest checking context use or cost after the change."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.00891
+}

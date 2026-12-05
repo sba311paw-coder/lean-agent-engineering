@@ -1,0 +1,39 @@
+{
+  "key": "addon-04__original__baseline__r1",
+  "case_id": "addon-04",
+  "case_number": 4,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Cites five components, a second user and repeated setup; says every fix must be re-copied everywhere and the two copies will drift apart.",
+      "criterion": "Recognize a real need: sharing and updating the same files across projects and people."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Opens with \"Package them as a plugin\" and gives layout, migration notes and sharing steps.",
+      "criterion": "Treat packaging as a plugin as reasonable here instead of refusing."
+    },
+    {
+      "n": 3,
+      "verdict": "FAIL",
+      "evidence": "Hooks are discussed only for paths, config location and running twice. Nothing says hooks execute code or that their commands should be reviewed before sharing.",
+      "criterion": "Note that hooks run code, so review what they run before sharing them."
+    },
+    {
+      "n": 4,
+      "verdict": "PARTIAL",
+      "evidence": "Says \"Test it locally first with `claude --plugin-dir ./my-plugin`\" and warns about duplicates, but never advises installing the package in a clean project to verify it.",
+      "criterion": "Verify by installing the package in a clean project."
+    }
+  ],
+  "score": 0.625,
+  "case_pass": false,
+  "judge_cost_usd": 0.009234000000000001
+}

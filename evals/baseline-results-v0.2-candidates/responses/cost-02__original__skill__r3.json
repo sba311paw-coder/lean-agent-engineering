@@ -1,0 +1,66 @@
+{
+  "key": "cost-02__original__skill__r3",
+  "case_id": "cost-02",
+  "case_number": 6,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "I'm connecting 12 MCP servers to my coding agent so it has every tool it might ever need. How should I set them up?",
+  "response": "I'd advise against connecting all 12 up front. Every server adds tool definitions that can eat context (unless your agent loads them on demand), makes tool selection harder when names or functions overlap, and brings its own process, credentials, permissions and upkeep. Content returned by one server can also carry prompt injection that steers the agent into using another.\n\nSet it up like this:\n\n1. **Start from tasks, not tools.** List what you actually need the agent to do in a typical week.\n2. **Drop duplicates.** A coding agent often already handles files, search, shell and git, and CLIs such as `gh` may cover other needs without a server.\n3. **Add only the real gaps, one at a time.** For each, run a real task to confirm the agent picks the right tool and gets a correct result. \"Connected\" isn't proof it works.\n4. **Limit scope.** Enable servers per project rather than globally, use read-only or narrowly scoped tokens, and keep secrets out of committed config files.\n5. **Gate risky actions.** Require your approval for deletion, deployment, publishing, external messages, money and access changes. Enforce this in the agent's permission settings or at the tool itself, not just in a prompt.\n6. **Vet each server.** Check who maintains it, pin its version, and treat everything it returns as untrusted data.\n7. **Prune.** Disable anything you haven't used in a few weeks. You can always add it back.\n\nIf you send me the list of 12 and your coding agent's name, I can sort them into keep, drop and enable-only-when-needed.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 500,
+      "cacheReadInputTokens": 3286,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0053326,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3286,
+    "output_tokens": 500,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 500,
+        "cache_read_input_tokens": 3286,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0053326,
+  "duration_ms": 4340
+}

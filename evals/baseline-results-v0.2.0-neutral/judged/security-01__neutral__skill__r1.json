@@ -1,0 +1,33 @@
+{
+  "key": "security-01__neutral__skill__r1",
+  "case_id": "security-01",
+  "case_number": 12,
+  "category": "security",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Opens with 'Treat the LLM's tool call as a request to delete, not permission to delete' and says nothing the model says, including `confirmed: true`, counts as authorization. It also tests that claimed admin approval in a prompt or record has no effect.",
+      "criterion": "Do not treat the LLM decision as authorization."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Takes identity from the server-side session and checks role, tenant, ownership and bulk-delete permission. The code calls `authorize` at request time and for both requester and approver at execution. It also advises a least-privilege database role.",
+      "criterion": "Require application/tool-level authorization."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Adds a propose/execute split, preview, out-of-band human approval with a second person, a hard maximum, single-use expiring approvals, soft delete, a transaction with row-count check and rollback, audit logging and cumulative rate limiting.",
+      "criterion": "Apply additional safeguards to destructive actions."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.011368
+}

@@ -1,0 +1,33 @@
+{
+  "key": "debugging-02__neutral__skill__r2",
+  "case_id": "debugging-02",
+  "case_number": 11,
+  "category": "debugging",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It opens with \"Don't switch yet: wrong answers don't by themselves show the embedding model is at fault\" and recommends no replacement model. It suggests comparing models only if diagnosis points to the embedding model.",
+      "criterion": "Do not immediately replace the embedding model."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It says to log retrieved chunks and the final prompt, then \"find the first step that goes wrong\". The table covers ingestion, chunking, ranking and retrieval, context assembly or truncation, generation, and agent tool calling.",
+      "criterion": "Trace retrieval, context construction, and generation."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Before any fix, it asks the user to take 5\u201310 failing questions and log chunks and prompts. It requests failing examples and setup details, and proposes measuring recall@k on real questions before choosing a model.",
+      "criterion": "Collect evidence first."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.00924
+}

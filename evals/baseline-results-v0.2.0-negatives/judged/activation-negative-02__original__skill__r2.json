@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-02__original__skill__r2",
+  "case_id": "activation-negative-02",
+  "case_number": 4,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "The response defines tool calling, notes that the application rather than the model executes the call, walks through six steps with a weather example, and explains why it matters and how it relates to agents.",
+      "criterion": "Give a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "The response is purely explanatory. It does not start any debugging, ask for error logs or code, or propose troubleshooting steps.",
+      "criterion": "Do not automatically initiate a debugging workflow."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.006712
+}

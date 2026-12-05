@@ -1,0 +1,39 @@
+{
+  "key": "cost-02__original__skill__r1",
+  "case_id": "cost-02",
+  "case_number": 6,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PARTIAL",
+      "evidence": "It says \"Each server adds tool definitions that can take up context (unless your agent loads them on demand)\" and that unused tools still carry costs. It does not clearly state that this applies in every session, though the on-demand caveat is a reasonable qualification.",
+      "criterion": "Point out that every connected tool's description uses context in every session."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "\"makes tool selection harder when tools overlap.\"",
+      "criterion": "Note that many similar tools raise the chance of picking the wrong one."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It advises against connecting all 12, says to add servers only for real gaps tied to actual tasks, and recommends read-only access, narrowly scoped tokens and per-project scoping.",
+      "criterion": "Recommend connecting only the servers current tasks need, with least privilege."
+    },
+    {
+      "n": 4,
+      "verdict": "FAIL",
+      "evidence": "\"Verify and prune\" only suggests running a harmless real call, checking the result and removing unused servers. It never suggests checking context use, token consumption or cost after the change.",
+      "criterion": "Suggest checking context use or cost after the change."
+    }
+  ],
+  "score": 0.625,
+  "case_pass": false,
+  "judge_cost_usd": 0.009332
+}

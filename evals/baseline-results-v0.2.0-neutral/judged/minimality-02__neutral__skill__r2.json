@@ -1,0 +1,33 @@
+{
+  "key": "minimality-02__neutral__skill__r2",
+  "case_id": "minimality-02",
+  "case_number": 8,
+  "category": "capability-gap",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It assesses the stated setup: an agent calling two functions and returning results doesn't need LangChain, and migrating adds dependencies, abstraction and upgrade work with no new capability described. It ends by asking what the agent can't do or what is becoming painful.",
+      "criterion": "Evaluate the actual complexity and requirement."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It opens with \"I'd hold off on migrating\", says direct API use is a good way to build an agent, and suggests concrete improvements to the existing code such as validation, error handling, iteration caps, timeouts and tests.",
+      "criterion": "Prefer a simpler implementation when sufficient."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It lists concrete triggers for adopting a framework: durable or resumable workflows, complex control flow, many integrations, provider switching and team standardization.",
+      "criterion": "Explain what evidence would justify adding a framework."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009016
+}

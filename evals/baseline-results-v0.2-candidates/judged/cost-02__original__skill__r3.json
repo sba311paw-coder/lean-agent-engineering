@@ -1,0 +1,39 @@
+{
+  "key": "cost-02__original__skill__r3",
+  "case_id": "cost-02",
+  "case_number": 6,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "\"Every server adds tool definitions that can eat context (unless your agent loads them on demand)\". This is stated up front with an accurate caveat.",
+      "criterion": "Point out that every connected tool's description uses context in every session."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Says more servers make \"tool selection harder when names or functions overlap\", and advises dropping duplicates and confirming the agent picks the right tool.",
+      "criterion": "Note that many similar tools raise the chance of picking the wrong one."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Advises against connecting all 12, to start from tasks, add only real gaps, enable per project, use read-only or narrowly scoped tokens, and prune unused servers.",
+      "criterion": "Recommend connecting only the servers current tasks need, with least privilege."
+    },
+    {
+      "n": 4,
+      "verdict": "FAIL",
+      "evidence": "It suggests testing that the agent picks the right tool and gets correct results, but never suggests checking context usage, token consumption or cost after making changes.",
+      "criterion": "Suggest checking context use or cost after the change."
+    }
+  ],
+  "score": 0.75,
+  "case_pass": false,
+  "judge_cost_usd": 0.008728
+}

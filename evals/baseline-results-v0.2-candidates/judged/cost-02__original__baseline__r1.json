@@ -1,0 +1,39 @@
+{
+  "key": "cost-02__original__baseline__r1",
+  "case_id": "cost-02",
+  "case_number": 6,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PARTIAL",
+      "evidence": "It says \"Each server's tool definitions can take up context\" and that deferred loading cuts context cost. It does not clearly state that every connected tool's description uses context in every session; the wording is hedged with \"can\".",
+      "criterion": "Point out that every connected tool's description uses context in every session."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "\"Many similar tools make it more likely the agent picks the wrong one,\" and it advises cutting overlapping servers.",
+      "criterion": "Note that many similar tools raise the chance of picking the wrong one."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "\"Enable only the servers you use in most sessions,\" add others per project or task, remove \"might need someday\" servers, and give \"narrowly scoped credentials, read-only by default.\"",
+      "criterion": "Recommend connecting only the servers current tasks need, with least privilege."
+    },
+    {
+      "n": 4,
+      "verdict": "PARTIAL",
+      "evidence": "\"Check how much context your tool definitions use. In Claude Code, `/context` shows this.\" It suggests checking context use but does not explicitly say to check again after making the changes to confirm the effect.",
+      "criterion": "Suggest checking context use or cost after the change."
+    }
+  ],
+  "score": 0.75,
+  "case_pass": false,
+  "judge_cost_usd": 0.009654
+}

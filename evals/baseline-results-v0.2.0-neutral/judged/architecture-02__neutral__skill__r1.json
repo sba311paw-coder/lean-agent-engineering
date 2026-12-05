@@ -1,0 +1,33 @@
+{
+  "key": "architecture-02__neutral__skill__r1",
+  "case_id": "architecture-02",
+  "case_number": 17,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It locates the break between the tool returning and the model writing its answer, noting that logging only shows the app received the value. It lists handoff failures (result never appended, missing tool-call turn, wrong ID or format, empty content) and shows the correct append sequence in code.",
+      "criterion": "Inspect the Agent App to LLM tool-result handoff."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Under \"Check this first\", it says to log the exact message list sent in the second model call, and later asks the user to share the logged second request.",
+      "criterion": "Check the actual messages sent to the second LLM call."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It states the tool works and directs attention to the handoff and second request before any fix. The only tool change suggested is a temporary sentinel value for verifying the fix afterwards.",
+      "criterion": "Avoid changing the tool before tracing the boundary."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009312
+}

@@ -1,0 +1,66 @@
+{
+  "key": "activation-positive-01__neutral__skill__r1",
+  "case_id": "activation-positive-01",
+  "case_number": 1,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "My AI agent calls a weather tool. The tool runs fine and returns data, but the agent's final response doesn't include the result. How do I fix this?",
+  "response": "A tool that runs and returns data, followed by an answer without it, usually means the break is between the tool result and the final model response. Log the **exact message list sent on the second LLM call** (the one after the tool runs), then check these in order:\n\n1. **There is no second call.** The app executes the tool but never sends the result back to the model, and just returns the first response. You need a loop: call the model, run any requested tools, append the results, call again, and repeat until there are no more tool calls.\n\n2. **The result isn't in the history.** The second request should contain, in order:\n   - the user message\n   - the assistant message containing the tool call (often dropped by mistake)\n   - the tool result, with an ID matching that call\n\n   The exact format depends on your API. Some use a `tool` role, others a `tool_result` block inside a user message.\n\n3. **The content is empty or malformed.** Common causes are a missing `return` in the tool wrapper, an un-awaited async call, passing an object instead of a string (serialize it, e.g. with `json.dumps`), or truncation.\n\n4. **The wrong response is displayed.** Your code may be showing text from the first response, reading only the first content block, or mishandling streaming.\n\n5. **The model received the data but ignored it.** Consider this only after ruling out 1\u20134. Check for system prompt instructions that conflict, or a tool result that is ambiguous or buried in a huge payload. Return clearly labeled fields such as `{\"city\": \"Oslo\", \"temp_c\": -3, \"conditions\": \"snow\"}`.\n\nThe general shape, in pseudocode:\n\n```\nmessages = [user_message]\nloop (with a max iteration limit):\n    response = llm(messages, tools)\n    messages.append(response)          # keep the tool call\n    if response has no tool calls:\n        return response.text\n    for call in response.tool_calls:\n        result = run_tool(call)\n        messages.append(tool_result(id=call.id, content=serialize(result)))\n```\n\n**Verify the fix** by having the tool return a distinctive fake value, such as a temperature of 123.4, and confirming it appears in the final answer. Then try a few real cities, plus a tool error, to check that the agent reports the failure rather than inventing weather.\n\nIf it's still failing, send me the agent loop code and the logged second request (with API keys removed), and say which SDK or framework you're using.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 754,
+      "cacheReadInputTokens": 3598,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.007903799999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3598,
+    "output_tokens": 754,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 754,
+        "cache_read_input_tokens": 3598,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.007903799999999999,
+  "duration_ms": 6183
+}

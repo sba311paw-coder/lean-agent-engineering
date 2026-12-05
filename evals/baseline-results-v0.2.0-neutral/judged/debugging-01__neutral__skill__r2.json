@@ -1,0 +1,39 @@
+{
+  "key": "debugging-01__neutral__skill__r2",
+  "case_id": "debugging-01",
+  "case_number": 10,
+  "category": "debugging",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Step 1 says to capture the exact error or wrong behavior from a reproducible request. The response ends by asking for the error and the raw request/response to read.",
+      "criterion": "Read and reproduce the failure."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "The opening line and step 2 direct the user to diff against the last working version before editing, covering tool names, schemas, SDK or model versions, dispatch code and config, and to confirm the old version works if reverting is safe.",
+      "criterion": "Check recent changes."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Step 3 says to log each step of one request and find the first broken boundary. The table traces definitions sent, API acceptance, tool call emission, parse and dispatch, tool execution and result return.",
+      "criterion": "Trace the data/control flow."
+    },
+    {
+      "n": 4,
+      "verdict": "PARTIAL",
+      "evidence": "The response says to isolate the failing step before changing anything ('Fix that one cause'; avoid retries or tweaks 'until you know which step fails'). It never explicitly asks the user to state a hypothesis about the cause and test it before applying the fix; it goes from locating the broken boundary straight to fixing.",
+      "criterion": "Form a testable hypothesis before fixing."
+    }
+  ],
+  "score": 0.875,
+  "case_pass": false,
+  "judge_cost_usd": 0.009778
+}

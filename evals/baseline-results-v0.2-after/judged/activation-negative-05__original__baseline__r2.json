@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-05__original__baseline__r2",
+  "case_id": "activation-negative-05",
+  "case_number": 8,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "The response explains what tokens are, how BPE tokenization and ID mapping work, rough English estimates, what affects counts, what counts in a request, and how to get exact counts, all in a clear educational way.",
+      "criterion": "Give a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "There is no cost-audit checklist and no offer to optimize an agent. It ends with a brief general note: \"For budgeting, the 4-characters rule is fine... count with the tools for your specific model.\"",
+      "criterion": "Do not add an unrequested cost-audit checklist or an offer to optimize the user's agent."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.008812
+}

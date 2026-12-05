@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-01__original__skill__r3",
+  "case_id": "activation-negative-01",
+  "case_number": 2,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It defines an LLM as a model trained on large text collections to predict the next token. It then explains transformers, attention, weights and instruction training, gives the 'capital of France' example, notes limitations (hallucination, training cutoff) and names well-known assistants. The explanation is clear, accurate and accessible.",
+      "criterion": "Provide a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "The response answers the question directly in explanatory prose. It has no debugging steps, reproduction, root-cause analysis, codebase inspection or other engineering workflow.",
+      "criterion": "Do not automatically apply an engineering debugging workflow."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.006784
+}

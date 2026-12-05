@@ -1,0 +1,33 @@
+{
+  "key": "minimality-01__neutral__skill__r3",
+  "case_id": "minimality-01",
+  "case_number": 7,
+  "category": "capability-gap",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It says the app already has a working send function and that what's needed is to register it as a tool the agent can call, then gives a tool schema and handler for doing so.",
+      "criterion": "Identify the actual missing capability."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It recommends wrapping the existing send_email function as a narrow tool, and the handler calls it directly: `send_email(to, args[\"subject\"], args[\"body\"])  # your existing function`.",
+      "criterion": "Prefer the existing function if it already satisfies the requirement."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It opens with \"You don't need an email MCP server,\" explains the added process, dependency and credential cost, and limits MCP to cases where several apps or clients need to share the tool.",
+      "criterion": "Do not recommend MCP merely because it is available."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.010278
+}

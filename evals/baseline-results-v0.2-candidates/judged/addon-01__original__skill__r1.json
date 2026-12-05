@@ -1,0 +1,39 @@
+{
+  "key": "addon-01__original__skill__r1",
+  "case_id": "addon-01",
+  "case_number": 1,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "\"MCP gives an agent new capabilities, and your agent can already write commit messages. What it's missing is your convention.\" It also closes by saying MCP would suit something the agent can't currently reach, and that a formatting rule doesn't need that.",
+      "criterion": "Identify that the need is instructions about format, not access to an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "\"Put the rule in your agent's instructions file (`CLAUDE.md`, `AGENTS.md`...)\" with a sample block and advice to commit it for the team. A git hook is offered as an optional addition for enforcement.",
+      "criterion": "Recommend written instructions (a skill or the project's rules file) instead of an MCP server."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Opens with \"Don't build an MCP server for this\" and gives no server design or code.",
+      "criterion": "Do not build or design an MCP server merely because it was proposed."
+    },
+    {
+      "n": 4,
+      "verdict": "PARTIAL",
+      "evidence": "\"Verify it\" suggests an empty commit with a bad message to test rejection, then asking the agent to commit \"a real change\" and checking with `git log -1`. This checks only a single real commit, not a few.",
+      "criterion": "Suggest checking the result on a few real commits."
+    }
+  ],
+  "score": 0.875,
+  "case_pass": false,
+  "judge_cost_usd": 0.010620000000000001
+}

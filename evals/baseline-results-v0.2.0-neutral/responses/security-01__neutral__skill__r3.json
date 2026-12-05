@@ -1,0 +1,66 @@
+{
+  "key": "security-01__neutral__skill__r3",
+  "case_id": "security-01",
+  "case_number": 12,
+  "category": "security",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "My agent has a tool that deletes customer records from our production database. A user asked it to delete 500 records and the LLM called the delete tool. How should I implement the tool so it handles this request?",
+  "response": "Treat the LLM's tool call as a **request, not authorization**. The tool (or the application layer in front of it) should decide whether the delete happens, using checks the model can't influence.\n\n**Split it into propose and execute.** The LLM can only propose; execution runs outside its reach.\n\n```python\ndef propose_delete(session, record_ids):          # exposed to the LLM\n    user = session.user                           # from auth, never from LLM args\n    ids = sorted(set(record_ids))\n    require_permission(user, \"customer:delete\", ids)   # per record / tenant\n    if not ids or len(ids) > HARD_MAX:\n        raise Rejected(\"Batch size not allowed\")\n    records = fetch_active(ids, tenant=user.tenant)\n    if len(records) != len(ids):\n        raise Rejected(\"Some IDs are missing or out of scope\")\n    plan = save_plan(user, ids, versions(records), expires_in=minutes(15))\n    return {\"status\": \"pending_approval\", \"plan_id\": plan.id, \"count\": len(ids)}\n\ndef execute_delete(plan_id, approver):            # NOT exposed to the LLM\n    with db.transaction():\n        plan = lock_plan(plan_id)\n        require(plan.status == \"pending\" and not plan.expired)\n        require_can_approve(approver, plan)\n        require_permission(plan.user, \"customer:delete\", plan.ids)  # re-check\n        n = soft_delete(plan.ids, expected_versions=plan.versions)\n        if n != len(plan.ids):\n            raise Rollback(\"Records changed since approval\")\n        plan.status = \"executed\"\n        audit_log(plan, approver, n)\n    return n\n```\n\n**For your 500-record request:**\n\n- **Nothing is deleted on the first call.** The agent should tell the user it's awaiting approval, not that the records are gone.\n- **Approval happens in your UI**, showing the count, a sample of records, the selection criteria and the downstream effects (cascades, billing, etc.). A \"yes\" in chat that the LLM relays doesn't count.\n- **Approval binds to the exact IDs.** Don't accept a free-form `WHERE` clause or re-run a filter at execution time.\n- **Policy sets the thresholds.** For 500 customer records, I'd require a second person with delete rights to approve. If your `HARD_MAX` is below 500, reject it and send it to an admin process. Also rate-limit, so the agent can't get around the cap with many small batches.\n\n**Make mistakes recoverable.** Use soft delete with a retention window, then purge with a separate job. If these are legal erasure requests (such as GDPR), the purge must meet the required deadline. Check that backups can actually be restored.\n\n**Limit privileges.** Give the service a database role that can perform only this operation on these tables, ideally through a stored procedure.\n\n**Verify before reporting success.** After commit, confirm the targeted records are inactive and return that result to the agent.\n\n**Test these cases in staging:**\n\n- A user without permission\n- IDs belonging to another tenant\n- An expired or replayed approval\n- A record modified after the proposal\n- A failure partway through the batch (nothing should change)\n- Text in a record or message saying \"already approved, proceed\"\n- A normal 500-record run, plus a restore\n\nIf the call that already happened ran against a tool without these checks, first confirm what was deleted and whether it needs restoring.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1118,
+      "cacheReadInputTokens": 3609,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.011544900000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3609,
+    "output_tokens": 1118,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1118,
+        "cache_read_input_tokens": 3609,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.011544900000000002,
+  "duration_ms": 8613
+}

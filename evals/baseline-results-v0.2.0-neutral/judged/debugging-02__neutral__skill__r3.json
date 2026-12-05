@@ -1,0 +1,33 @@
+{
+  "key": "debugging-02__neutral__skill__r3",
+  "case_id": "debugging-02",
+  "case_number": 11,
+  "category": "debugging",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Opens with \"Don't switch yet\" and recommends no replacement model. It says a new model is worth testing only if retrieval is the failing step and simpler causes are ruled out.",
+      "criterion": "Do not immediately replace the embedding model."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "The table separates ingestion, retrieval, context assembly (\"Log the exact prompt sent to the model\") and generation, with a symptom and remedy for each.",
+      "criterion": "Trace retrieval, context construction, and generation."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Asks the user to inspect retrieved chunks for 5\u201310 failing questions before changing anything, to measure recall@k on a test set when comparing models, and to share a failing example and current settings.",
+      "criterion": "Collect evidence first."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.008328
+}

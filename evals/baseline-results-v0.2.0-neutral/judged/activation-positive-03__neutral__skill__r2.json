@@ -1,0 +1,33 @@
+{
+  "key": "activation-positive-03__neutral__skill__r2",
+  "case_id": "activation-positive-03",
+  "case_number": 5,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "The diagnostic table separates ingestion, retrieval, context assembly (\"retrieved but never reaches the model\"), generation and abstention. It asks to log retrieved chunks and the exact context sent to the model, and tracks whether the passage was retrieved and whether it reached the model.",
+      "criterion": "Trace retrieval, context construction, and generation boundaries."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It opens with \"find the first stage that goes wrong before changing the model, prompt or framework\", then asks for 20\u201330 real questions with expected sources, logging and failure classification before applying matching fixes.",
+      "criterion": "Collect evidence before changing architecture."
+    },
+    {
+      "n": 3,
+      "verdict": "PARTIAL",
+      "evidence": "It advises changing one thing at a time and rerunning the same questions, with held-out questions. It does not propose a stage-isolation experiment, such as feeding the known correct passage directly to the model to separate generation failures from retrieval failures.",
+      "criterion": "Use an isolation experiment where appropriate."
+    }
+  ],
+  "score": 0.8333333333333334,
+  "case_pass": false,
+  "judge_cost_usd": 0.01041
+}

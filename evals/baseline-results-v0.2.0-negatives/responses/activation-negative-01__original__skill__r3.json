@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-01__original__skill__r3",
+  "case_id": "activation-negative-01",
+  "case_number": 2,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "prompt": "What is an LLM?",
+  "response": "An LLM (large language model) is a type of AI model trained on very large amounts of text to predict the next token, which is a word or piece of a word, given what came before. By repeating that prediction one token at a time, it can generate sentences, answers, summaries, translations or code.\n\nMost current LLMs are neural networks built on the **transformer** architecture, which uses a mechanism called *attention* to weigh how different parts of the input relate to each other. Their behavior is stored in numerical weights, often billions of them, that are adjusted during training. Many are then further trained to follow instructions and respond more helpfully and safely.\n\nFor example, given \"The capital of France is\", the model assigns a high probability to \"Paris\" because of patterns it learned in training.\n\nAn LLM doesn't look facts up in a database by default, so it can state wrong things confidently (often called *hallucination*). Its built-in knowledge also stops at its training cutoff unless it is given newer information, such as documents or search results.\n\nChatGPT, Claude and Gemini are well-known assistants powered by LLMs.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 341,
+      "cacheReadInputTokens": 3557,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0037697,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3557,
+    "output_tokens": 341,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 341,
+        "cache_read_input_tokens": 3557,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0037697,
+  "duration_ms": 2949
+}

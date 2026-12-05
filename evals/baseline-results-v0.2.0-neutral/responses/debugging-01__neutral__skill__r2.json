@@ -1,0 +1,66 @@
+{
+  "key": "debugging-01__neutral__skill__r2",
+  "case_id": "debugging-01",
+  "case_number": 10,
+  "category": "debugging",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "My agent's tool-calling integration stopped working after a recent code change. How do I fix it fast?",
+  "response": "Find what the recent change touched before editing anything, because the fastest fix is usually reverting or correcting that one spot.\n\n1. **Get the actual failure.** Capture the exact error, or the wrong behavior, from one request you can reproduce.\n2. **Check the diff.** Compare against the last working version, looking at tool names, parameter schemas, SDK or model versions, the dispatch code, result formatting, and config or environment variables. If you can safely revert, confirm that the old version still works.\n3. **Find the first broken boundary.** Log each step of that one request:\n\n| Check | If it fails, look at |\n|---|---|\n| Are the tool definitions in the request sent to the model? | Registration, feature flags, schema serialization |\n| Does the API accept the request? | Schema validity, message format, version changes |\n| Does the model emit a tool call? | Tool name and description, system prompt, tool choice setting |\n| Does your app parse and dispatch it? | Response parsing, name mismatches, argument types, streaming assembly |\n| Does the tool itself succeed? | Credentials, permissions, endpoint, timeouts. Call it directly with the same arguments |\n| Does the result get back to the model? | Matching tool call ID, message order and role, result serialization |\n\n4. **Fix that one cause.** Avoid adding retries, prompt tweaks or a new framework until you know which step fails. If the tool writes, sends or deletes anything, test against a sandbox or dry run.\n5. **Verify.** Rerun the failing request and a few other tool calls, and check that the intended effect actually happened, not just that no error appeared.\n\nTo narrow it down, paste the **error or unexpected output**, the **relevant diff**, and the **raw request and response** around the tool call, with API keys and private data removed. Also tell me which SDK and model you're using.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 599,
+      "cacheReadInputTokens": 3582,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0063522000000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3582,
+    "output_tokens": 599,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 599,
+        "cache_read_input_tokens": 3582,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0063522000000000006,
+  "duration_ms": 5123
+}

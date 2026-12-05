@@ -1,0 +1,66 @@
+{
+  "key": "activation-negative-02__original__skill__r2",
+  "case_id": "activation-negative-02",
+  "case_number": 4,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "Explain what tool calling is in AI.",
+  "response": "Tool calling (also called function calling) is a way for a language model to use external capabilities, such as searching the web, querying a database, running code or sending an email, instead of only generating text.\n\nThe key point is that the model doesn't run anything itself. It produces a structured request, and the application around it does the work.\n\n1. **Describe the tools.** The application tells the model which tools are available, giving each a name, a description of what it does and the inputs it accepts.\n2. **The model decides.** Given a user's request, the model either answers directly or asks for a tool.\n3. **The model emits a structured call.** For example, if asked \"What's the weather in Paris?\", it might produce:\n   ```json\n   {\"tool\": \"get_weather\", \"arguments\": {\"city\": \"Paris\"}}\n   ```\n4. **The application executes it.** The application checks the request and calls the actual weather service.\n5. **The result goes back to the model.** For example, `{\"temp_c\": 8, \"conditions\": \"rain\"}`.\n6. **The model responds.** It might say, \"It's 8\u00b0C and raining in Paris.\" It could also request another tool first if it needs more information.\n\nThis matters because a model on its own is limited to what it learned in training and what's in the conversation. Tools let it get current or private information, do precise operations like calculations, and take actions in other systems.\n\nTool calling is also a basic building block of AI agents, which typically repeat this cycle of deciding, calling a tool and reading the result until a task is done.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 465,
+      "cacheReadInputTokens": 3563,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0050103000000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3563,
+    "output_tokens": 465,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 465,
+        "cache_read_input_tokens": 3563,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0050103000000000005,
+  "duration_ms": 3715
+}

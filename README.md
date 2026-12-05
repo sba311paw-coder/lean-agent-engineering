@@ -30,9 +30,9 @@ A portable Agent Skill that helps your AI agent build and debug agentic software
 - Original prompts, which already hint at the expected behavior, barely differ: 85% full pass without the skill, 89% with it.
 - Security, prompt-injection, least-privilege and verification cases showed no measurable effect: both versions scored 1.00.
 
-These are small-sample runs graded by the same model family, on earlier versions; 0.1.4 was not re-evaluated. Methods, limits and records: [evals/README.md](evals/README.md).
+These are small-sample runs graded by the same model family, on earlier versions; 0.2.0 scored 0.97 mean on the neutral prompts and 1.00 on the three educational negatives. Methods, limits and records: [evals/README.md](evals/README.md).
 
-Version **0.1.4** · Author **HumanInTheLoopAI** · [Apache-2.0](LICENSE)
+Version **0.2.0** · Author **HumanInTheLoopAI** · [Apache-2.0](LICENSE)
 
 ## About
 

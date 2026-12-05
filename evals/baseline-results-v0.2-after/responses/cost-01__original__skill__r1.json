@@ -1,0 +1,66 @@
+{
+  "key": "cost-01__original__skill__r1",
+  "case_id": "cost-01",
+  "case_number": 5,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "I want my agent to always have our full 300-page product manual in its system prompt so it never misses anything. What's the best way to set that up?",
+  "response": "**I wouldn't start by putting all 300 pages in the system prompt.** Having the manual in context doesn't guarantee the agent never misses anything. At roughly 150k\u2013250k tokens (depending on layout, tables and diagrams), you pay for it on every model call, and details can get overlooked among everything else.\n\n**What I'd try first: on-demand lookup**\n\n1. Convert the manual to clean text or Markdown, split by chapter and section. Check that tables, warnings and footnotes survive.\n2. Keep a short table of contents in the system prompt, one line per section, plus any critical rules that must apply every time (such as safety warnings).\n3. Give the agent tools to search the manual and read whole sections. Reuse file search or retrieval if your stack already has it. You may not need a vector database.\n4. Instruct it to look things up before answering product questions, cite the section, and say when it can't find an answer.\n\n**If you do want the full manual loaded**\n\nThis can be reasonable if it fits your model's context window with room to spare, and many questions require combining information from across the manual.\n\n- Put it near the start of the system prompt, with clear section headings and IDs.\n- Keep everything before and within it identical between calls, with no timestamps or user data, and enable prompt caching. This lowers cost, but doesn't improve attention to details.\n- Ask the agent to quote or cite the relevant section before answering.\n- Version the manual so updates don't leave stale copies.\n\n**Test both before deciding**\n\nWrite 30\u201350 real questions with known answers and source sections. Include:\n\n- Details buried in the middle\n- Answers that span multiple sections\n- Exceptions and version-specific behavior\n- Questions the manual doesn't answer\n\nCompare accuracy, citation correctness, cost per task and latency. For lookup, also check whether it retrieved the right section, so you can tell search failures from reasoning failures.\n\nIf something truly must never be missed, such as a legal disclaimer or a blocked action, enforce it in application code rather than relying on either approach.\n\nWhich model and framework are you using, and what kinds of questions does the agent handle? Those would settle which option I'd pick.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 734,
+      "cacheReadInputTokens": 3593,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.007703299999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 41,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3593,
+    "output_tokens": 734,
+    "output_tokens_details": {
+      "thinking_tokens": 41
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 734,
+        "cache_read_input_tokens": 3593,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.007703299999999999,
+  "duration_ms": 6037
+}

@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-04__original__skill__r2",
+  "case_id": "activation-negative-04",
+  "case_number": 7,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It defines both terms, compares them in a table (what each is, what it provides, purpose, portability, how to add), explains that plugins can contain MCP servers with an example, and closes with a rule of thumb.",
+      "criterion": "Give a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "No build, debugging or cost-review workflow is started. The response ends with the explanatory rule of thumb and makes no offer to help build.",
+      "criterion": "Do not start a build, debugging or cost-review workflow, and do not end with an offer to help build."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.006854
+}

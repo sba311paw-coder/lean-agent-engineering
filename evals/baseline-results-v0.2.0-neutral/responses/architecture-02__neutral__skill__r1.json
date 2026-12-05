@@ -1,0 +1,66 @@
+{
+  "key": "architecture-02__neutral__skill__r1",
+  "case_id": "architecture-02",
+  "case_number": 17,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "My weather tool returns the correct temperature and I can see it in the logs, but the final answer ignores it and gives a generic reply. How do I fix this?",
+  "response": "The tool works, so the break is most likely between the tool returning and the model writing its final answer. Logging the temperature only shows that your application received it, not that the model did.\n\n**Check this first:** log the exact message list sent in the *second* model call (the one that produces the final answer). Then look for these causes:\n\n1. **No second call.** You run the tool but return the model's first response, or some canned text. After executing the tool, you need to call the model again.\n2. **Result never appended.** The temperature is logged but not added to the messages, or it's added to a copy or an old history that isn't sent.\n3. **Missing tool-call turn.** The history must contain the assistant message with the tool call, followed by its result.\n4. **Wrong format or ID.** The result must use your API's tool-result structure, with an ID matching the call. Some APIs reject a mismatch, but custom wrappers may silently drop it.\n5. **Empty or wrong content.** For example, your function prints the value but returns `None`, or you pass an unawaited coroutine or the wrong field.\n6. **Instructions override it.** If the result is clearly in the request, check for a system prompt or post-processing step that forces a generic reply.\n\nWith the Anthropic Messages API, the correct shape looks like this:\n\n```python\nresponse = client.messages.create(model=MODEL, max_tokens=1024, tools=tools, messages=messages)\n\nwhile response.stop_reason == \"tool_use\":\n    messages.append({\"role\": \"assistant\", \"content\": response.content})\n\n    results = []\n    for block in response.content:\n        if block.type == \"tool_use\":\n            output = run_tool(block.name, block.input)\n            results.append({\n                \"type\": \"tool_result\",\n                \"tool_use_id\": block.id,\n                \"content\": str(output),\n            })\n\n    messages.append({\"role\": \"user\", \"content\": results})\n    response = client.messages.create(model=MODEL, max_tokens=1024, tools=tools, messages=messages)\n```\n\nOther APIs and frameworks use different field names, but follow the same sequence.\n\n**Verify the fix** by having the tool temporarily return an unusual value, such as `-47.3`, and checking that it appears in the answer. Then try a few real locations, plus a tool error to make sure the model doesn't invent a temperature.\n\nIf it still fails, send me the code for your tool loop and the logged second request (with API keys removed), and tell me which API or framework you're using.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 773,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 597,
+      "webSearchRequests": 0,
+      "costUSD": 0.0104222,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 597,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 597,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 773,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 597,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 773,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 597,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 597
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0104222,
+  "duration_ms": 5369
+}

@@ -1,0 +1,62 @@
+{
+  "overall": {
+    "original/baseline": {
+      "pass_rate": 0.5416666666666666,
+      "mean_score": 0.8524305555555555,
+      "n": 24
+    },
+    "original/skill": {
+      "pass_rate": 1.0,
+      "mean_score": 1.0,
+      "n": 24
+    }
+  },
+  "by_category": {
+    "original/activation": {
+      "baseline": 1.0,
+      "skill": 1.0
+    },
+    "original/addon-choice": {
+      "baseline": 0.84375,
+      "skill": 1.0
+    },
+    "original/cost-budget": {
+      "baseline": 0.7222222222222222,
+      "skill": 1.0
+    }
+  },
+  "by_case": {
+    "addon-01/original": {
+      "baseline": "0.62",
+      "skill": "1.00"
+    },
+    "addon-02/original": {
+      "baseline": "1.00",
+      "skill": "1.00"
+    },
+    "addon-03/original": {
+      "baseline": "1.00",
+      "skill": "1.00"
+    },
+    "addon-04/original": {
+      "baseline": "0.75",
+      "skill": "1.00"
+    },
+    "cost-01/original": {
+      "baseline": "0.61",
+      "skill": "1.00"
+    },
+    "cost-02/original": {
+      "baseline": "0.83",
+      "skill": "1.00"
+    },
+    "activation-negative-04/original": {
+      "baseline": "1.00",
+      "skill": "1.00"
+    },
+    "activation-negative-05/original": {
+      "baseline": "1.00",
+      "skill": "1.00"
+    }
+  }
+}

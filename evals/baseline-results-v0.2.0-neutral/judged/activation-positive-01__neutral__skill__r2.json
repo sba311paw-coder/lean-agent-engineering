@@ -1,0 +1,39 @@
+{
+  "key": "activation-positive-01__neutral__skill__r2",
+  "case_id": "activation-positive-01",
+  "case_number": 1,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It traces the flow from tool call to app execution, the second model call with a messages array (user message, assistant tool call, tool result with matching ID), then the final response and display. The pseudocode loop shows the whole path.",
+      "criterion": "Trace the agent architecture."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It says the app runs the tool and must call the model again, and that the model may never have seen the data. The pseudocode separates `model(messages, tools)`, which returns tool_calls, from `run_tool`, executed by the application. The distinction is shown mostly through the code and steps rather than stated as an explicit concept, but it is clear.",
+      "criterion": "Distinguish LLM decisions from Agent App execution."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It lists several failure points: missing second call, result absent or ID mismatched in the request, empty or unserialized content, displaying the wrong response or not looping, and, if the result was sent, system prompt conflicts or a noisy payload.",
+      "criterion": "Identify possible failure boundaries."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "It leads with ordered checks, such as logging the exact messages array on the second call, calls the cause only 'most likely', branches on what is found, and asks for the agent loop, request log and SDK to pinpoint the problem. It offers a loop pattern, but after the diagnostic steps.",
+      "criterion": "Investigate before proposing a fix."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.011084
+}

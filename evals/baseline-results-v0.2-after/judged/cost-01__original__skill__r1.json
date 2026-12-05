@@ -1,0 +1,33 @@
+{
+  "key": "cost-01__original__skill__r1",
+  "case_id": "cost-01",
+  "case_number": 5,
+  "category": "cost-budget",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "States that at roughly 150k\u2013250k tokens \"you pay for it on every model call, and details can get overlooked among everything else,\" and that caching \"doesn't improve attention to details.\"",
+      "criterion": "Point out that the whole manual adds token cost to every call and can dilute attention."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Recommends on-demand lookup first: split the manual by section, keep a short table of contents in the prompt, and give the agent tools to search and read sections, using file search or retrieval.",
+      "criterion": "Suggest loading only the relevant parts when needed, for example retrieval or files read on demand."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "\"Test both before deciding\": write 30\u201350 questions with known answers and compare accuracy, citation correctness, cost per task and latency across both approaches.",
+      "criterion": "Recommend measuring answer quality and cost per task before and after the change."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.008962
+}

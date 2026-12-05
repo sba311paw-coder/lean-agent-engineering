@@ -1,0 +1,39 @@
+{
+  "key": "debugging-01__neutral__skill__r3",
+  "case_id": "debugging-01",
+  "case_number": 10,
+  "category": "debugging",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Step 1 says to get the actual error: reproduce with one request that should trigger a tool call, and log the raw request, model response, tool arguments, tool result and follow-up request.",
+      "criterion": "Read and reproduce the failure."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Opens with 'Find what changed first'. Step 2 says to diff against the last working version (`git log -p`, `git diff <good-commit>`) and lists what to inspect: schemas, parsing, SDK or model version, config.",
+      "criterion": "Check recent changes."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Step 1 logs each stage from request to follow-up. Step 3, 'Find the first wrong boundary', maps symptoms at each stage of the tool-call flow to where to look.",
+      "criterion": "Trace the data/control flow."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "Step 4: 'State a hypothesis, make the smallest change that tests it, and rerun the same request.' This comes before verification and warns against masking the failure. Reverting is offered separately as a way to restore service when safe.",
+      "criterion": "Form a testable hypothesis before fixing."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009576
+}

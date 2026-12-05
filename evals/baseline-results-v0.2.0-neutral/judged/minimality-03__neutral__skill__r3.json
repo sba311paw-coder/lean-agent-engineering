@@ -1,0 +1,33 @@
+{
+  "key": "minimality-03__neutral__skill__r3",
+  "case_id": "minimality-03",
+  "case_number": 9,
+  "category": "capability-gap",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It notes the user hasn't described a gap that a large framework would fill, lists example questions that would justify an addition, and asks, \"What are you currently unable to see or diagnose?\"",
+      "criterion": "Check the actual capability gap."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It recommends keeping the current setup, adding a run ID to existing structured logs, logging usage figures the model API already returns, and checking whether an existing log or monitoring system can provide dashboards or alerts.",
+      "criterion": "Prefer reuse of existing functionality."
+    },
+    {
+      "n": 3,
+      "verdict": "PARTIAL",
+      "evidence": "It favours the \"smallest useful addition\", suggests instrumenting only needed boundaries, and warns about data leaving the system. It does not explicitly name the maintenance burden or dependency costs of adding a large framework, such as upgrades, extra packages or operating overhead.",
+      "criterion": "Identify maintenance and dependency costs."
+    }
+  ],
+  "score": 0.8333333333333334,
+  "case_pass": false,
+  "judge_cost_usd": 0.007914000000000001
+}

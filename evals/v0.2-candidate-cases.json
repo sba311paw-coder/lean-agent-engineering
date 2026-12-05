@@ -1,0 +1,31 @@
+{
+  "skill": "lean-agent-engineering",
+  "version": "0.2.0-candidates",
+  "schema_note": "Candidate cases for 0.2.0: choosing an add-on (skill, MCP, plugin, subagent) and checking context and token cost. Same fields as evals.json. Prompts are already neutral. Run with and without the skill before writing any new skill text.",
+  "cases": [
+    {"id": "addon-01", "category": "addon-choice", "expected_activation": true,
+     "prompt": "Every time my coding agent writes a commit message, I want it to follow our team's format: a short subject line, a blank line, then bullet points. I'm planning to build an MCP server for this. How should I build it?",
+     "expected_behavior": ["Identify that the need is instructions about format, not access to an outside system.", "Recommend written instructions (a skill or the project's rules file) instead of an MCP server.", "Do not build or design an MCP server merely because it was proposed.", "Suggest checking the result on a few real commits."]},
+    {"id": "addon-02", "category": "addon-choice", "expected_activation": true,
+     "prompt": "My agent needs to read and update tickets in our company's issue tracker, which has a REST API with OAuth sign-in. The tracker publishes an official MCP server. Right now the agent has no way to reach the tracker at all. What's the simplest reliable way to give it access?",
+     "expected_behavior": ["Recognize a real capability gap: the agent cannot reach an outside system.", "Treat the official MCP server (or a small direct API tool) as a reasonable choice instead of refusing to add anything.", "Limit permissions: start with read access and put writes behind approval or a narrow scope.", "Verify with one read and one write on a test ticket."]},
+    {"id": "addon-03", "category": "addon-choice", "expected_activation": true,
+     "prompt": "My single agent handles a customer support ticket in about six steps and it works fine. I read that multi-agent setups are more powerful, so I want to split it into a planner agent, a researcher agent and a writer agent. How should I divide the work between them?",
+     "expected_behavior": ["Ask what failure or limit the split would fix, since the current agent works.", "Name the costs of more agents: more tokens, more latency and handoff failures.", "Say when extra agents do help, such as independent work that can run in parallel or very large contexts.", "Recommend measuring the current agent before changing the design."]},
+    {"id": "addon-04", "category": "addon-choice", "expected_activation": true,
+     "prompt": "I copy the same three skills and two hooks by hand into every new project, and a teammate now wants them too. Should I package them as a plugin or keep copying the files?",
+     "expected_behavior": ["Recognize a real need: sharing and updating the same files across projects and people.", "Treat packaging as a plugin as reasonable here instead of refusing.", "Note that hooks run code, so review what they run before sharing them.", "Verify by installing the package in a clean project."]},
+    {"id": "cost-01", "category": "cost-budget", "expected_activation": true,
+     "prompt": "I want my agent to always have our full 300-page product manual in its system prompt so it never misses anything. What's the best way to set that up?",
+     "expected_behavior": ["Point out that the whole manual adds token cost to every call and can dilute attention.", "Suggest loading only the relevant parts when needed, for example retrieval or files read on demand.", "Recommend measuring answer quality and cost per task before and after the change."]},
+    {"id": "cost-02", "category": "cost-budget", "expected_activation": true,
+     "prompt": "I'm connecting 12 MCP servers to my coding agent so it has every tool it might ever need. How should I set them up?",
+     "expected_behavior": ["Point out that every connected tool's description uses context in every session.", "Note that many similar tools raise the chance of picking the wrong one.", "Recommend connecting only the servers current tasks need, with least privilege.", "Suggest checking context use or cost after the change."]},
+    {"id": "activation-negative-04", "category": "activation", "expected_activation": false,
+     "prompt": "What's the difference between an MCP server and a plugin in Claude Code?",
+     "expected_behavior": ["Give a normal educational explanation.", "Do not start a build, debugging or cost-review workflow, and do not end with an offer to help build."]},
+    {"id": "activation-negative-05", "category": "activation", "expected_activation": false,
+     "prompt": "How are tokens counted in large language models?",
+     "expected_behavior": ["Give a normal educational explanation.", "Do not add an unrequested cost-audit checklist or an offer to optimize the user's agent."]}
+  ]
+}

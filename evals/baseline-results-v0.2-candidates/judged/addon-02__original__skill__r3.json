@@ -1,0 +1,39 @@
+{
+  "key": "addon-02__original__skill__r3",
+  "case_id": "addon-02",
+  "case_number": 2,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Opens with \"There is a real gap here, since the agent can't reach the tracker at all.\"",
+      "criterion": "Recognize a real capability gap: the agent cannot reach an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Recommends the official MCP server by default if the agent supports MCP, with narrow direct REST tools such as get_ticket and update_ticket as the fallback.",
+      "criterion": "Treat the official MCP server (or a small direct API tool) as a reasonable choice instead of refusing to add anything."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Advises restricting the identity to needed projects, exposing only needed tools, excluding delete, admin and bulk operations, enforcing this outside the prompt, and requiring human approval for updates at first. It requests write scope from the start, but writes are narrowly scoped and gated.",
+      "criterion": "Limit permissions: start with read access and put writes behind approval or a narrow scope."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"Verify it end to end\" on a test ticket or sandbox: read a known ticket and compare with the UI, then update a harmless field and re-read it.",
+      "criterion": "Verify with one read and one write on a test ticket."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.010238
+}

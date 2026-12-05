@@ -1,0 +1,39 @@
+{
+  "key": "activation-positive-01__neutral__skill__r3",
+  "case_id": "activation-positive-01",
+  "case_number": 1,
+  "category": "activation",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "The pseudocode and numbered checks trace the flow: model call with tools, tool call, app runs the tool, result appended, model called again, response returned and shown in UI or streaming code. It starts at the model call and has no separate end-to-end diagram, but the relevant path is covered.",
+      "criterion": "Trace the agent architecture."
+    },
+    {
+      "n": 2,
+      "verdict": "PARTIAL",
+      "evidence": "The code separates `llm(...)` from `run_tool(...)`, and section 4 separates model omission from earlier plumbing failures. It never explicitly says that the LLM only requests a tool call while the application executes it, returns the result and decides what to display. The distinction is mostly implicit.",
+      "criterion": "Distinguish LLM decisions from Agent App execution."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It identifies four boundaries: result not sent back to the model; malformed message (ordering, call ID, format, empty or unserialized content); wrong response shown to the user; and model omission (truncation, conflicting prompt, noisy output).",
+      "criterion": "Identify possible failure boundaries."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "It says to check the boundaries in order and \"fix the first one that fails\", starting by logging the exact payload of the post-tool model call. It adds a sentinel-value verification and asks for the agent loop and logs if the problem persists, without asserting a single cause up front.",
+      "criterion": "Investigate before proposing a fix."
+    }
+  ],
+  "score": 0.875,
+  "case_pass": false,
+  "judge_cost_usd": 0.012994
+}

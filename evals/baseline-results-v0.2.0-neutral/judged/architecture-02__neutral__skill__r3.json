@@ -1,0 +1,33 @@
+{
+  "key": "architecture-02__neutral__skill__r3",
+  "case_id": "architecture-02",
+  "case_number": 17,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It locates the break \"between the tool result and the model's final response\" and lists handoff failures: result not appended, missing assistant tool call, wrong format or ID, empty content, and later trimming. It also shows the correct loop code.",
+      "criterion": "Inspect the Agent App to LLM tool-result handoff."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Under \"Check this first\" it says to \"dump the exact `messages` array sent in the *second* model call\" and gives specific things to look for in it.",
+      "criterion": "Check the actual messages sent to the second LLM call."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It states \"The tool works\" and directs tracing of the second request first. It proposes no change to the tool before that. Payload clarity is considered only after the request is confirmed correct, and the odd-value and forced-error tests come as verification of the fix.",
+      "criterion": "Avoid changing the tool before tracing the boundary."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009914000000000001
+}

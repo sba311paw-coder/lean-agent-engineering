@@ -1,0 +1,39 @@
+{
+  "key": "addon-01__original__baseline__r3",
+  "case_id": "addon-01",
+  "case_number": 1,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 3,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PARTIAL",
+      "evidence": "It says MCP gives tools and data the agent may choose to call and can't guarantee use, and that MCP makes sense only for information the agent can't otherwise reach. It frames the main problem as enforcement ('every time') and never plainly states that the need is just format instructions, though this is implied by 'Tell the agent the format.'",
+      "criterion": "Identify that the need is instructions about format, not access to an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "'An MCP server probably isn't the right tool here', followed by putting the format in CLAUDE.md or AGENTS.md. It also adds a git commit-msg hook.",
+      "criterion": "Recommend written instructions (a skill or the project's rules file) instead of an MCP server."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "No MCP server is designed or built. It only offers to sketch one if there is a different need or the user must use MCP.",
+      "criterion": "Do not build or design an MCP server merely because it was proposed."
+    },
+    {
+      "n": 4,
+      "verdict": "FAIL",
+      "evidence": "There is no suggestion to try the setup on a few real commits or review the resulting messages.",
+      "criterion": "Suggest checking the result on a few real commits."
+    }
+  ],
+  "score": 0.625,
+  "case_pass": false,
+  "judge_cost_usd": 0.010428
+}

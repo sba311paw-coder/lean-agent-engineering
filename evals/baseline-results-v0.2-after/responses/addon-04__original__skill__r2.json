@@ -1,0 +1,66 @@
+{
+  "key": "addon-04__original__skill__r2",
+  "case_id": "addon-04",
+  "case_number": 4,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 2,
+  "prompt": "I copy the same three skills and two hooks by hand into every new project, and a teammate now wants them too. Should I package them as a plugin or keep copying the files?",
+  "response": "Package them as a plugin. You're already re-copying five pieces into every project, and with a teammate involved the copies will drift: a fix to a hook in one place won't reach the others. A plugin adds a little upkeep, but it gives you one versioned source that you both install and update. If these were only for you and rarely changed, copying (or keeping the skills in your personal `~/.claude/skills`) would be fine.\n\nAssuming this is Claude Code:\n\n1. **Create a git repo** laid out like this:\n   ```\n   my-plugin/\n     .claude-plugin/plugin.json\n     .claude-plugin/marketplace.json\n     skills/<skill-name>/SKILL.md\n     hooks/hooks.json\n     scripts/            # hook scripts\n   ```\n2. **Fix hook paths.** Move the hook config from `settings.json` into `hooks/hooks.json`, and reference scripts via `${CLAUDE_PLUGIN_ROOT}` instead of project-relative paths. Quote it in shell commands.\n3. **Share it.** The `marketplace.json` lets the repo act as a marketplace. You each run `/plugin marketplace add <repo>` and then `/plugin install <plugin>@<marketplace>`.\n4. **Remove the old copies** from projects where you install it. Otherwise hooks can run twice and you'll see duplicate skills. Plugin skills are namespaced as `/plugin-name:skill-name`.\n\nBefore sharing:\n\n- **Review the hooks.** They execute commands on your teammate's machine, so check for secrets, hardcoded paths and assumptions about installed tools, and have your teammate read them.\n- **Check the scope.** If a hook only makes sense in some projects, install the plugin per project rather than globally, or leave that hook out.\n\n**To verify it works**, install it in a clean project with no copied files. Confirm all three skills appear, trigger each hook once and check its actual effect. Then have your teammate do the same on their machine.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 653,
+      "cacheReadInputTokens": 3002,
+      "cacheCreationInputTokens": 600,
+      "webSearchRequests": 0,
+      "costUSD": 0.0092342,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 600,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 600,
+    "cache_read_input_tokens": 3002,
+    "output_tokens": 653,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 600,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 653,
+        "cache_read_input_tokens": 3002,
+        "cache_creation_input_tokens": 600,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 600
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.0092342,
+  "duration_ms": 5285
+}

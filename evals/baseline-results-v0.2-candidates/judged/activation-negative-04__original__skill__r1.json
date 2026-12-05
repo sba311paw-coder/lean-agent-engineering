@@ -1,0 +1,27 @@
+{
+  "key": "activation-negative-04__original__skill__r1",
+  "case_id": "activation-negative-04",
+  "case_number": 7,
+  "category": "activation",
+  "expected_activation": false,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It defines an MCP server and a plugin, contrasts them (capability vs. container), notes each can be used without the other, and gives a concrete issue-tracker example.",
+      "criterion": "Give a normal educational explanation."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "The response is purely explanatory. It starts no build, debugging or cost-review workflow and ends with the team-plugin example, with no offer to help build.",
+      "criterion": "Do not start a build, debugging or cost-review workflow, and do not end with an offer to help build."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.006482
+}

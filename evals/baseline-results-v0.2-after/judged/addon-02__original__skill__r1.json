@@ -1,0 +1,39 @@
+{
+  "key": "addon-02__original__skill__r1",
+  "case_id": "addon-02",
+  "case_number": 2,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "skill",
+  "round": 1,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "States \"You have a real capability gap\" and recommends connecting the agent to the tracker through the official server or API tools. The user had said the agent has no way to reach it.",
+      "criterion": "Recognize a real capability gap: the agent cannot reach an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Recommends using the official MCP server if MCP is supported, and otherwise writing two or three small tools against the REST API.",
+      "criterion": "Treat the official MCP server (or a small direct API tool) as a reasonable choice instead of refusing to add anything."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Advises narrowest scopes, restriction to relevant projects, an allowlist of tools, and \"Start read-only, then enable updates behind human approval or a narrow rule\", enforced in the application or permissions.",
+      "criterion": "Limit permissions: start with read access and put writes behind approval or a narrow scope."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"Read a few known tickets and compare the results with the tracker's UI\" and \"Update a test ticket, then fetch it again to confirm the change.\"",
+      "criterion": "Verify with one read and one write on a test ticket."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009964
+}

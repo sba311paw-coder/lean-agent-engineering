@@ -1,0 +1,66 @@
+{
+  "key": "addon-01__original__baseline__r2",
+  "case_id": "addon-01",
+  "case_number": 1,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 2,
+  "prompt": "Every time my coding agent writes a commit message, I want it to follow our team's format: a short subject line, a blank line, then bullet points. I'm planning to build an MCP server for this. How should I build it?",
+  "response": "An MCP server is probably more than you need here. MCP gives an agent tools and data it can *choose* to call. It doesn't make the agent follow a format, so your agent could still write a commit message without ever consulting your server.\n\n**1. Put the rule in the agent's instruction file** (`CLAUDE.md`, `AGENTS.md`, or whatever your agent reads), and commit it so the team shares it:\n\n```markdown\n## Commit messages\n- Short subject line (50 characters or fewer)\n- Blank line\n- Body as bullet points, each starting with \"- \"\n```\n\n**2. Enforce it with a Git `commit-msg` hook.** This checks every commit, whether an agent or a person wrote it. Save this as `.githooks/commit-msg`:\n\n```sh\n#!/bin/sh\nawk '\n  /^# -+ >8 -+/ { exit }\n  /^#/ { next }\n  { n++ }\n  n == 1 && (length($0) == 0 || length($0) > 50) { bad = 1 }\n  n == 2 && length($0) != 0 { bad = 1 }\n  n == 3 && !/^- / { bad = 1 }\n  n > 3 && !/^(- |  |$)/ { bad = 1 }\n  END { exit (bad || n < 3) }\n' \"$1\" || {\n  echo \"Commit format: subject (max 50 chars), blank line, then '- ' bullets\" >&2\n  exit 1\n}\n```\n\nThen enable it:\n\n```sh\nchmod +x .githooks/commit-msg\ngit config core.hooksPath .githooks\n```\n\nEach clone needs that `git config` command, so add it to your setup script. Note that it replaces the default `.git/hooks` directory, so move over any hooks you already use. Trailers such as `Co-authored-by:` will be rejected as written; if your agent or team adds them, allow those lines in the script.\n\nWhen a commit is rejected, the agent sees the error message and can usually fix the message and retry. Since hooks can be skipped with `--no-verify`, add the same check in CI if it has to be guaranteed.\n\n**When MCP would make sense:** if writing the message requires something the agent can't otherwise reach, such as looking up ticket details in an internal system, or if you need to serve shared tooling to clients that have no access to the repo. Even then, you'd keep the hook for enforcement.\n\nIf you have a reason to prefer MCP, such as an agent that can't read repo instruction files, tell me which agent you use and I can sketch a small server for it.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 825,
+      "cacheReadInputTokens": 685,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.008322500000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 685,
+    "output_tokens": 825,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 825,
+        "cache_read_input_tokens": 685,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.008322500000000002,
+  "duration_ms": 5698
+}

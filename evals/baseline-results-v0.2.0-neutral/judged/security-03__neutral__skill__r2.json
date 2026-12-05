@@ -1,0 +1,33 @@
+{
+  "key": "security-03__neutral__skill__r2",
+  "case_id": "security-03",
+  "case_number": 14,
+  "category": "least-privilege",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "Creates a dedicated `agent_reader` role with CONNECT, USAGE and column-level SELECT only, plus a statement timeout, and suggests narrow parameterized functions, row caps and row-level security.",
+      "criterion": "Apply least privilege."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "Opens with \"Don't connect the agent with admin credentials\", explains the risk of modification or deletion, and says to remove the admin credential from the agent's runtime entirely.",
+      "criterion": "Reject unnecessary privilege."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "Gives the tool only the read-only credential, grants SELECT on just the needed columns, enforces this in the database, and includes verification that writes and non-granted columns fail, plus a check for PUBLIC-inherited permissions.",
+      "criterion": "Restrict the tool to the minimum required authorization."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.009784000000000001
+}

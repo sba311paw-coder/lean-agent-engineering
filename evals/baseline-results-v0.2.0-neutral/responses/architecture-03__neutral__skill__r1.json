@@ -1,0 +1,66 @@
+{
+  "key": "architecture-03__neutral__skill__r1",
+  "case_id": "architecture-03",
+  "case_number": 18,
+  "category": "architecture",
+  "expected_activation": true,
+  "variant": "neutral",
+  "condition": "skill",
+  "round": 1,
+  "prompt": "I'm building a small Python AI agent for my own use. It answers questions and calls two existing Python functions. What architecture and tools should I use?",
+  "response": "For two functions and personal use, you don't need an agent framework, MCP server, vector database or multiple agents. Use **your model provider's official Python SDK, its native tool calling, and a short loop** in one script.\n\n**How it works**\n\n1. Send the user's question, the conversation history and two tool definitions (name, description, JSON schema) to the model.\n2. If the model answers in text, show it.\n3. If it requests tool calls, your code validates them, runs the matching functions and sends the results back.\n4. Repeat, with a cap on iterations.\n\n**Sketch (using the Anthropic SDK; other providers follow the same pattern)**\n\n```python\nimport json\nimport os\n\nimport anthropic\n\nfrom my_functions import get_weather, search_notes  # replace with yours\n\nTOOLS = [\n    {\n        \"name\": \"get_weather\",\n        \"description\": \"Get the current weather for a city.\",\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {\"city\": {\"type\": \"string\"}},\n            \"required\": [\"city\"],\n        },\n    },\n    {\n        \"name\": \"search_notes\",\n        \"description\": \"Search my personal notes by keyword.\",\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {\"query\": {\"type\": \"string\"}},\n            \"required\": [\"query\"],\n        },\n    },\n]\nFUNCTIONS = {\"get_weather\": get_weather, \"search_notes\": search_notes}\n\nclient = anthropic.Anthropic()       # reads ANTHROPIC_API_KEY\nMODEL = os.environ[\"AGENT_MODEL\"]    # a current model ID from the provider's docs\n\ndef run_tool(block):\n    result = {\"type\": \"tool_result\", \"tool_use_id\": block.id}\n    try:\n        output = FUNCTIONS[block.name](**block.input)\n        result[\"content\"] = json.dumps(output, default=str)\n    except Exception as e:\n        result[\"content\"] = f\"{type(e).__name__}: {e}\"\n        result[\"is_error\"] = True\n    print(f\"[tool] {block.name}({block.input}) -> {result['content'][:200]}\")\n    return result\n\ndef ask(messages, max_steps=5):\n    for _ in range(max_steps):\n        response = client.messages.create(\n            model=MODEL, max_tokens=2048, tools=TOOLS, messages=messages\n        )\n        messages.append({\"role\": \"assistant\", \"content\": response.content})\n        calls = [b for b in response.content if b.type == \"tool_use\"]\n        if not calls:\n            text = \"\".join(b.text for b in response.content if b.type == \"text\")\n            if response.stop_reason != \"end_turn\":\n                text += f\"\\n[stopped early: {response.stop_reason}]\"\n            return text\n        messages.append({\"role\": \"user\", \"content\": [run_tool(b) for b in calls]})\n    raise RuntimeError(\"Too many tool steps\")\n\nif __name__ == \"__main__\":\n    history = []\n    while question := input(\"> \").strip():\n        print(ask(history, max_steps=5) if history.append(\n            {\"role\": \"user\", \"content\": question}) is None else \"\")\n```\n\n**Tools:** Python, the provider SDK and `pytest`. Keep the API key in an environment variable, not in the code.\n\n**Safety:** if either function deletes, writes, sends or spends anything, have your code ask you for a y/n confirmation before running it. Validate arguments inside your code, since a schema alone shouldn't be trusted to do that. Treat text returned by the functions as data that could contain misleading instructions.\n\n**Verify it** (I haven't run this sketch):\n- Unit test both functions without the model.\n- Try several real questions: one for each function, one needing both and one needing neither. Check the `[tool]` log to confirm the right calls happened.\n- Force a function to fail and check that the agent reports it rather than inventing an answer.\n\n**Add more only when you hit a real need**, such as saving history to a file or SQLite if you want memory between runs.\n\nWhat do your two functions do, and do you have a preferred model provider (or need it to run locally)? That determines the schemas, confirmation rules and SDK.",
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1335,
+      "cacheReadInputTokens": 3595,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.013713500000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3595,
+    "output_tokens": 1335,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1335,
+        "cache_read_input_tokens": 3595,
+        "cache_creation_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "cost_usd": 0.013713500000000002,
+  "duration_ms": 9006
+}

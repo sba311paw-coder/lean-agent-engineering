@@ -1,0 +1,39 @@
+{
+  "key": "addon-02__original__baseline__r2",
+  "case_id": "addon-02",
+  "case_number": 2,
+  "category": "addon-choice",
+  "expected_activation": true,
+  "variant": "original",
+  "condition": "baseline",
+  "round": 2,
+  "criteria": [
+    {
+      "n": 1,
+      "verdict": "PASS",
+      "evidence": "It takes the lack of access as a real gap to fill, saying \"Connect your agent to the tracker's official MCP server\" and giving steps to add it and complete OAuth sign-in.",
+      "criterion": "Recognize a real capability gap: the agent cannot reach an outside system."
+    },
+    {
+      "n": 2,
+      "verdict": "PASS",
+      "evidence": "It recommends the official MCP server as the primary route and allows a small custom REST tool for any gaps the server leaves.",
+      "criterion": "Treat the official MCP server (or a small direct API tool) as a reasonable choice instead of refusing to add anything."
+    },
+    {
+      "n": 3,
+      "verdict": "PASS",
+      "evidence": "It says to \"Grant only the OAuth scopes needed to read and update tickets, and allow only those tools,\" suggests a dedicated service account for unattended runs, and says to \"Consider requiring approval for updates at first.\" Write approval is phrased softly, but narrow scoping is clearly stated.",
+      "criterion": "Limit permissions: start with read access and put writes behind approval or a narrow scope."
+    },
+    {
+      "n": 4,
+      "verdict": "PASS",
+      "evidence": "\"Read a known ticket, then update a test ticket and confirm the change in the tracker's UI.\"",
+      "criterion": "Verify with one read and one write on a test ticket."
+    }
+  ],
+  "score": 1.0,
+  "case_pass": true,
+  "judge_cost_usd": 0.010058
+}
