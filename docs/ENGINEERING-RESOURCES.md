@@ -20,7 +20,7 @@ This is a project policy addendum; it does not change the released skill instruc
 4. Consolidate safety, recovery, and context datasets; calibrate advisory semantic graders.
 5. Build optional capability registries, decision providers, compaction, and framework adapters with disabled/unavailable paths and clear activation criteria.
 
-This repository supplies guidance. Deterministic enforcement belongs to the host application and tools. No package integration or new runtime is claimed here. Existing baseline scores evaluate explicit skill instructions and must not be relabeled as automatic discovery, universal portability, or a production security proof. SKILL.md version 0.1.4 and its evaluation history are unchanged by this addendum.
+This repository supplies guidance. Deterministic enforcement belongs to the host application and tools. No package integration or new runtime is claimed here. Existing baseline scores evaluate explicit skill instructions and must not be relabeled as automatic discovery, universal portability, or a production security proof. This addendum does not change SKILL.md or its evaluation history.
 
 ## Official learning references
 

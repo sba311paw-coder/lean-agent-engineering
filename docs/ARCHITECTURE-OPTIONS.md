@@ -71,4 +71,4 @@ flowchart LR
     D -.-> C
 ```
 
-JARVIS supplies concrete examples: metadata tracing, regression datasets and Step 5 fixture-only extension prototypes in the author's private JARVIS project. These are separate implementation evidence, not a skill release or proof of this repository's runtime behavior. Live vendor/framework integrations remain disabled. Official resources, learning phases, and implementation order remain in [engineering resources](ENGINEERING-RESOURCES.md). Historical evaluation scores and skill version 0.1.4 are unchanged.
+JARVIS supplies concrete examples: metadata tracing, regression datasets and Step 5 fixture-only extension prototypes in the author's private JARVIS project. These are separate implementation evidence, not a skill release or proof of this repository's runtime behavior. Live vendor/framework integrations remain disabled. Official resources, learning phases, and implementation order remain in [engineering resources](ENGINEERING-RESOURCES.md). This addendum does not change the skill or its evaluation scores.
